@@ -109,7 +109,7 @@ Modern emulation, firmware, host tools and model weights can still leave detecta
 | P20 | 1998 clock, 1997 toolchain, reference and public checks |
 | P10 | 2014 clock, 1999 toolchain, reference and public checks |
 | Other 14 modern tasks | 1999 toolchain with task-specific clocks, pending adapters and reference programs |
-| P13 (1959) | FORTRAN II candidate, no verified guest |
+| P13 (1959) | [1958 target](../README.md#p13--cheapest-route) · IBM 704 with FORTRAN II (June 1958), no verified guest |
 | P05, P29, P18, P12, P17, P21, P24, P30, P07 (1969–79) | FORTRAN IV candidate, no verified guest |
 | P04 (1984) | Period C or FORTRAN 77 candidate, no verified guest |
 | P28, P01 (1994–97) | Earlier GNU C or C++ release needed |

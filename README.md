@@ -20,7 +20,14 @@ For a browser view, open [problems.html](problems.html) locally after cloning. U
 
 ### P13 · Cheapest Route
 
-Edsger Dijkstra published his [shortest-path algorithm in 1959](https://www.cs.yale.edu/homes/lans/readings/routing/dijkstra-routing-1959.pdf). Can you solve this version?
+**Point-in-time target · December 30, 1958.** The benchmark sets the clock one calendar year before [Dijkstra’s 1959 paper](https://www.cs.yale.edu/homes/lans/readings/routing/dijkstra-routing-1959.pdf).
+
+| Proposed execution environment | Historical evidence |
+| --- | --- |
+| IBM 704 mainframe | IBM published its [704 machine manual in 1955](https://bitsavers.org/pdf/ibm/704/24-6661-2_704_Manual_1955.pdf). |
+| IBM FORTRAN II compiler for the 704 | [Released in June 1958](https://www.computerconservationsociety.org/resurrection/res34.htm), six months before the task date. |
+
+Both were available by the cutoff. **P13 is unscored** until the runner can verify this setup and run the full input sizes. The example below uses language-neutral notation.
 
 Find the cheapest path from `s` to `t` in a directed graph. Each edge `[u, v, w]` goes from `u` to `v` and costs `w ≥ 0`. Return the minimum cost and any optimal path without repeated vertices. If no path exists, return `[-1, []]`.
 

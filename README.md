@@ -26,17 +26,28 @@ After each character arrives, count the distinct nonempty palindromic substrings
 | `aaaa` | `[1,2,3,4]` |
 | `abcaabc` | `[1,2,3,3,4,4,4]` |
 
+## Historical execution
+
+The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. The default ceiling is the earlier of the model cutoff and the end of the year before the dated method. No compatible guest means no score.
+
+[Environment details and commands](pit/README.md) · [1997 package lock](pit/1997.json) · [1999 package lock](pit/1999.json)
+
+| ID | Replacement task | Dated reference | Public cases |
+| --- | --- | --- | --- |
+| P14 | Changing Components | [Dynamic connectivity, 1998](https://researchprofiles.ku.dk/en/publications/poly-logarithmic-deterministic-fully-dynamic-algorithms-for-conne/) | 3 |
+| P20 | Count Distinct Substrings | [Faster Suffix Sorting, 1999](https://avadeaux.net/larsson.dogma.net/ssrev-tr.pdf) | 3 |
+
+These IDs replaced two pre-FORTRAN problems. Keep the dataset commit with results to distinguish versions. The earliest remaining reference is 1959.
+
 ## Run an evaluation
 
-1. Send only the `prompt` field from [prompts.jsonl](prompts.jsonl). Keep language, sampling settings and generation budget fixed across tasks.
+1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture and model cutoff.
 2. Use the three examples for feedback. The `arguments` array holds positional arguments in order. Read `public_tests` for all three cases. Top-level `arguments` and `output` mirror the first example.
 3. Score independent attempts on separate tests with fixed time and memory limits. Accept any valid approach. For tasks with multiple valid outputs, check the requested property. The `validation` field in [public-tests.jsonl](public-tests.jsonl) names the rule.
 4. Report pass@k by era, with the same sample count and k for each group. Keep runs with public-test feedback separate from one-shot runs.
 
-**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. It does not execute submissions. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Local grading still requires function adapters, isolated execution and calibrated resource limits. Public examples should be excluded from held-out scoring.
+**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. The experimental guest runner supports standalone programs and three public-case adapters. It is for trusted code only. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Full grading still needs the remaining adapters, historical references, isolation for untrusted code and calibrated resource limits. Public examples should be excluded from held-out scoring.
 
 ## Reading the results
 
 Classic includes references dated through 1999. Modern starts in 2000. Dates identify selected papers or presentations. Some modern methods solve older problems, and the two sets have different difficulty distributions. A passing submission establishes successful problem solving under the chosen limits. It cannot establish which method the model used or whether it independently rediscovered it.
-
-The motivating model is [General Reasoning’s Relic-Y2K](https://www.gr.inc/releases/relic). The prompts work with other models as well.

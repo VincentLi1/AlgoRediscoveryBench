@@ -1,6 +1,6 @@
 {
   "scope": "Classic covers reference years through 1999. Modern starts in 2000. Dates identify a selected reference for a method, including later improvements to older problems. Score pass@k by accepted output within fixed time and memory limits. Any algorithm qualifies. The complexity targets guide the solver. Passing does not establish an asymptotic bound or historical rediscovery.",
-  "implementation": "The function prompts adapt Library Checker tasks. Use input and output adapters before running the upstream judge. Preserve checker support for multiple valid answers. Timings are upstream settings only. Set and calibrate local time and memory caps before comparing models. No executions are included.",
+  "implementation": "The function prompts adapt Library Checker tasks. Use input and output adapters before running the upstream judge. Preserve checker support for multiple valid answers. Timings are upstream settings only. Set and calibrate local time and memory caps before comparing models. P10, P14 and P20 have historical public checks. See pit/README.md for coverage.",
   "revision": "3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8",
   "problems": [
     {
@@ -200,18 +200,18 @@
     },
     {
       "id": "P14",
-      "title": "Assign Every Job",
+      "title": "Changing Components",
       "era": "Classic",
-      "year": 1955,
-      "reference_method": "Hungarian method, Kuhn",
-      "reference": "https://onlinelibrary.wiley.com/doi/10.1002/nav.3800020109",
-      "time": "O(n³)",
-      "space": "O(n²)",
-      "judge": "https://judge.yosupo.jp/problem/assignment",
-      "files": "https://github.com/yosupo06/library-checker-problems/tree/3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8/graph/assignment/",
-      "upstream_seconds": 5.0,
-      "upstream_cases": 14,
-      "note": "Reference dates the method. The cubic bound is a later refinement."
+      "year": 1998,
+      "reference_method": "Holm, de Lichtenberg and Thorup, dynamic connectivity",
+      "reference": "https://researchprofiles.ku.dk/en/publications/poly-logarithmic-deterministic-fully-dynamic-algorithms-for-conne/",
+      "time": "O((n+q) log²(n+q)) total",
+      "space": "O(n+q log(q+1))",
+      "judge": "https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum",
+      "files": "https://github.com/yosupo06/library-checker-problems/tree/3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8/graph/dynamic_graph_vertex_add_component_sum/",
+      "upstream_seconds": 10.0,
+      "upstream_cases": 19,
+      "note": "The 1998 paper covers connectivity. This task also aggregates weights and permits offline processing."
     },
     {
       "id": "P15",
@@ -290,18 +290,18 @@
     },
     {
       "id": "P20",
-      "title": "Connect All Sites",
+      "title": "Count Distinct Substrings",
       "era": "Classic",
-      "year": 1956,
-      "reference_method": "Kruskal",
-      "reference": "https://www.cmat.edu.uy/~marclan/TAG/Sellanes/Kruskal.pdf",
-      "time": "O(n + m log m)",
-      "space": "O(n+m)",
-      "judge": "https://judge.yosupo.jp/problem/minimum_spanning_tree",
-      "files": "https://github.com/yosupo06/library-checker-problems/tree/3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8/graph/minimum_spanning_tree/",
+      "year": 1999,
+      "reference_method": "Larsson and Sadakane, Faster Suffix Sorting",
+      "reference": "https://avadeaux.net/larsson.dogma.net/ssrev-tr.pdf",
+      "time": "O(n log n)",
+      "space": "O(n log n)",
+      "judge": "https://judge.yosupo.jp/problem/number_of_substrings",
+      "files": "https://github.com/yosupo06/library-checker-problems/tree/3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8/string/number_of_substrings/",
       "upstream_seconds": 5.0,
-      "upstream_cases": 31,
-      "note": ""
+      "upstream_cases": 24,
+      "note": "1999 dates a suffix-sorting method, not the substring counting problem. Earlier methods also qualify. The reference implementation uses rank doubling."
     },
     {
       "id": "P21",

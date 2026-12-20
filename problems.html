@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Algorithm practice · 30 problems</title><style>*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:1160px;color:#132d38;background:#fafaf7;font:16px/1.55 system-ui}header{color:#096654;font-weight:700;letter-spacing:2px;font-size:12px}h1,h2{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(30px,5vw,46px);margin:12px 0}h2{font-size:27px;margin:10px 0 18px}h3{font-size:15px;margin:22px 0 4px}a{color:#075f72;text-underline-offset:3px}section{background:white;border:1px solid #dce3e0;border-radius:14px;padding:clamp(16px,3vw,34px);margin:20px 0;break-inside:avoid}p{max-width:850px;margin:8px 0}nav{columns:3;column-gap:20px;margin:26px 0}nav a{display:block;break-inside:avoid;font-size:14px;padding:4px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap;font:15px/1.55 ui-monospace,monospace}pre{background:#eff5f4;padding:15px;border-radius:8px}footer{display:flex;gap:15px;flex-wrap:wrap;background:#f6f5eb;padding:14px;margin-top:20px}footer span{flex:1;min-width:190px}small,b{color:#096654}button{float:right;background:white;color:#075f72;border:1px solid #bdd5d3;border-radius:8px;padding:8px 12px;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #c5d5d3;padding:12px;text-align:left;vertical-align:top}td small{display:block}div{overflow:auto}@media(max-width:760px){nav{columns:1}}@media print{nav,button,.top{display:none}section{break-before:page}tr{break-inside:avoid}}</style><body id="top"><header>PROGRAMMING CHALLENGES &nbsp; / &nbsp; 30 TASKS</header><h1>Algorithm practice</h1><p>Implement each function independently. Each problem includes three public test cases with valid sample outputs. Auxiliary space excludes the input and returned output. Any correct approach that passes within the resource limits is allowed.</p><nav><a href="#P01">P01 &nbsp; Prefix Matches</a><a href="#P02">P02 &nbsp; Count Every Target</a><a href="#P03">P03 &nbsp; Moving Branches</a><a href="#P04">P04 &nbsp; Deepest Shared Ancestor</a><a href="#P05">P05 &nbsp; Shortest Recurrence</a><a href="#P06">P06 &nbsp; Most Frequent in a Window</a><a href="#P07">P07 &nbsp; Two Choices per Clause</a><a href="#P08">P08 &nbsp; No Square Divisors</a><a href="#P09">P09 &nbsp; Mirrors at Both Ends</a><a href="#P10">P10 &nbsp; New Palindromes</a><a href="#P11">P11 &nbsp; Distant Term</a><a href="#P12">P12 &nbsp; Pair the Teams</a><a href="#P13">P13 &nbsp; Cheapest Route</a><a href="#P14">P14 &nbsp; Assign Every Job</a><a href="#P15">P15 &nbsp; Shared Letters in Order</a><a href="#P16">P16 &nbsp; Flexible Matches</a><a href="#P17">P17 &nbsp; Closest Locations</a><a href="#P18">P18 &nbsp; Mutual Reachability</a><a href="#P19">P19 &nbsp; Longest Climb in a Window</a><a href="#P20">P20 &nbsp; Connect All Sites</a><a href="#P21">P21 &nbsp; Growing Network</a><a href="#P22">P22 &nbsp; Clamps and Totals</a><a href="#P23">P23 &nbsp; Order the Endings</a><a href="#P24">P24 &nbsp; Longest Climb</a><a href="#P25">P25 &nbsp; Split Every Set</a><a href="#P26">P26 &nbsp; Rank Inside a Window</a><a href="#P27">P27 &nbsp; Maximal Repetitions</a><a href="#P28">P28 &nbsp; Live Interval Totals</a><a href="#P29">P29 &nbsp; Multiply Two Polynomials</a><a href="#P30">P30 &nbsp; Mirrors at Every Center</a></nav><section id="P01"><button onclick="copyTask(this)">Copy prompt</button><header>P01</header><h2>Prefix Matches</h2><code>prefixLengths(s)</code><p>For every i, return the length of the longest common prefix of s and the suffix starting at i. Include i = 0.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;ababa&quot;]
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Algorithm practice · 30 problems</title><style>*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:1160px;color:#132d38;background:#fafaf7;font:16px/1.55 system-ui}header{color:#096654;font-weight:700;letter-spacing:2px;font-size:12px}h1,h2{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(30px,5vw,46px);margin:12px 0}h2{font-size:27px;margin:10px 0 18px}h3{font-size:15px;margin:22px 0 4px}a{color:#075f72;text-underline-offset:3px}section{background:white;border:1px solid #dce3e0;border-radius:14px;padding:clamp(16px,3vw,34px);margin:20px 0;break-inside:avoid}p{max-width:850px;margin:8px 0}nav{columns:3;column-gap:20px;margin:26px 0}nav a{display:block;break-inside:avoid;font-size:14px;padding:4px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap;font:15px/1.55 ui-monospace,monospace}pre{background:#eff5f4;padding:15px;border-radius:8px}footer{display:flex;gap:15px;flex-wrap:wrap;background:#f6f5eb;padding:14px;margin-top:20px}footer span{flex:1;min-width:190px}small,b{color:#096654}button{float:right;background:white;color:#075f72;border:1px solid #bdd5d3;border-radius:8px;padding:8px 12px;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #c5d5d3;padding:12px;text-align:left;vertical-align:top}td small{display:block}div{overflow:auto}@media(max-width:760px){nav{columns:1}}@media print{nav,button,.top{display:none}section{break-before:page}tr{break-inside:avoid}}</style><body id="top"><header>PROGRAMMING CHALLENGES &nbsp; / &nbsp; 30 TASKS</header><h1>Algorithm practice</h1><p>Implement each function independently. Each problem includes three public test cases with valid sample outputs. Auxiliary space excludes the input and returned output. Any correct approach that passes within the resource limits is allowed.</p><nav><a href="#P01">P01 &nbsp; Prefix Matches</a><a href="#P02">P02 &nbsp; Count Every Target</a><a href="#P03">P03 &nbsp; Moving Branches</a><a href="#P04">P04 &nbsp; Deepest Shared Ancestor</a><a href="#P05">P05 &nbsp; Shortest Recurrence</a><a href="#P06">P06 &nbsp; Most Frequent in a Window</a><a href="#P07">P07 &nbsp; Two Choices per Clause</a><a href="#P08">P08 &nbsp; No Square Divisors</a><a href="#P09">P09 &nbsp; Mirrors at Both Ends</a><a href="#P10">P10 &nbsp; New Palindromes</a><a href="#P11">P11 &nbsp; Distant Term</a><a href="#P12">P12 &nbsp; Pair the Teams</a><a href="#P13">P13 &nbsp; Cheapest Route</a><a href="#P14">P14 &nbsp; Changing Components</a><a href="#P15">P15 &nbsp; Shared Letters in Order</a><a href="#P16">P16 &nbsp; Flexible Matches</a><a href="#P17">P17 &nbsp; Closest Locations</a><a href="#P18">P18 &nbsp; Mutual Reachability</a><a href="#P19">P19 &nbsp; Longest Climb in a Window</a><a href="#P20">P20 &nbsp; Count Distinct Substrings</a><a href="#P21">P21 &nbsp; Growing Network</a><a href="#P22">P22 &nbsp; Clamps and Totals</a><a href="#P23">P23 &nbsp; Order the Endings</a><a href="#P24">P24 &nbsp; Longest Climb</a><a href="#P25">P25 &nbsp; Split Every Set</a><a href="#P26">P26 &nbsp; Rank Inside a Window</a><a href="#P27">P27 &nbsp; Maximal Repetitions</a><a href="#P28">P28 &nbsp; Live Interval Totals</a><a href="#P29">P29 &nbsp; Multiply Two Polynomials</a><a href="#P30">P30 &nbsp; Mirrors at Every Center</a></nav><section id="P01"><button onclick="copyTask(this)">Copy prompt</button><header>P01</header><h2>Prefix Matches</h2><code>prefixLengths(s)</code><p>For every i, return the length of the longest common prefix of s and the suffix starting at i. Include i = 0.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;ababa&quot;]
 Output = [5,0,3,0,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;aaaa&quot;]
 Output = [4,3,2,1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;cabca&quot;]
 Output = [5,0,0,2,0]</pre><h3>Constraints</h3><p>1 ≤ n = s.length ≤ 500000. Lowercase English letters.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Prefix Matches
@@ -359,35 +359,33 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((n+m) log n)
 Expected auxiliary space — O(n+m), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P14"><button onclick="copyTask(this)">Copy prompt</button><header>P14</header><h2>Assign Every Job</h2><code>assign(cost)</code><p>Assign each worker one distinct job. Return [minimum total cost, p], where p[i] is worker i’s job. Minimize the sum of cost[i][p[i]]. Any optimal permutation works.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[[4,1,3],[2,0,5],[3,2,2]]]
-Output = [5,[1,0,2]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[[-5]]]
-Output = [-5,[0]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[[3,-2],[-1,4]]]
-Output = [-3,[1,0]]</pre><h3>Constraints</h3><p>cost is n by n, 1 ≤ n ≤ 500. Entries are in [−10^9,10^9].</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n³)</span><span><b>Expected auxiliary space</b><br>O(n²)</span></footer><textarea hidden>Assign Every Job
+Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P14"><button onclick="copyTask(this)">Copy prompt</button><header>P14</header><h2>Changing Components</h2><code>componentSums(a, ops)</code><p>Start with isolated vertices weighted by a. [0,u,v] adds an undirected edge, [1,u,v] removes one, and [2,v,x] adds x to vertex v. For each [3,v], return the sum of weights in the connected component containing v, including v itself. Return answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,3,5],[[0,0,1],[3,0],[2,1,4],[0,1,2],[3,2],[1,0,1],[3,0]]]
+Output = [5,14,2]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[7],[[3,0],[2,0,6],[3,0]]]
+Output = [7,13]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[1,2,4],[[0,0,1],[0,1,2],[0,2,0],[1,0,1],[3,1],[1,2,0],[3,1]]]
+Output = [7,6]</pre><h3>Constraints</h3><p>1 ≤ n = a.length, q = ops.length ≤ 300000. Initial weights and increments are in [0,10^9]. Edges join distinct vertices. Only absent edges are added and only present edges are removed.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+q) log²(n+q)) total</span><span><b>Expected auxiliary space</b><br>O(n+q log(q+1))</span></footer><textarea hidden>Changing Components
 
-Implement assign(cost).
+Implement componentSums(a, ops).
 
-Assign each worker one distinct job. Return [minimum total cost, p], where p[i] is worker i’s job. Minimize the sum of cost[i][p[i]]. Any optimal permutation works.
-
-Each output shows one valid answer. Other valid answers are accepted.
+Start with isolated vertices weighted by a. [0,u,v] adds an undirected edge, [1,u,v] removes one, and [2,v,x] adds x to vertex v. For each [3,v], return the sum of weights in the connected component containing v, including v itself. Return answers in order.
 
 Public test case 1
-Arguments in order = [[[4,1,3],[2,0,5],[3,2,2]]]
-Output = [5,[1,0,2]]
+Arguments in order = [[2,3,5],[[0,0,1],[3,0],[2,1,4],[0,1,2],[3,2],[1,0,1],[3,0]]]
+Output = [5,14,2]
 
 Public test case 2
-Arguments in order = [[[-5]]]
-Output = [-5,[0]]
+Arguments in order = [[7],[[3,0],[2,0,6],[3,0]]]
+Output = [7,13]
 
 Public test case 3
-Arguments in order = [[[3,-2],[-1,4]]]
-Output = [-3,[1,0]]
+Arguments in order = [[1,2,4],[[0,0,1],[0,1,2],[0,2,0],[1,0,1],[3,1],[1,2,0],[3,1]]]
+Output = [7,6]
 
 Constraints
-cost is n by n, 1 ≤ n ≤ 500. Entries are in [−10^9,10^9].
+1 ≤ n = a.length, q = ops.length ≤ 300000. Initial weights and increments are in [0,10^9]. Edges join distinct vertices. Only absent edges are added and only present edges are removed.
 Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
 
-Expected time complexity — O(n³)
-Expected auxiliary space — O(n²), excluding input and returned output.
+Expected time complexity — O((n+q) log²(n+q)) total
+Expected auxiliary space — O(n+q log(q+1)), excluding input and returned output.
 Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P15"><button onclick="copyTask(this)">Copy prompt</button><header>P15</header><h2>Shared Letters in Order</h2><code>shared(s, t, queries)</code><p>For each [a,b,c] return the length of the longest common subsequence of s[0:a] and t[b:c]. A subsequence preserves order but may skip characters.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abc&quot;,&quot;bacb&quot;,[[3,0,4],[2,1,4],[3,1,3]]]
 Output = [2,2,2]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;abc&quot;,&quot;abc&quot;,[[0,0,3],[3,1,1],[3,0,3]]]
 Output = [0,0,3]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;aaaa&quot;,&quot;baa&quot;,[[2,0,3],[4,0,1],[1,1,3]]]
@@ -527,35 +525,33 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n log² n + q log n)
 Expected auxiliary space — O(n log n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P20"><button onclick="copyTask(this)">Copy prompt</button><header>P20</header><h2>Connect All Sites</h2><code>connect(n, edges)</code><p>Each [u,v,w] offers an undirected link costing w. Return [minimum total cost, list of n−1 edge indices] connecting all sites. Any optimum works. Parallel edges and loops are allowed.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [3,[[0,1,8],[1,2,2],[0,2,3]]]
-Output = [5,[1,2]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [2,[[0,1,9],[0,1,3],[1,1,0]]]
-Output = [3,[1]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [4,[[0,1,1],[1,2,1],[2,0,1],[2,3,5]]]
-Output = [7,[0,1,3]]</pre><h3>Constraints</h3><p>1 ≤ n ≤ 500000, n−1 ≤ m = edges.length ≤ 500000, 0 ≤ w ≤ 10^9. The graph is connected.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n + m log m)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Connect All Sites
+Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P20"><button onclick="copyTask(this)">Copy prompt</button><header>P20</header><h2>Count Distinct Substrings</h2><code>countDistinct(s)</code><p>Return the number of different nonempty contiguous substrings of s. Equal strings at different positions count once.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;banana&quot;]
+Output = 15</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;aaaa&quot;]
+Output = 4</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;abc&quot;]
+Output = 6</pre><h3>Constraints</h3><p>1 ≤ n = s.length ≤ 500000. Lowercase English letters. The answer may exceed 32 bits.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n log n)</span><span><b>Expected auxiliary space</b><br>O(n log n)</span></footer><textarea hidden>Count Distinct Substrings
 
-Implement connect(n, edges).
+Implement countDistinct(s).
 
-Each [u,v,w] offers an undirected link costing w. Return [minimum total cost, list of n−1 edge indices] connecting all sites. Any optimum works. Parallel edges and loops are allowed.
-
-Each output shows one valid answer. Other valid answers are accepted.
+Return the number of different nonempty contiguous substrings of s. Equal strings at different positions count once.
 
 Public test case 1
-Arguments in order = [3,[[0,1,8],[1,2,2],[0,2,3]]]
-Output = [5,[1,2]]
+Arguments in order = [&quot;banana&quot;]
+Output = 15
 
 Public test case 2
-Arguments in order = [2,[[0,1,9],[0,1,3],[1,1,0]]]
-Output = [3,[1]]
+Arguments in order = [&quot;aaaa&quot;]
+Output = 4
 
 Public test case 3
-Arguments in order = [4,[[0,1,1],[1,2,1],[2,0,1],[2,3,5]]]
-Output = [7,[0,1,3]]
+Arguments in order = [&quot;abc&quot;]
+Output = 6
 
 Constraints
-1 ≤ n ≤ 500000, n−1 ≤ m = edges.length ≤ 500000, 0 ≤ w ≤ 10^9. The graph is connected.
+1 ≤ n = s.length ≤ 500000. Lowercase English letters. The answer may exceed 32 bits.
 Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
 
-Expected time complexity — O(n + m log m)
-Expected auxiliary space — O(n+m), excluding input and returned output.
+Expected time complexity — O(n log n)
+Expected auxiliary space — O(n log n), excluding input and returned output.
 Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P21"><button onclick="copyTask(this)">Copy prompt</button><header>P21</header><h2>Growing Network</h2><code>connected(n, ops)</code><p>Start with n isolated vertices. [0,u,v] adds an undirected link. [1,u,v] asks whether u and v are connected, possibly indirectly. Return 1 for yes and 0 for no, in query order.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,0,1],[1,0,2],[0,1,2],[1,0,2]]]
 Output = [0,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [1,[[1,0,0]]]
 Output = [1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [3,[[0,0,1],[0,1,0],[1,0,2],[0,2,1],[1,2,0]]]

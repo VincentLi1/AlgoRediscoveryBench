@@ -1,0 +1,62 @@
+{
+  "kernel-image-2.0.30": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/kernel-image-2.0.30_2.0.30-7.deb",
+    "6b30780b51f8edc73dfc11897dce8bbcbbe18f3708cee406cb79384d2967ed11"
+  ],
+  "modutils": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/modutils_2.1.34-5a.deb",
+    "ff8f57e196526d929c47d957ef51f12a8756b7440dd5d3974c013ad5a3e1992a"
+  ],
+  "bash": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/bash_2.0-3.deb",
+    "f625f4373fefd3311ff9f393078fb80e9e55e37b55c9f2a410519b6cceea1d4c"
+  ],
+  "libreadline2": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/libreadline2_2.1-2.deb",
+    "9d8a8809538e72939c1f9bf4c98e772dbb4fbe86fea691663a895c59a4447e56"
+  ],
+  "ncurses3.0": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/ncurses3.0_1.9.9e-1.deb",
+    "d8adfba7adff818d3d8c5d9ce19013a332c9196239066898e1da2384d9037db7"
+  ],
+  "libc5": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/libc5_5.4.33-6.deb",
+    "42fa36e9b6f122c1a0004d077e1272559119d6f4d63fd10fb72d04b13d7b8465"
+  ],
+  "libc5-dev": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/devel/libc5-dev_5.4.33-6.deb",
+    "abe34e0f76d9e7bf3de528014fb819ba54c3ad5248d13e73a75673f01e6e1ba0"
+  ],
+  "libbfd2.7.0.9": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/libs/libbfd2.7.0.9_2.7.0.9-3.deb",
+    "fb4f07cba4379dd3a6f1e09484faf68cb2aa315aefd5788bf1ddff07e4f92186"
+  ],
+  "binutils": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/devel/binutils_2.7.0.9-3.deb",
+    "267efb5a36444d4f2828bfd7559b2959bfdec744670e00acc4072f4bc44ef367"
+  ],
+  "gcc": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/devel/gcc_2.7.2.1-9.deb",
+    "36d80beae5b819c9212eb35274f862fee657217847da366ae9a937779798999a"
+  ],
+  "cpp": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/interpreters/cpp_2.7.2.1-9.deb",
+    "89ffc626eca4a0d1b3b32fbf89669bed4a83ec41ed848c7a3d29511748acdf9d"
+  ],
+  "libg++27": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/libs/libg++27_2.7.2.1-8.deb",
+    "5cf61dfcce82edc1914659b7b20669b65eba6265745ba8388da35f1bfac1051d"
+  ],
+  "libg++27-dev": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/devel/libg++27-dev_2.7.2.1-8.deb",
+    "9a87021afda21aed2be0e6ecebb4762bf3475e82cc8563e6705906228954e245"
+  ],
+  "ldso": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/base/ldso_1.8.12-1.deb",
+    "866c56a689a3d7bd28144ffd9755cd2c749a87b907a1054c44eb7b07e8339042"
+  ],
+  "kernel-headers-2.0.30": [
+    "https://archive.debian.org/debian/dists/bo/main/binary-i386/devel/kernel-headers-2.0.30_2.0.30-7.deb",
+    "e90c1cf1e1cbd9c6b5383307a28d135e132d42f431af41b1a268ec1c95831abf"
+  ]
+}

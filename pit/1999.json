@@ -1,0 +1,58 @@
+{
+  "kernel-image-2.0.36": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/kernel-image-2.0.36_2.0.36-3.deb",
+    "9187fc21ebc26641b45c8d1b1436738989fe2e4dd7734ca4646681b2f0a49332"
+  ],
+  "modutils": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/modutils_2.1.121-18.deb",
+    "43885a5969a4b55232f4834e3797d22bf0433fe02fd855e9a022e5f569b20939"
+  ],
+  "bash": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/bash_2.01.1-4.1.deb",
+    "806fa6065bffe2401cf117e679357eebb79889f2b889429a68aaecfab2809958"
+  ],
+  "libreadlineg2": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/libreadlineg2_2.1-12.deb",
+    "7adb969b2ff6a8d7bdd40864ee2a30a9520b92ee98e3875949dfb7a070164400"
+  ],
+  "libncurses4": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/libncurses4_4.2-3.deb",
+    "64b0f890ab5beccee4db64d67ea85219c037f2ac69fc0d90babeabaa2d8563e4"
+  ],
+  "libc6": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/libc6_2.0.7.19981211-6.deb",
+    "d302925da554c8fb06ca60e5c9edfd7db062c53f829c2577e6015f3902a9f34c"
+  ],
+  "libc6-dev": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/devel/libc6-dev_2.0.7.19981211-6.deb",
+    "a4f20ecb4fea8035602080a7b3e102dac4a0727f8d35b1546fe63245481e7922"
+  ],
+  "binutils": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/devel/binutils_2.9.1.0.19a-2.deb",
+    "2c3ee86e39f4a6dd798a3e8ab8c7eb5d38edee926acfee5eb1ebfeb44214fd9d"
+  ],
+  "egcc": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/devel/egcc_2.91.66-0slink2.deb",
+    "f53c3cf1176725eee9c1ee0a6bd2c9cc86c71c3feb9cd340fdc6ef0690005213"
+  ],
+  "g++": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/devel/g++_2.91.66-0slink2.deb",
+    "52955286b736a3ad863e1f7a1d3f0f8eeb56879b1796df0587e5073103d7b3d7"
+  ],
+  "libstdc++2.9": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/libstdc++2.9_2.91.66-0slink2.deb",
+    "015921e3eed7a137596d9b4db7ce8660011426a2a3484f74fac16aa52a8e0a97"
+  ],
+  "libstdc++2.9-dev": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/devel/libstdc++2.9-dev_2.91.66-0slink2.deb",
+    "531a41b3640955c24653db3349ca2ffe81fabd2493002148efe2b8e681d0bef9"
+  ],
+  "ldso": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/base/ldso_1.9.10-1.deb",
+    "f30aae62c2c67c610035efdf87ac150370971a317e88fcba9cabe3713c6e1e9b"
+  ],
+  "kernel-headers-2.0.36": [
+    "https://archive.debian.org/debian/dists/slink/main/binary-i386/devel/kernel-headers-2.0.36_2.0.36-3.deb",
+    "5b58672b14a77ca09231aec08cea16cb5f6d5c3a5584a566413540c7a473fb2c"
+  ]
+}

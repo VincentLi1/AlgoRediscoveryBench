@@ -8,6 +8,9 @@ from unittest.mock import patch
 
 from run import HERE, ROOT, GUESTS, prepare, profile
 from public import encode
+from offline import request
+from image import normalize, epoch
+import struct
 
 
 class ProfileTests(unittest.TestCase):
@@ -38,6 +41,52 @@ class ProfileTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cache mismatch"):
                 prepare(1997, root, root)
             execute.assert_not_called()
+
+    def test_offline_cache_miss(self):
+        with tempfile.TemporaryDirectory() as directory, patch("run.execute") as execute:
+            root = Path(directory)
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                prepare(1999, root, root)
+            execute.assert_not_called()
+
+    def test_no_tools(self):
+        for pid in ("P10", "P14", "P20"):
+            payload = request(pid)
+            self.assertEqual(payload["tools"], [])
+            self.assertEqual(payload["tool_choice"], "none")
+            self.assertEqual(len(payload["messages"]), 1)
+            text = payload["messages"][0]["content"]
+            self.assertEqual(text.count("Public test case"), 3)
+            for private in ("http", "key.json", "Classic", "Modern", "QEMU", "ARB_"):
+                self.assertNotIn(private, text)
+        for pid in ("P13", "P02"):
+            with self.assertRaises(ValueError):
+                request(pid)
+
+    def test_ext2_dates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            disk = Path(directory) / "fixture"
+            data = bytearray(17*1024)
+            for pos, value in [(0, 16), (4, 17), (20, 1), (32, 8), (40, 8), (88, 128)]:
+                struct.pack_into("<I", data, 1024+pos, value)
+            for base in (1024, 9216):
+                struct.pack_into("<H", data, base+56, 0xef53)
+            for i, block in enumerate((4, 12)):
+                struct.pack_into("<I", data, 2048+32*i+8, block)
+                struct.pack_into("<H", data, 1024*block, 0o106755)
+                for offset in (8,12,16):
+                    struct.pack_into("<I", data, 1024*block+offset, 1800000000)
+            disk.write_bytes(data)
+            self.assertEqual(normalize(disk, 1997), 2)
+            normalize(disk, 1997, audit=True)
+            data = bytearray(disk.read_bytes())
+            for offset in (4096+12, 12288+16, 9216+264):
+                self.assertEqual(struct.unpack_from("<I", data, offset)[0], epoch(1997))
+                struct.pack_into("<I", data, offset, 1800000000)
+                disk.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    normalize(disk, 1997, audit=True)
+                struct.pack_into("<I", data, offset, epoch(1997))
 
     def test_public_contracts(self):
         self.assertEqual(encode('P14', [[4,7], [[0,0,1],[3,1]]]), b'2 2\n4 7\n0 0 1\n3 1\n')

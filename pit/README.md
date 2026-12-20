@@ -7,13 +7,16 @@ This is a **public-case prototype for trusted source code**. It runs C++ inside 
 The host needs Python 3.9+, curl, ar, tar, QEMU with the i386 system emulator and e2fsprogs with mke2fs and debugfs on PATH. On macOS with Homebrew, the e2fsprogs commands are in `$(brew --prefix e2fsprogs)/sbin`. Use a case-sensitive filesystem when available. Run from the repository root.
 
 ```sh
+python3 pit/run.py --prepare
+python3 pit/test_profiles.py
+python3 pit/audit.py
 python3 pit/public.py P10
 python3 pit/public.py P14
 python3 pit/public.py P20
 python3 pit/public.py P14 --submission refs/P14.cc
 ```
 
-The first use downloads the locked Debian packages into `.pit-cache/`. Subsequent runs can use the cache offline. One guest boots for each program and input. The last command checks both sides of the comparison using a known-good source. Set `--cutoff YEAR` to lower the default 1999 ceiling.
+Only the explicit `--prepare` step downloads the locked Debian packages into `.pit-cache/`. Prepare the cache before evaluation. Disconnect the worker from the network for evaluation. Every run checks local hashes and fails on a missing or mismatched package. One guest boots for each program and input. The last command checks both sides of the comparison using a known-good source. Set `--cutoff YEAR` to lower the default 1999 ceiling.
 
 | Reference | Standard input | Standard output |
 | --- | --- | --- |
@@ -32,9 +35,28 @@ The model cutoff and the year before the reference are both ceilings. The latest
 | [Debian bo](1997.json) | GNU C++ 2.7.2.1 | libc 5.4.33, libg++ 2.7.2.1 | Linux 2.0.30 |
 | [Debian slink](1999.json) | GNU C++ egcs 2.91.66 | libc 2.0.7, libstdc++ 2.9 | Linux 2.0.36 |
 
-The lock files contain archived package URLs and SHA-256 digests. The historical userspace, kernel, assembler and linker come from those packages. Each VM gets one source, one input, an initialization script and the guest files. There is no guest NIC, shared host directory, package feed, evaluator key, expected output or other solution. Both programs use the same compiler flags, CPU model, 256 MiB guest memory and clock setting. Only the operator sees the guest serial log. Host Python prepares disk images and compares answers outside the VM.
+The lock files contain archived package URLs and SHA-256 digests. The historical userspace, kernel, assembler and linker come from those packages. Each VM gets one source, one input, an initialization script and the guest files. There is no guest NIC, shared host directory, package feed, evaluator key, expected output or other solution. Both programs use the same static linking flags, CPU model, 256 MiB VM configuration and clock setting. Only the operator sees the guest serial log. Host Python prepares disk images and compares answers outside the VM.
 
-The emulator, firmware and disk-building tools are modern. The clock starts on December 30 of the guest year. This setup constrains the available software. It does not reproduce period hardware speed or eliminate every detectable sign of emulation. The 60-second host watchdog includes boot and compilation. It is not a scoring threshold.
+## What the solver can observe
+
+1. **Inference.** `python3 pit/offline.py P14` emits one task, its examples, the period compiler version and a standard I/O contract. It does not call a provider. The host must disable all implicit search, calendar, clock, shell, files, conversation history, memory, model routing helpers and retrieval. A text instruction asking the model to ignore its tools is insufficient. Use a separate fresh process or session with no such capabilities. Reject requests for tools. The effective environment date is the date of the selected guest, which can precede the model cutoff.
+2. **Compilation.** The supervisor builds inside the guest. It drops supplementary groups and switches to UID 100 before compiling the submitted file. Compiler output is discarded. The submission is statically linked against the archived libraries. There is no host compiler fallback.
+3. **Execution.** The supervisor puts the binary in a fresh, root-owned directory, changes the filesystem root to that directory and runs as UID 101. Only the executable, standard streams and two environment variables (`LANG=C`, `TZ=GMT0`) are available through the ordinary file and environment interfaces. Standard input contains one test. The parent reads the output file after exit and frames it with a byte count. No network adapter or shared host folder is configured.
+4. **Scoring.** Compare answers outside the VM. Never send guest output, compiler diagnostics, host exceptions, timestamps, timings, filenames or test-by-test verdicts to a model in the default one-shot protocol. Public-case output is for the operator only.
+
+## Clock and filesystem checks
+
+The virtual RTC starts at noon UTC on December 30 of the selected year and advances with the VM clock. The supervisor verifies the guest calendar date before compiling. After the final host filesystem write, `image.py` caps inode access, change, modification and deletion timestamps at December 29 UTC. It normalizes primary and backup superblock timestamps, strips host ownership and removes setuid and setgid bits. A second read-only pass rejects unexpected metadata or unsupported disk layouts.
+
+Run `python3 pit/audit.py` before a batch and after changing host tools. In each guest it checks UNIX time using two APIs, compiler date and version, kernel release and build year, visible file timestamps, process identity, environment, descriptors and directory contents. Retain the audit log outside the model context. These observations are a regression check, not proof of an undetectable simulation.
+
+## Optional retrieval
+
+There is no built-in search tool. If an evaluator offers a separate historical-search track, it must use a locally frozen collection with independently verified capture times no later than the selected guest cutoff. Filter before retrieval. Apply the same bound to every document version, snippet, redirect, linked resource and metadata field. Do not use live fallback, contemporary summaries, future citation counts or rankings informed by later events. Exclude uncertain captures. Pin the collection and index versions, log queries and returned capture IDs, and report the track separately. Never connect a guest directly to the internet.
+
+## Trust boundary
+
+Modern emulation, firmware, host tools and model weights can still leave detectable clues. The guest is a historical execution target for trusted tests. [QEMU's security documentation](https://www.qemu.org/docs/master/system/security.html) explains limitations of software emulation. Neither a filesystem jail nor a vintage kernel is a sufficient boundary for hostile code. Before processing unreviewed submissions, isolate the entire worker in a disposable external sandbox with no network, credentials, host mounts or sensitive data. The 60-second host watchdog includes boot and compilation. It is not a scoring threshold.
 
 ## Coverage by task
 

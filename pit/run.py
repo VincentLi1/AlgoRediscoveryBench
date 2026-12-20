@@ -5,11 +5,17 @@ import json
 import os
 from pathlib import Path
 import selectors
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+
+if __package__:
+    from .image import normalize
+else:
+    from image import normalize
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -34,8 +40,8 @@ def execute(*args, data=None):
                           check=True).stdout
 
 
-def prepare(year, temp, cache):
-    kernel, version = GUESTS[year]
+def prepare(year, temp, cache, *, fetch=False):
+    kernel, _ = GUESTS[year]
     lock = json.loads((HERE / f"{year}.json").read_text())
     root = temp / "root"
     root.mkdir()
@@ -43,7 +49,9 @@ def prepare(year, temp, cache):
     for name, (url, digest) in lock.items():
         package = cache / (name + ".deb")
         if not package.exists():
-            execute("curl", "-fsSL", "--retry", "2", "--max-time", "90",
+            if not fetch:
+                raise ValueError(f"Missing {name}. Run python3 pit/run.py --prepare before offline evaluation.")
+            execute("curl", "-q", "-fsSL", "--retry", "2", "--max-time", "90",
                     "--proto", "=https", "-o", temp / "download", url)
             if hashlib.sha256((temp / "download").read_bytes()).hexdigest() != digest:
                 raise ValueError(f"Archive mismatch for {name}")
@@ -51,7 +59,7 @@ def prepare(year, temp, cache):
         if hashlib.sha256(package.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Cache mismatch for {name}")
         execute("tar", "-xzf", "-", "-C", root, data=execute("ar", "p", package, "data.tar.gz"))
-    for directory in ("dev", "tmp", "work"):
+    for directory in ("dev", "tmp", "build", "jail"):
         (root / directory).mkdir(exist_ok=True)
     if year == 1997:
         (root / "lib/ld-linux.so.1").symlink_to("ld-linux.so.1.8.12")
@@ -68,42 +76,39 @@ def run(year, source, stdin, cache, timeout=60):
     with tempfile.TemporaryDirectory() as work:
         temp = Path(work)
         root = prepare(year, temp, cache / str(year))
-        (root / "work/main.cc").write_bytes(source)
-        (root / "work/input").write_bytes(stdin)
+        (root / "build/main.cc").write_bytes(source)
+        (root / "input").write_bytes(stdin)
+        shutil.copyfile(HERE / "guest.cc", root / "guest.cc")
+        for private in ("input", "guest.cc"):
+            (root / private).chmod(0o600)
         init = root / "sbin/init"
         init.write_text(f"""#!/bin/bash
 export PATH=/bin:/sbin:/usr/bin
 insmod /lib/modules/{kernel}/misc/serial.o
 exec >/dev/ttyS0 2>&1
-cd /work
+cd /
 g++ -v
-if g++ -O2 main.cc -o program
+if g++ -DYEAR={year} /guest.cc -o /guard && /guard
 then
-    echo ARB_START
-    ./program <input 2>/dev/null
-    status=$?
     echo
-    echo ARB_STATUS_$status
+    echo ARB_STATUS_0
 else
-    echo ARB_COMPILE_ERROR
+    echo ARB_FAILURE
 fi
 while :; do :; done
 """)
-        init.chmod(0o755)
-        # Do not expose host timestamps on input files.
-        epoch = 851990400 if year == 1997 else 915148800
-        for path in [*root.rglob("*"), root]:
-            if path.lstat().st_mtime > epoch:
-                os.utime(path, (epoch, epoch), follow_symlinks=False)
+        init.chmod(0o700)
         disk = temp / "root.img"
         execute("mke2fs", "-q", "-F", "-t", "ext2", "-O", "none", "-b", "1024",
                 "-I", "128", "-d", root, disk, "131072")
         execute("debugfs", "-w", disk, data=b"cd /dev\nmknod console c 4 0\nmknod ttyS0 c 4 64\nmknod null c 1 3\nmknod tty1 c 4 1\n")
+        normalize(disk, year)
+        normalize(disk, year, audit=True)
         cmd = ["qemu-system-i386", "-no-user-config", "-machine", "pc", "-cpu", "pentium",
                "-m", "256", "-nic", "none", "-boot", "a", "-drive",
                "file=boot.img,format=raw,if=floppy,readonly=on", "-drive",
                "file=root.img,format=raw,if=ide", "-display", "none", "-serial", "stdio",
-               "-monitor", "none", "-rtc", f"base={year}-12-30T12:00:00", "-no-reboot"]
+               "-monitor", "none", "-rtc", f"base={year}-12-30T12:00:00,clock=vm", "-no-reboot"]
         with subprocess.Popen(cmd, cwd=temp, stdin=subprocess.DEVNULL,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as vm:
             try:
@@ -116,27 +121,44 @@ while :; do :; done
                         if not chunk or len(log) > 16000000 or time.monotonic() >= deadline:
                             break
                         log.extend(chunk)
-                        if b'ARB_STATUS_' in log[-128:] and log.endswith(b'\n'):
+                        if log.endswith((b'ARB_STATUS_0\r\n', b'ARB_STATUS_0\n')):
                             break
-                        if b'ARB_COMPILE_ERROR' in log[-128:]:
+                        if log.endswith((b'ARB_FAILURE\r\n', b'ARB_FAILURE\n')):
                             break
             finally:
                 if vm.poll() is None:
                     vm.kill()
         log = bytes(log).replace(b'\r\n', b'\n')
         if (b'gcc version '+version.encode()) not in log or not log.endswith(b'ARB_STATUS_0\n'):
-            raise ValueError(f"Guest failed or timed out. Operator log: {log[-1200:]!r}")
-        return log.split(b'ARB_START\n', 1)[1].rsplit(b'\nARB_STATUS_', 1)[0]
+            raise ValueError("Guest compilation, execution, or clock check failed or timed out")
+        header = re.search(rb"^ARB_BYTES_([0-9]+)\n", log, re.M)
+        if not header:
+            raise ValueError("Missing result length")
+        result = log[header.end():-len(b'\nARB_STATUS_0\n')]
+        if len(result) != int(header[1]):
+            raise ValueError("Guest output length mismatch")
+        return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("problem")
-    parser.add_argument("source", type=Path)
+    parser.add_argument("--prepare", action="store_true", help="Download and verify packages only")
+    parser.add_argument("problem", nargs="?")
+    parser.add_argument("source", type=Path, nargs="?")
     parser.add_argument("--cutoff", type=int, default=1999)
     parser.add_argument("--cache", type=Path, default=ROOT / ".pit-cache")
     args = parser.parse_args()
     try:
+        if args.prepare:
+            if args.problem or args.source:
+                parser.error("Cannot prepare archives during evaluation")
+            for year in GUESTS:
+                with tempfile.TemporaryDirectory() as work:
+                    prepare(year, Path(work), args.cache / str(year), fetch=True)
+                print(f"Verified {year} archive")
+            sys.exit(0)
+        if not args.problem or not args.source:
+            parser.error("Provide a problem and source or use --prepare")
         year = profile(args.problem, args.cutoff)
         sys.stdout.buffer.write(run(year, args.source.read_bytes(), sys.stdin.buffer.read(), args.cache))
     except (ValueError, OSError, subprocess.CalledProcessError) as error:

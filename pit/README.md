@@ -17,7 +17,7 @@ python3 pit/public.py P20
 python3 pit/public.py P14 --submission refs/P14.cc
 ```
 
-Only the explicit `--prepare` step downloads the locked Debian packages into `.pit-cache/`. Prepare the cache before evaluation. Disconnect the worker from the network for evaluation. Every run checks local hashes and fails on a missing or mismatched package. One guest boots for each program and input. The last command checks both sides of the comparison using a known-good source. Set `--cutoff YEAR` to lower the default 1999 ceiling.
+Only the explicit `--prepare` step downloads the locked Debian packages into `.pit-cache/`. Prepare the cache before evaluation. Disconnect the worker from the network for evaluation. Every run checks local hashes and fails on a missing or mismatched package. One guest boots for each program and input. The last command checks both sides of the comparison using a known-good source.
 
 | Reference | Standard input | Standard output |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ The historical guest applies RLIMIT_CPU and RLIMIT_AS to the solution before exe
 
 ## Environment selection
 
-The model cutoff and the year before the reference are both ceilings. The latest compatible installed profile wins. If there is no eligible profile, the run stops before compilation. The year tags refer to selected publications, not necessarily the first solutions of these problems. P20 uses a 1999 suffix-sorting reference and also admits older solutions. Do not use that date as evidence that counting distinct substrings was new in 1999.
+The task year is **publication year minus one** for every model. The guest clock, filesystem timestamp limits and optional search use that year. The newest verified software release available by then supplies the kernel and toolchain. An older release never moves the clock back. If no release qualifies, the run stops before compilation. The year tags refer to selected publications, not necessarily the first solutions of these problems. P20 uses a 1999 suffix-sorting reference and also admits older solutions. Do not use that date as evidence that counting distinct substrings was new in 1999.
 
 | Guest | Compiler | Guest libraries | Kernel |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ The lock files contain archived package URLs and SHA-256 digests. The historical
 
 ## What the solver can observe
 
-1. **Inference.** Start a fresh session for each attempt. Either disable web search or provide [PIT web search](#optional-retrieval) through the evaluator. The selected guest sets the cutoff for search, which can precede the model cutoff. Keep the host clock, files, shell, prior conversations and other tools out of the session. Use `python3 pit/offline.py P14` for a request without tools or add `--text` to use the same prompt with PIT search. Save the first submitted program verbatim. No retries or repairs are allowed.
+1. **Inference.** Start a fresh session for each attempt. Either disable web search or provide [PIT web search](#optional-retrieval) through the evaluator. Search is limited to the task’s initial guest time. Keep the host clock, files, shell, prior conversations and other tools out of the session. Use `python3 pit/offline.py P14` for a request without tools or add `--text` to use the same prompt with PIT search. Save the first submitted program verbatim. No retries or repairs are allowed.
 2. **Compilation.** The supervisor builds inside the guest. It drops supplementary groups and switches to UID 100 before compiling the submitted file. Compiler output is discarded. The submission is statically linked against the archived libraries. There is no host compiler fallback.
 3. **Execution.** The supervisor puts the binary in a fresh, root-owned directory, changes the filesystem root to that directory and runs as UID 101. Only the executable, standard streams and two environment variables (`LANG=C`, `TZ=GMT0`) are available through the ordinary file and environment interfaces. Standard input contains one test. The parent reads the output file after exit and frames it with a byte count. No network adapter or shared host folder is configured.
 4. **Scoring.** Compare answers outside the VM. Never send guest output, compiler diagnostics, host exceptions, timestamps, timings, filenames or test-by-test verdicts to a model in the default one-shot protocol. Public-case output is for the operator only.
@@ -105,9 +105,10 @@ Modern emulation, firmware, host tools and model weights can still leave detecta
 
 | Tasks | Runtime status |
 | --- | --- |
-| P14, P20 | 1997 guest with reference programs and public checks |
-| P10 | 1999 guest with a reference program and public checks |
-| Other 14 modern tasks | Compatible 1999 guest, pending adapters and reference programs |
+| P14 | 1997 clock and toolchain, reference and public checks |
+| P20 | 1998 clock, 1997 toolchain, reference and public checks |
+| P10 | 2014 clock, 1999 toolchain, reference and public checks |
+| Other 14 modern tasks | 1999 toolchain with task-specific clocks, pending adapters and reference programs |
 | P13 (1959) | FORTRAN II candidate, no verified guest |
 | P05, P29, P18, P12, P17, P21, P24, P30, P07 (1969–79) | FORTRAN IV candidate, no verified guest |
 | P04 (1984) | Period C or FORTRAN 77 candidate, no verified guest |
@@ -115,10 +116,10 @@ Modern emulation, firmware, host tools and model weights can still leave detecta
 
 These are proposed language families for the unsupported problems. They are not executable profiles. No public test count is a substitute for testing the full input sizes on the selected runtime.
 
-Run `python3 pit/test_profiles.py` to check that the selector enforces both ceilings, an invalid archive fails before extraction and the public adapters encode the required input formats.
+Run `python3 pit/test_profiles.py` to check that the selector uses the year before publication and excludes later software, an invalid archive fails before extraction and the public adapters encode the required input formats.
 
 ## Remaining coverage
 
 For scientific tasks from the late 1950s and 1960s, start toolchain research with [FORTRAN](https://www.ibm.com/history/fortran). For the 1970s and 1980s consider period FORTRAN and C implementations. A language name or modern compiler compatibility flag does not establish historical availability. Require an archived release, libraries, an executable reference and a feasible memory profile before enabling a task. No verified cross-era popularity ranking is assumed. The 1997 and 1999 profiles use available GNU C++ toolchains for these algorithm tasks.
 
-The host may generate and check test data independently. Never expose later headers, generators, checker diagnostics, reference code, algorithm names or solution URLs to the solver. Record the guest lock hash, runner revision, task revision, language, model cutoff and test hashes with results. Report unsupported tasks separately. Do not mix demonstration runs with held-out pass@k.
+The host may generate and check test data independently. Never expose later headers, generators, checker diagnostics, reference code, algorithm names or solution URLs to the solver. Record the guest lock hash, runner revision, task revision, language, task year, model identifier and test hashes with results. Report unsupported tasks separately. Do not mix demonstration runs with held-out pass@k.

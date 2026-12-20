@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from run import ROOT, GUESTS, profile, run
+from run import toolchain, ROOT, GUESTS, profile, run
 
 
 def encode(pid, args):
@@ -20,14 +20,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('problem', choices=['P10', 'P14', 'P20'])
     parser.add_argument('--submission', type=Path, help='Trusted standalone C++ source')
-    parser.add_argument('--cutoff', type=int, default=1999)
     args = parser.parse_args()
     pid = args.problem
     try:
-        year = profile(pid, args.cutoff)
+        year = profile(pid)
+        vintage = toolchain(year)
     except ValueError as error:
         parser.error(str(error))
-    print(pid, year, GUESTS[year], flush=True)
+    print(pid, year, GUESTS[vintage], flush=True)
     ref = (ROOT / 'refs' / (pid+'.cc')).read_bytes()
     candidate = args.submission.read_bytes() if args.submission else None
     tests = [json.loads(line) for line in (ROOT/'public-tests.jsonl').read_text().splitlines()]

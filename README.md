@@ -2,7 +2,7 @@
 
 # AlgoRediscoveryBench
 
-**Can a model with a 1999 knowledge cutoff solve programming problems associated with later algorithms?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes five public tests and expected time and auxiliary space complexity.
+**Can a model solve a programming problem one year before its reference algorithm was published?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes five public tests and expected time and auxiliary space complexity.
 
 [Prompts](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
 
@@ -47,7 +47,7 @@ For P10, P14 and P20, use `python3 pit/offline.py P10` with the desired task ID 
 
 ## Historical execution
 
-The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. The default ceiling is the earlier of the model cutoff and the end of the year before the dated method. No compatible guest means no score.
+The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. Each task uses **publication year minus one**. The guest clock starts on December 30 of that year at noon UTC. The runner selects the newest verified toolchain available by then. The model’s training history does not change the task date. No compatible guest means no score.
 
 [Environment details and commands](pit/README.md) · [1997 package lock](pit/1997.json) · [1999 package lock](pit/1999.json)
 
@@ -63,7 +63,7 @@ Each problem has 80 cases. Five appear in the prompt and 75 are reserved for eva
 
 ## Run an evaluation
 
-1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture and model cutoff.
+1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture, task year and model identifier.
 2. Include the five public examples in the initial prompt. The `arguments` array holds positional arguments in order. Read `public_tests` for all five cases. Top-level `arguments` and `output` mirror the first example.
 3. Score independent attempts on separate tests with fixed time and memory limits. Accept any valid approach. For tasks with multiple valid outputs, check the requested property. The `validation` field in [public-tests.jsonl](public-tests.jsonl) names the rule.
 4. Report pass@1 by era. For pass@k, collect independent one-shot samples in fresh sessions with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.

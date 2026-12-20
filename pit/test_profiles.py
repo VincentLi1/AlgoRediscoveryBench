@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from run import HERE, ROOT, GUESTS, prepare, profile
+from run import HERE, ROOT, GUESTS, prepare, profile, toolchain
 from public import encode
 from offline import request
 from image import normalize, epoch
@@ -14,15 +14,19 @@ import struct
 
 
 class ProfileTests(unittest.TestCase):
-    def test_cutoff(self):
+    def test_publication_year(self):
         for task in json.loads((ROOT / "key.json").read_text())["problems"]:
-            for cutoff in (1996, 1997, 1999, 2025):
-                allowed = [y for y in GUESTS if y <= cutoff and y < task["year"]]
-                if allowed:
-                    self.assertEqual(profile(task["id"], cutoff), max(allowed))
-                else:
-                    with self.assertRaises(ValueError):
-                        profile(task["id"], cutoff)
+            year = profile(task["id"])
+            self.assertEqual(year, task["year"] - 1)
+            allowed = [y for y in GUESTS if y <= year]
+            if allowed:
+                self.assertEqual(toolchain(year), max(allowed))
+            else:
+                with self.assertRaises(ValueError):
+                    toolchain(year)
+        self.assertEqual(profile("P13"), 1958)
+        self.assertEqual(profile("P20"), 1998)
+        self.assertEqual(profile("P10"), 2014)
         with self.assertRaises(ValueError):
             profile("unknown")
 
@@ -59,7 +63,7 @@ class ProfileTests(unittest.TestCase):
             text = payload["messages"][0]["content"]
             self.assertIn("Submit one complete program.", text)
             self.assertIn("g++ -O2 -static main.cc -o program", text)
-            self.assertIn(GUESTS[profile(pid)][1], text)
+            self.assertIn(GUESTS[toolchain(profile(pid))][1], text)
             self.assertIn("libstdc++ 2.9" if pid == "P10" else "libg++ 2.7.2.1", text)
             self.assertEqual(text.count("Public test case"), 5)
             for private in ("http", "key.json", "Classic", "Modern", "QEMU", "ARB_"):

@@ -24,16 +24,18 @@ ROOT = HERE.parent
 GUESTS = {1997: ("2.0.30", "2.7.2.1"), 1999: ("2.0.36", "egcs-2.91.66")}
 
 
-def profile(pid, cutoff=1999):
+def profile(pid):
     tasks = json.loads((ROOT / "key.json").read_text())["problems"]
     task = next((x for x in tasks if x["id"] == pid), None)
     if task is None:
         raise ValueError("Unknown problem")
-    year = task["year"]
-    limit = min(cutoff, year - 1)
-    eligible = [y for y in GUESTS if y <= limit]
+    return task["year"] - 1
+
+
+def toolchain(year):
+    eligible = [v for v in GUESTS if v <= year]
     if not eligible:
-        raise ValueError(f"{pid} needs a guest from {limit} or earlier. No compatible guest.")
+        raise ValueError(f"No compatible guest available by {year}")
     return max(eligible)
 
 
@@ -83,10 +85,11 @@ def run(year, source, stdin, cache, timeout=60, *, cpu_seconds=0, memory_mib=0, 
     if any(type(v) is not int or not 0 <= v <= maximum
            for v, maximum in [(cpu_seconds, 3600), (memory_mib, 2048)]):
         raise ValueError("Invalid guest resource limits")
-    kernel, version = GUESTS[year]
+    vintage = toolchain(year)
+    kernel, version = GUESTS[vintage]
     with tempfile.TemporaryDirectory() as work:
         temp = Path(work)
-        root = prepare(year, temp, cache / str(year))
+        root = prepare(vintage, temp, cache / str(vintage))
         (root / "build/main.cc").write_bytes(source)
         (root / "input").write_bytes(stdin)
         shutil.copyfile(HERE / "guest.cc", root / "guest.cc")
@@ -168,7 +171,6 @@ if __name__ == "__main__":
     parser.add_argument("--prepare", action="store_true", help="Download and verify packages only")
     parser.add_argument("problem", nargs="?")
     parser.add_argument("source", type=Path, nargs="?")
-    parser.add_argument("--cutoff", type=int, default=1999)
     parser.add_argument("--cache", type=Path, default=ROOT / ".pit-cache")
     args = parser.parse_args()
     try:
@@ -182,7 +184,7 @@ if __name__ == "__main__":
             sys.exit(0)
         if not args.problem or not args.source:
             parser.error("Provide a problem and source or use --prepare")
-        year = profile(args.problem, args.cutoff)
+        year = profile(args.problem)
         sys.stdout.buffer.write(run(year, args.source.read_bytes(), sys.stdin.buffer.read(), args.cache))
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.error(str(error))

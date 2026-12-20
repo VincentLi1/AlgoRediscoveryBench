@@ -1,6 +1,6 @@
 {
   "scope": "Classic covers reference years through 1999. Modern starts in 2000. Dates identify a selected reference for a method, including later improvements to older problems. Score pass@k by accepted output within fixed time and memory limits. Any algorithm qualifies. The complexity targets guide the solver. Passing does not establish an asymptotic bound or historical rediscovery.",
-  "implementation": "The function prompts adapt Library Checker tasks. Use input and output adapters before running the upstream judge. Preserve checker support for multiple valid answers. Timings are upstream settings only. Set and calibrate local time and memory caps before comparing models. P10, P14 and P20 have historical public checks. See pit/README.md for coverage.",
+  "implementation": "The tasks adapt Library Checker problems. All 30 have historical execution environments, input and output adapters, and tested reference programs. The benchmark uses the limits in pit/grade.py and the answer checks in heldout.py. Upstream timings and case counts are provided for context.",
   "revision": "3fa0e478c1440b8cf2c0c119a49c3bca70b1cfb8",
   "problems": [
     {

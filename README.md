@@ -2,9 +2,9 @@
 
 # AlgoRediscoveryBench
 
-**Can a model solve a programming problem one year before its reference algorithm was published?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes five public tests and expected time and auxiliary space complexity.
+**Can a model solve a programming problem one year before its reference algorithm was published?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with coding tasks. Each solver prompt specifies a language, five public tests, and expected time and auxiliary space complexity.
 
-[Prompts](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
+[All 30 environments](#historical-execution) · [Task data](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
 
 ## Try a problem
 
@@ -54,19 +54,62 @@ For any task, use `python3 pit/offline.py P10` with the desired task ID to expor
 
 ## Historical execution
 
-All 30 tasks have executable references. Each task uses **publication year minus one** and assigns the same language, machine and limits to both the reference and the submission. Each Linux and UNIX clock starts on December 30 at noon UTC. The IBM card interface has no calendar.
+All 30 reference programs passed their 80 cases each, for **2,400 successful checks**. Each submission runs with the same language, machine and limits as its reference.
 
-| Task years | Language and software | Machine | Problems |
-| --- | --- | --- | --- |
-| 1958–1974 | IBM FORTRAN II | IBM 704 | 9 |
-| 1978–1996 | C, Sixth Edition UNIX | PDP-11 | 4 |
-| 1997–1998 | GNU C++ 2.7.2.1, Debian bo | Pentium | 2 |
-| 2002–2019 | GNU C++ egcs 2.91.66, Debian slink | Pentium III through Haswell, by year | 14 |
-| 2021 | Python 3.4.2, Debian Jessie | Haswell | 1 |
+**Task year = publication year − 1.** Click a problem for its reference code or a year for the selected publication or supporting citation. The publication year can refer to a textbook, preprint or later improvement. The last two columns date the compiler or interpreter version and the hardware family. Both must be available by the task year.
 
-[Set up the runners](pit/README.md) · [Find a problem’s hardware and limits](pit/README.md#assignments) · [Review isolation limits](pit/README.md#trust-boundary)
+| Problem | Published | Task year | Language and release | Hardware and introduction |
+| --- | ---: | ---: | --- | --- |
+| [P13 · Cheapest Route](refs/P13.f) | [1959](https://www.cs.yale.edu/homes/lans/readings/routing/dijkstra-routing-1959.pdf) | 1958 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P05 · Shortest Recurrence](refs/P05.f) | [1969](https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI411.pdf) | 1968 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P29 · Multiply Two Polynomials](refs/P29.f) | [1971](https://doi.org/10.2307/2004932) | 1970 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P18 · Mutual Reachability](refs/P18.f) | [1972](https://epubs.siam.org/doi/abs/10.1137/0201010) | 1971 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P12 · Pair the Teams](refs/P12.f) | [1973](https://epubs.siam.org/doi/10.1137/0202019) | 1972 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P17 · Closest Locations](refs/P17.f) | [1975](https://euro.ecom.cmu.edu/people/faculty/mshamos/1975ClosestPoint.pdf) | 1974 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P21 · Growing Network](refs/P21.f) | [1975](https://collaborate.princeton.edu/en/publications/efficiency-of-a-good-but-not-linear-set-union-algorithm/) | 1974 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P24 · Longest Climb](refs/P24.f) | [1975](https://www.sciencedirect.com/science/article/pii/0012365X7590103X) | 1974 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P30 · Mirrors at Every Center](refs/P30.f) | [1975](https://cir.nii.ac.jp/crid/1360855569592894976) | 1974 | FORTRAN II (1958) | IBM 704 (1954) |
+| [P07 · Two Choices per Clause](refs/P07.c) | [1979](https://www.sciencedirect.com/science/article/abs/pii/0020019079900024) | 1978 | C · UNIX V6 cc (1975) | PDP-11 (1970) |
+| [P04 · Deepest Shared Ancestor](refs/P04.c) | [1984](https://epubs.siam.org/doi/10.1137/0213024) | 1983 | C · UNIX V6 cc (1975) | PDP-11 (1970) |
+| [P28 · Live Interval Totals](refs/P28.c) | [1994](https://onlinelibrary.wiley.com/doi/10.1002/spe.4380240306) | 1993 | C · UNIX V6 cc (1975) | PDP-11 (1970) |
+| [P01 · Prefix Matches](refs/P01.c) | [1997](https://www.cambridge.org/core/books/algorithms-on-strings-trees-and-sequences/F0B095049C7E6EF5356F0A26686C20D3) | 1996 | C · UNIX V6 cc (1975) | PDP-11 (1970) |
+| [P14 · Changing Components](refs/P14.cc) | [1998](https://researchprofiles.ku.dk/en/publications/poly-logarithmic-deterministic-fully-dynamic-algorithms-for-conne/) | 1997 | C++ · GCC 2.7.2.1 (1996) | Pentium (1993) |
+| [P20 · Count Distinct Substrings](refs/P20.cc) | [1999](https://avadeaux.net/larsson.dogma.net/ssrev-tr.pdf) | 1998 | C++ · GCC 2.7.2.1 (1996) | Pentium (1993) |
+| [P03 · Moving Branches](refs/P03.cc) | [2003](https://arxiv.org/abs/cs/0310065) | 2002 | C++ · egcs 2.91.66 (1999) | Pentium III (1999) |
+| [P25 · Split Every Set](refs/P25.cc) | [2006](https://arxiv.org/abs/cs/0611101) | 2005 | C++ · egcs 2.91.66 (1999) | Pentium III (1999) |
+| [P15 · Shared Letters in Order](refs/P15.cc) | [2007](https://arxiv.org/abs/0707.3619) | 2006 | C++ · egcs 2.91.66 (1999) | Pentium III (1999) |
+| [P16 · Flexible Matches](refs/P16.cc) | [2007](https://www.sciencedirect.com/science/article/pii/S002001900600250X) | 2006 | C++ · egcs 2.91.66 (1999) | Pentium III (1999) |
+| [P23 · Order the Endings](refs/P23.cc) | [2009](https://cin.ufpe.br/~paguso/courses/if767/bib/Nong_2009.pdf) | 2008 | C++ · egcs 2.91.66 (1999) | Core 2 Duo (2006) |
+| [P26 · Rank Inside a Window](refs/P26.cc) | [2009](https://arxiv.org/abs/0903.4726) | 2008 | C++ · egcs 2.91.66 (1999) | Core 2 Duo (2006) |
+| [P19 · Longest Climb in a Window](refs/P19.cc) | [2010](https://arxiv.org/abs/2404.04795) | 2009 | C++ · egcs 2.91.66 (1999) | Core 2 Duo (2006) |
+| [P06 · Most Frequent in a Window](refs/P06.cc) | [2011](https://arxiv.org/abs/1101.4068) | 2010 | C++ · egcs 2.91.66 (1999) | Core 2 Duo (2006) |
+| [P08 · No Square Divisors](refs/P08.cc) | [2011](https://arxiv.org/abs/1107.4890) | 2010 | C++ · egcs 2.91.66 (1999) | Core 2 Duo (2006) |
+| [P27 · Maximal Repetitions](refs/P27.cc) | [2014](https://arxiv.org/abs/1406.0263) | 2013 | C++ · egcs 2.91.66 (1999) | Sandy Bridge (2011) |
+| [P10 · New Palindromes](refs/P10.cc) | [2015](https://arxiv.org/abs/1506.04862) | 2014 | C++ · egcs 2.91.66 (1999) | Sandy Bridge (2011) |
+| [P22 · Clamps and Totals](refs/P22.cc) | [2016](https://rusunoi.github.io/books/National-Team-Thesis/2016.pdf#page=113) | 2015 | C++ · egcs 2.91.66 (1999) | Sandy Bridge (2011) |
+| [P02 · Count Every Target](refs/P02.cc) | [2018](https://arxiv.org/abs/1807.11597) | 2017 | C++ · egcs 2.91.66 (1999) | Haswell (2013) |
+| [P11 · Distant Term](refs/P11.cc) | [2020](https://arxiv.org/abs/2008.08822) | 2019 | C++ · egcs 2.91.66 (1999) | Haswell (2013) |
+| [P09 · Mirrors at Both Ends](refs/P09.py) | [2022](https://arxiv.org/abs/2210.02292) | 2021 | Python 3.4.2 (2014) | Haswell (2013) |
 
-These are conservative compatibility targets. Some machines and compilers are considerably older than the task date. Virtual CPU models approximate instruction sets. Timings depend on the host. The runners require macOS and reviewed code or an isolated external worker.
+The UNIX and Linux clocks start on December 30 of the task year at noon UTC. The IBM 704 reads cards and has no calendar. Hardware dates refer to the original families. The simulators run on modern hosts, and their speed depends on the host. These dates document historical availability. They cannot establish that emulation is undetectable.
+
+<details>
+<summary>Sources for release years and guest software</summary>
+
+**Compilers and interpreters**
+
+- The [IBM 704](https://columbia.edu/cu/computinghistory/704.html) dates to 1954. Its [machine manual](https://bitsavers.org/pdf/ibm/704/24-6661-2_704_Manual_1955.pdf) appeared in 1955. [FORTRAN II](https://www.computerconservationsociety.org/resurrection/res34.htm) followed in 1958.
+- The [PDP-11 family](https://www.computerhistory.org/revolution/minicomputers/11/366/1946) began in 1970. The C compiler comes from [Sixth Edition UNIX](https://www.tuhs.org/cgi-bin/utree.pl?file=V6), released in 1975.
+- The [GCC release history](https://gcc.gnu.org/releases.html) dates 2.7.2.1 to 1996 and egcs 1.1.2 to 1999. The latter [reports version 2.91.66](https://gcc.gnu.org/pipermail/gcc-bugs/1999-March/013669.html). The runners use [Debian bo](pit/1997.json) from 1997 and [Debian slink](pit/1999.json) from 1999, respectively. See the [Debian release history](https://www.debian.org/doc/manuals/project-history/releases.en.html).
+- [Python 3.4.2](https://www.python.org/downloads/release/python-342/) appeared in 2014. P09 uses [archived packages](pit/python34.json) from [Debian Jessie](https://www.debian.org/releases/jessie/), first released in 2015.
+
+**Intel processor families**
+
+Intel documents the [Pentium](https://www.intel.com/pressroom/kits/quickrefyr.htm) (1993), [Pentium III](https://www.intel.com/pressroom/archive/releases/1999/dp022699.htm) (1999) and [Core 2 Duo](https://www.intel.com/pressroom/archive/releases/2006/20060727comp.htm) (2006). The [Core i7-2600](https://www.intel.com/content/www/us/en/products/sku/52213/intel-core-i72600-processor-8m-cache-up-to-3-80-ghz/specifications.html) and [Core i7-4770](https://www.intel.com/content/www/us/en/products/sku/75122/intel-core-i74770-processor-8m-cache-up-to-3-90-ghz/specifications.html) document Sandy Bridge (2011) and Haswell (2013). The runner selects the corresponding [QEMU CPU family](https://www.qemu.org/docs/master/system/qemu-cpu-models.html).
+
+</details>
+
+[Set up the macOS runners](pit/README.md) · [Memory and time limits](pit/README.md#assignments) · [Isolation and safe execution](pit/README.md#trust-boundary)
 
 ## Check the resource limits
 

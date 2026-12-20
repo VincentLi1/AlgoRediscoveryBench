@@ -32,9 +32,9 @@ Omit the submission option to run the corresponding reference. Each command abov
 
 ## Assignments
 
-Each year is the selected publication year minus one. The five software installations use different CPU settings within the Linux runner. Memory below is the machine configuration or the V6 process address space. The last column gives the per-case instruction or CPU limit and, for Linux, the process address-space cap.
+The task year is the selected publication year minus one. See the [publication, software and hardware dates](../README.md#historical-execution) for each problem. The five software installations use different CPU settings within the Linux runner. Memory below is the machine configuration or the V6 process address space. The last column gives the per-case instruction or CPU limit and, for Linux, the process address-space cap.
 
-| Task | Year | Language | Machine | Limit |
+| Task | Task year | Language | Machine | Limit |
 | --- | ---: | --- | --- | --- |
 | [P13 · Cheapest Route](../refs/P13.f) | 1958 | FORTRAN II | IBM 704, 32K words | 20M steps |
 | [P05 · Shortest Recurrence](../refs/P05.f) | 1968 | FORTRAN II | IBM 704, 32K words | 22M steps |

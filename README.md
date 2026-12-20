@@ -1,6 +1,6 @@
-# Relic-30
+# AlgoRediscoveryBench
 
-**Can a model with a 1999 knowledge cutoff solve programming problems associated with later algorithms?** Relic-30 pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes three public tests and expected time and auxiliary space complexity.
+**Can a model with a 1999 knowledge cutoff solve programming problems associated with later algorithms?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes three public tests and expected time and auxiliary space complexity.
 
 [Prompts](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
 

@@ -1,4 +1,4 @@
-"""Browse Relic-30 prompts and check the local dataset with Python 3."""
+"""Browse AlgoRediscoveryBench prompts and check the local dataset with Python 3."""
 import argparse
 from collections import Counter
 from html import unescape

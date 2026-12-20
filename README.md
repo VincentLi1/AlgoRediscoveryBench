@@ -30,28 +30,19 @@ After each character arrives, count the distinct nonempty palindromic substrings
 
 ## One-shot evaluation
 
-Use a fresh, tool-free inference session for each attempt. Disable live web search, date injection, browsing, memory, connectors and provider-side retrieval. Keep the model separate from the operator's host. Submit the answer once, with no access to guest logs, outputs or timing. The benchmark runs the submitted code in a historical guest. It does not run the model itself.
+Start each attempt in a fresh session. **Either disable web search or provide [point-in-time (PIT) web search](pit/README.md#optional-retrieval)** limited to information available by the selected historical cutoff. Report results for the two modes separately.
 
-For the three tasks with working public adapters, export a request template with `python3 pit/offline.py P10`. It requests one completion with the assigned compiler, flags, libraries and I/O format. Tool selection is disabled. Save the first response unchanged before running any tests. Compilation errors and incorrect answers count as failed attempts. Exclude infrastructure failures and report them separately. Use `--text` to export only the message body.
+**The evaluator** selects the model and configures the session. Keep current dates, prior conversations, hidden hints and other external tools out of the model’s context.
 
-**The benchmark** supplies the reviewed task, five examples, fixed compiler and libraries, guest clock, filesystem and I/O contract. It checks the exported message against a pinned digest. Compilation and testing happen after submission. No results flow back to the model.
+**The benchmark** supplies the task, five examples, compiler, libraries and I/O contract. It checks the exported message against a pinned digest. The submitted program runs in a historical guest after the model gives its final answer. The model receives no compiler diagnostics, test results or timing information.
 
-**The evaluator** chooses a model appropriate to the cutoff, starts each attempt with clean context, and keeps later information, hidden hints and tools out of the inference session. The benchmark trusts the evaluator to configure that session fairly.
-
-Report any evaluator-supplied historical search separately under the [optional retrieval protocol](pit/README.md#optional-retrieval). The default benchmark provides no search service.
+For P10, P14 and P20, use `python3 pit/offline.py P10` with the desired task ID to export a request without tools. For PIT search, add `--text` and supply the message to your own historical search setup. Save the first submitted program unchanged. Compilation errors and incorrect answers count as failed attempts. Report infrastructure failures separately.
 
 ## Historical execution
 
 The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. The default ceiling is the earlier of the model cutoff and the end of the year before the dated method. No compatible guest means no score.
 
 [Environment details and commands](pit/README.md) · [1997 package lock](pit/1997.json) · [1999 package lock](pit/1999.json)
-
-| ID | Replacement task | Dated reference | Public cases |
-| --- | --- | --- | --- |
-| P14 | Changing Components | [Dynamic connectivity, 1998](https://researchprofiles.ku.dk/en/publications/poly-logarithmic-deterministic-fully-dynamic-algorithms-for-conne/) | 5 |
-| P20 | Count Distinct Substrings | [Faster Suffix Sorting, 1999](https://avadeaux.net/larsson.dogma.net/ssrev-tr.pdf) | 5 |
-
-These IDs replaced two pre-FORTRAN problems. Keep the dataset commit with results to distinguish versions. The earliest remaining reference is 1959.
 
 ## Check the resource limits
 

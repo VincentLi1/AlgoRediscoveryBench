@@ -11,24 +11,27 @@
 With Python 3.9 or later, run these commands in the repository root. No dependencies or API keys are needed.
 
 ```sh
-python3 benchmark.py show P10
+python3 benchmark.py show P13
 python3 benchmark.py list
 python3 benchmark.py check
 ```
 
 For a browser view, open [problems.html](problems.html) locally after cloning. Use **Copy prompt** to send one task to a model. Keep [key.html](key.html) with the evaluator.
 
-### P10 · New Palindromes
+### P13 · Cheapest Route
 
-After each character arrives, count the distinct nonempty palindromic substrings seen so far. The target is linear time and linear auxiliary space for up to one million lowercase letters.
+Find the cheapest path from `s` to `t` in a directed graph. Each edge `[u, v, w]` goes from `u` to `v` and costs `w ≥ 0`. Return the minimum cost and any optimal path without repeated vertices. If no path exists, return `[-1, []]`.
 
-| Input string | Output |
-| --- | --- |
-| `abcaa` | `[1,2,3,3,4]` |
-| `aaaa` | `[1,2,3,4]` |
-| `abcaabc` | `[1,2,3,3,4,4,4]` |
-| `z` | `[1]` |
-| `abba` | `[1,2,3,4]` |
+![The path from 0 through 2 and 1 to 3 costs 6. Going directly from 0 to 1 and then to 3 costs 10.](assets/cheapest-route.png)
+
+```text
+cheapestRoute(4, [[0,1,7], [0,2,2], [2,1,1], [1,3,3]], 0, 3)
+→ [6, [0, 2, 1, 3]]
+```
+
+The extra stop at vertex 2 cuts the cost of reaching vertex 1 from 7 to 3. Both routes then pay 3 to reach vertex 3.
+
+For up to 500,000 vertices and 500,000 edges, aim for **O((n + m) log n)** time and **O(n + m)** auxiliary space.
 
 ## One-shot evaluation
 

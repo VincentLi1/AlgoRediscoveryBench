@@ -1,4 +1,4 @@
-"""Compare trusted standalone programs against the three disclosed examples."""
+"""Compare trusted standalone programs against the five disclosed examples."""
 import argparse
 import json
 from pathlib import Path
@@ -32,8 +32,8 @@ def main():
     candidate = args.submission.read_bytes() if args.submission else None
     tests = [json.loads(line) for line in (ROOT/'public-tests.jsonl').read_text().splitlines()]
     tests = [test for test in tests if test['problem_id'] == pid]
-    if len(tests) != 3:
-        raise ValueError("Expected three public tests")
+    if len(tests) != 5:
+        raise ValueError("Expected five public tests")
     for case in tests:
         data = encode(pid, case['arguments'])
         def evaluate(source):

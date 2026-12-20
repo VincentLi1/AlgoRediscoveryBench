@@ -14,8 +14,8 @@ YEAR = profile("P20")
 def cases(submission=False):
     tests = [json.loads(line) for line in (ROOT/"public-tests.jsonl").read_text().splitlines()]
     public = [t for t in tests if t["problem_id"] == "P20"]
-    if len(public) != 3:
-        raise ValueError("Expected three P20 public cases")
+    if len(public) != 5:
+        raise ValueError("Expected five P20 public cases")
     for test in public:
         for name in (("submission",) if submission else ("reference", "rolling", "table")):
             yield test["case_id"], name, test["arguments"][0], test["output"], 3, 16, "pass"

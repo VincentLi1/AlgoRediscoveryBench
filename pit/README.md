@@ -27,6 +27,18 @@ Only the explicit `--prepare` step downloads the locked Debian packages into `.p
 
 Write standalone programs with a main function. Separate integer outputs with whitespace. For other tasks the function prompts remain dataset records. No automatic translation from modern programming languages is allowed.
 
+## Private cases
+
+Keep private files on the evaluator side. Each gzip file named `Pxx.jsonl.gz` holds 75 JSON lines with the public case schema, private visibility, a size category and IDs ending in H01 through H75. Each pack has 74 small tests and one maximum-size test. Small tests use direct solutions or exhaustive search where feasible. Large cases use constructed inputs with independently predictable answers or a separate numerical calculation.
+
+`python3 heldout.py` checks counts, case IDs, validation labels, duplicate inputs, overlap with public examples and the presence of a maximum case label. For problems accepting several answers, it checks witness consistency against the supplied optimum or partition. It trusts oracle values and optimality. These checks alone cannot certify every answer or establish the required asymptotic complexity.
+
+For P10, P14 and P20, run the historical reference or specify a reviewed source with `--submission`. The following example checks the largest P20 input. Remove `--maximum-only` to run the whole pack. Each case boots a new guest. Calibrate and record the same limits for both programs before scoring.
+
+```sh
+python3 pit/private.py P20 --maximum-only --cpu-seconds 5 --memory-mib 64
+```
+
 ## Resource calibration for P20
 
 Run from the repository root after the package preparation step. Use only trusted standalone programs.
@@ -37,11 +49,11 @@ python3 pit/calibrate.py --submission refs/P20.cc
 python3 pit/calibrate.py --submission controls/P20.cc
 ```
 
-The first command checks all 15 expected outcomes. The second grades the reference. The third grades the intentionally slow control and should exit unsuccessfully. Add `--stress-only` to skip the three public inputs. The ordinary public example checker does not apply these stress limits.
+The first command checks all 21 expected outcomes. The second grades the reference. The third grades the intentionally slow control and should exit unsuccessfully. Add `--stress-only` to skip the five public inputs. The ordinary public example checker does not apply these stress limits.
 
 | Test | Input length | CPU | Virtual address space | Expected outcome |
 | --- | ---: | ---: | ---: | --- |
-| Three public cases | 3–6 | 3 s | 16 MiB | All three programs pass |
+| Five public cases | 1–6 | 3 s | 16 MiB | All three programs pass |
 | Time | 100,000 | 3 s | 64 MiB | Reference passes, rolling row exceeds CPU budget |
 | Time recheck | 100,000 | 180 s | 64 MiB | Rolling row passes |
 | Space | 3,200 | 3 s | 16 MiB | Reference passes, full table allocation fails |

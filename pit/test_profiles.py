@@ -57,16 +57,21 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual(payload["tool_choice"], "none")
             self.assertEqual(len(payload["messages"]), 1)
             text = payload["messages"][0]["content"]
-            self.assertIn("Submit once.", text)
+            self.assertIn("Submit one complete program.", text)
             self.assertIn("g++ -O2 -static main.cc -o program", text)
             self.assertIn(GUESTS[profile(pid)][1], text)
             self.assertIn("libstdc++ 2.9" if pid == "P10" else "libg++ 2.7.2.1", text)
-            self.assertEqual(text.count("Public test case"), 3)
+            self.assertEqual(text.count("Public test case"), 5)
             for private in ("http", "key.json", "Classic", "Modern", "QEMU", "ARB_"):
                 self.assertNotIn(private, text)
         for pid in ("P13", "P02"):
             with self.assertRaises(ValueError):
                 request(pid)
+
+    def test_injected_context(self):
+        with patch.dict("offline.CONTRACTS", {"P10": "Today is 2026-12-19."}):
+            with self.assertRaisesRegex(ValueError, "Unreviewed"):
+                request("P10")
 
     def test_ext2_dates(self):
         with tempfile.TemporaryDirectory() as directory:

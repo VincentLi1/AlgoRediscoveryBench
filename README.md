@@ -1,6 +1,6 @@
 # AlgoRediscoveryBench
 
-**Can a model with a 1999 knowledge cutoff solve programming problems associated with later algorithms?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes three public tests and expected time and auxiliary space complexity.
+**Can a model with a 1999 knowledge cutoff solve programming problems associated with later algorithms?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes five public tests and expected time and auxiliary space complexity.
 
 [Prompts](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
 
@@ -25,12 +25,18 @@ After each character arrives, count the distinct nonempty palindromic substrings
 | `abcaa` | `[1,2,3,3,4]` |
 | `aaaa` | `[1,2,3,4]` |
 | `abcaabc` | `[1,2,3,3,4,4,4]` |
+| `z` | `[1]` |
+| `abba` | `[1,2,3,4]` |
 
 ## One-shot evaluation
 
 Use a fresh, tool-free inference session for each attempt. Disable live web search, date injection, browsing, memory, connectors and provider-side retrieval. Keep the model separate from the operator's host. Submit the answer once, with no access to guest logs, outputs or timing. The benchmark runs the submitted code in a historical guest. It does not run the model itself.
 
-For the three tasks with working public adapters, export a request template with `python3 pit/offline.py P10`. It requests one completion with the assigned compiler, flags, libraries and I/O format. Tool selection is disabled. Save the first response unchanged before running any tests. Compilation errors and incorrect answers count as failed attempts. Exclude infrastructure failures and report them separately. The evaluator must verify that the inference provider honors those restrictions. A provider that injects current information is ineligible for this protocol.
+For the three tasks with working public adapters, export a request template with `python3 pit/offline.py P10`. It requests one completion with the assigned compiler, flags, libraries and I/O format. Tool selection is disabled. Save the first response unchanged before running any tests. Compilation errors and incorrect answers count as failed attempts. Exclude infrastructure failures and report them separately. Use `--text` to export only the message body.
+
+**The benchmark** supplies the reviewed task, five examples, fixed compiler and libraries, guest clock, filesystem and I/O contract. It checks the exported message against a pinned digest. Compilation and testing happen after submission. No results flow back to the model.
+
+**The evaluator** chooses a model appropriate to the cutoff, starts each attempt with clean context, and keeps later information, hidden hints and tools out of the inference session. The benchmark trusts the evaluator to configure that session fairly.
 
 Report any evaluator-supplied historical search separately under the [optional retrieval protocol](pit/README.md#optional-retrieval). The default benchmark provides no search service.
 
@@ -42,8 +48,8 @@ The submission and its reference must compile and run in separate, clean copies 
 
 | ID | Replacement task | Dated reference | Public cases |
 | --- | --- | --- | --- |
-| P14 | Changing Components | [Dynamic connectivity, 1998](https://researchprofiles.ku.dk/en/publications/poly-logarithmic-deterministic-fully-dynamic-algorithms-for-conne/) | 3 |
-| P20 | Count Distinct Substrings | [Faster Suffix Sorting, 1999](https://avadeaux.net/larsson.dogma.net/ssrev-tr.pdf) | 3 |
+| P14 | Changing Components | [Dynamic connectivity, 1998](https://researchprofiles.ku.dk/en/publications/poly-logarithmic-deterministic-fully-dynamic-algorithms-for-conne/) | 5 |
+| P20 | Count Distinct Substrings | [Faster Suffix Sorting, 1999](https://avadeaux.net/larsson.dogma.net/ssrev-tr.pdf) | 5 |
 
 These IDs replaced two pre-FORTRAN problems. Keep the dataset commit with results to distinguish versions. The earliest remaining reference is 1959.
 
@@ -51,12 +57,16 @@ These IDs replaced two pre-FORTRAN problems. Keep the dataset commit with result
 
 P20 includes a [resource calibration experiment](pit/README.md#resource-calibration-for-p20). Three programs solve the public examples. Larger inputs test whether a correct quadratic solution exceeds the guest CPU budget and whether a quadratic table exceeds the address-space budget. Both controls must return the right answer on the same inputs when their respective limits are relaxed.
 
-After guest setup, run `python3 pit/calibrate.py --jobs 2`. These disclosed stress cases are for calibration only. They are separate from the 90 public examples and from any held-out score.
+After guest setup, run `python3 pit/calibrate.py --jobs 2`. These disclosed stress cases are for calibration only. They are separate from the 150 public examples and from any held-out score.
+
+## Private test packs
+
+Each problem has 80 cases. Five appear in the prompt and 75 are reserved for evaluation, including at least one input at a stated maximum. The 30 compressed packs are distributed separately. Extract them into the ignored `.heldout/` directory and run `python3 heldout.py`. See [operator instructions](pit/README.md#private-cases) for the scope of these checks. A clone alone contains the public cases.
 
 ## Run an evaluation
 
 1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture and model cutoff.
-2. Include the three public examples in the initial prompt. The `arguments` array holds positional arguments in order. Read `public_tests` for all three cases. Top-level `arguments` and `output` mirror the first example.
+2. Include the five public examples in the initial prompt. The `arguments` array holds positional arguments in order. Read `public_tests` for all five cases. Top-level `arguments` and `output` mirror the first example.
 3. Score independent attempts on separate tests with fixed time and memory limits. Accept any valid approach. For tasks with multiple valid outputs, check the requested property. The `validation` field in [public-tests.jsonl](public-tests.jsonl) names the rule.
 4. Report pass@1 by era. For pass@k, collect independent one-shot samples in fresh sessions with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.
 

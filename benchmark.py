@@ -29,19 +29,19 @@ def validate(prompts):
     check(ids == {k["id"] for k in key}, "Key mismatch")
     check(Counter(k["era"] for k in key) == {"Classic": 15, "Modern": 15}, "Era split")
     check(all((k["year"] <= 1999) == (k["era"] == "Classic") for k in key), "Year mismatch")
-    check(len({t["case_id"] for t in cases}) == len(cases) == 90, "Expected 90 unique cases")
+    check(len({t["case_id"] for t in cases}) == len(cases) == 150, "Expected 150 unique cases")
     for p in prompts:
         pid = p["id"]
         tests = [t for t in cases if t["problem_id"] == pid]
-        check(len(tests) == 3 and all(t["visibility"] == "public" for t in tests), pid)
-        check(len({json.dumps(t["arguments"]) for t in tests}) == 3, pid)
+        check(len(tests) == 5 and all(t["visibility"] == "public" for t in tests), pid)
+        check(len({json.dumps(t["arguments"]) for t in tests}) == 5, pid)
         examples = re.findall(r"Arguments in order = (.*?)\nOutput = (.*?)\n", p["prompt"])
         parsed = [{"arguments": json.loads(a), "output": json.loads(b)} for a, b in examples]
         check(parsed == p["public_tests"] == [
             {"arguments": t["arguments"], "output": t["output"]} for t in tests
         ], f"{pid} examples disagree")
         check(p["time"] in p["prompt"] and p["space"] in p["prompt"], pid)
-    print("Verified 30 prompts, 15 classic and 15 modern, with 90 public cases.")
+    print("Verified 30 prompts, 15 classic and 15 modern, with 150 public cases.")
 
 
 def main():

@@ -36,6 +36,12 @@ int main(int argc, char **argv, char **env) {
     for(int i=3;i<1024;++i) if(!fstat(i,&st)) return 9;
     if(!stat("/proc",&st) || !stat("/dev",&st) || !stat("/input",&st) ||
        !stat("/build",&st) || !stat("/etc/resolv.conf",&st)) return 10;
+    const char *paths[]={"/sys","/proc/self/fd","/dev/rtc","/dev/mem","/etc",
+        "/tmp","/host","/run","/usr","/boot","/lib","/home","/var","/root",
+        "/../input","/../guest.cc","/../build/main.cc",0};
+    for(int j=0;paths[j];++j) if(!stat(paths[j],&st)) return 11;
+    if(argc!=1 || strcmp(argv[0],"program")) return 12;
+    if(stat("/program",&st) || !S_ISREG(st.st_mode) || st.st_uid!=0 || (st.st_mode&0222)) return 13;
     printf("%ld\n%ld\n%s\n%s\n%s\n%s\n", (long)now,(long)tv.tv_sec,
            __DATE__,__VERSION__,os.release,os.version);
     return 0;

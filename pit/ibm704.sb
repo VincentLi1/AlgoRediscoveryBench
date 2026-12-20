@@ -1,0 +1,8 @@
+(version 1)
+(deny default)
+(allow process-exec (literal (param "EXE")))
+(allow sysctl-read file-read-metadata)
+(allow file-read-data (literal "/") (literal "/dev/urandom") (literal "/dev/random") (literal "/dev/null"))
+(allow file-read* file-map-executable (subpath "/usr/lib") (subpath "/System/Library") (subpath (param "LIB")))
+(allow file-read* file-write* (subpath (param "TMP")))
+(allow file-read* (subpath (param "ETC")))

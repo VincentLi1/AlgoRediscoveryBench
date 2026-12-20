@@ -27,6 +27,26 @@ Only the explicit `--prepare` step downloads the locked Debian packages into `.p
 
 Write standalone programs with a main function. Separate integer outputs with whitespace. For other tasks the function prompts remain dataset records. No automatic translation from modern programming languages is allowed.
 
+## IBM 704 demonstration
+
+P13 has a separate, bounded runner. It compiles the [reference](../refs/P13.f) or a reviewed submission using a [reconstructed IBM FORTRAN II system tape](https://emulators.org/software/fortran-ii-704/) on [Sim704](https://github.com/rhobbie/Sim704). The [Mkf2 tools and configurations](https://github.com/rhobbie/Mkf2/tree/aeda058a63e24feef7b726b58cca226481c29d8c) handle the card decks. The [lock file](ibm704.json) pins the exact bytes tested. The tape is a reconstruction. Its hash identifies this copy and cannot establish that every byte matches a 1958 installation.
+
+Run on macOS with sandbox-exec, Python 3.9+, curl and Mono on PATH. Tested with Mono 6.14.1. No Linux guest or QEMU setup is required.
+
+```sh
+python3 pit/ibm704.py --prepare
+python3 pit/ibm704.py
+python3 pit/ibm704.py --submission refs/P13.f
+```
+
+Only preparation downloads the compiler tape, simulator, tools and configurations. Offline runs recheck all seven hashes. The compiler boots from tape with 4,096 words of core memory and punches an object deck. Each test starts a fresh 32,768-word simulation from that deck with the input cards appended. The host reads the simulated line printer and checks the path and cost against the oracle. The [macOS sandbox](ibm704.sb) confines each Mono process to its temporary working files and read access to runtime dependencies. Use reviewed programs only.
+
+December 30, 1958 is the information cutoff. The simulated card interface supplies no calendar, host directories, search or network. There is no Linux-style wall clock to set. The modern simulator and Mono are operator tools. No model sees compiler listings, host logs or case verdicts.
+
+**Card format.** Use fixed-form ASCII source in columns 1–72. The first data card contains n, m, source and target in four five-column integer fields. Each of the next m cards contains the two endpoints and four base-1,000 digits of the weight in six five-column fields. All card vertices are one-based and digits run most significant first. Print four cost digits followed by the path vertices, or a single −1 if unreachable. The adapter converts back to zero-based labels. Four digits cover the largest possible simple path cost in this demonstration.
+
+**Coverage.** The default run checks the five public examples, a long chain and a graph with many pending routes. Both larger cases use 1,000 vertices and 2,000 edges. With the private pack installed, add `--private-small` for 74 additional cases. Inputs above those bounds are rejected. The full 500,000-vertex case exceeds this in-memory design. These checks measure correctness only and never count toward pass@k.
+
 ## Private cases
 
 Keep private files on the evaluator side. Each gzip file named `Pxx.jsonl.gz` holds 75 JSON lines with the public case schema, private visibility, a size category and IDs ending in H01 through H75. Each pack has 74 small tests and one maximum-size test. Small tests use direct solutions or exhaustive search where feasible. Large cases use constructed inputs with independently predictable answers or a separate numerical calculation.
@@ -95,7 +115,7 @@ Evaluators who provide point-in-time (PIT) web search must use a frozen collecti
 
 ## Trust boundary
 
-Every VM launch goes through [a default-deny macOS policy](qemu.sb). The launcher clears inherited environment variables and permits reads of the emulator, its resolved libraries, system runtime files, firmware, selected devices and boot image. Writes are confined to the disposable root image, private scratch directory and null device. The policy blocks network connections and process creation. It allows file metadata queries and system information needed by the emulator. Missing sandbox support stops execution. There is no automatic unrestricted mode.
+Every QEMU launch goes through [a default-deny macOS policy](qemu.sb). The launcher clears inherited environment variables and permits reads of the emulator, its resolved libraries, system runtime files, firmware, selected devices and boot image. Writes are confined to the disposable root image, private scratch directory and null device. The policy blocks network connections and process creation. It allows file metadata queries and system information needed by the emulator. Missing sandbox support stops execution. There is no automatic unrestricted mode.
 
 Run `python3 pit/test_isolation.py` to check the policy with temporary fixtures. The probe verifies that it can open the two images as intended while reading or writing a separate file, modifying the boot image, connecting to loopback and forking all fail. This test covers the emulator process. Host preparation, disk creation and result parsing remain outside the policy. Use a trusted local tool installation.
 
@@ -109,7 +129,7 @@ Modern emulation, firmware, host tools and model weights can still leave detecta
 | P20 | 1998 clock, 1997 toolchain, reference and public checks |
 | P10 | 2014 clock, 1999 toolchain, reference and public checks |
 | Other 14 modern tasks | 1999 toolchain with task-specific clocks, pending adapters and reference programs |
-| P13 (1959) | [1958 target](../README.md#p13--cheapest-route) · IBM 704 with FORTRAN II (June 1958), no verified guest |
+| P13 (1959) | [1958 target](../README.md#p13--cheapest-route) · [IBM 704 demonstration](#ibm-704-demonstration) with FORTRAN II, bounded checks only |
 | P05, P29, P18, P12, P17, P21, P24, P30, P07 (1969–79) | FORTRAN IV candidate, no verified guest |
 | P04 (1984) | Period C or FORTRAN 77 candidate, no verified guest |
 | P28, P01 (1994–97) | Earlier GNU C or C++ release needed |

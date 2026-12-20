@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from run import HERE, ROOT, GUESTS, prepare, profile, toolchain
 from public import encode
+from ibm704 import cards, cases
 from offline import request
 from image import normalize, epoch
 import struct
@@ -29,6 +30,14 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(profile("P10"), 2014)
         with self.assertRaises(ValueError):
             profile("unknown")
+
+    def test_704_cards(self):
+        data = cards([2, [[0,1,1000000000]], 0, 1])
+        self.assertEqual(data, b"    2    1    1    2\n    1    2    1    0    0    0\n")
+        self.assertEqual(len(list(cases(False))), 7)
+        for n,m in [(1001,1), (1000,2001), (500000,500000)]:
+            with self.assertRaisesRegex(ValueError, "demonstration limits"):
+                cards([n, [[0,1,0]]*m, 0, 1])
 
     def test_guests(self):
         for year, (kernel, _) in GUESTS.items():

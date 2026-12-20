@@ -1,0 +1,99 @@
+C     IBM 704 FORTRAN II. VERTICES NUMBERED FROM 1 ON CARDS.
+C     EACH EDGE ENTERS THE BINARY HEAP AT MOST ONCE.
+C     COSTS USE FOUR BASE 1000 DIGITS, MOST SIGNIFICANT FIRST.
+      DIMENSION IH(1000),IP(1000),IR(1000),IU(2000),IV(2000)
+      DIMENSION IN(2000),IW(4,2000),IQ(2000),ID(4)
+      READ 1,N,M,IS,IT
+    1 FORMAT (4I5)
+      DO 2 I=1,N
+      IH(I)=0
+    2 IP(I)=0
+      DO 4 I=1,M
+      READ 3,J,L,(IW(K,I),K=1,4)
+    3 FORMAT (6I5)
+      IU(I)=J
+      IV(I)=L
+      IN(I)=IH(J)
+    4 IH(J)=I
+      DO 5 K=1,4
+    5 ID(K)=0
+      IP(IS)=IS
+      NU=IS
+      NH=0
+C     RELAX OUTGOING EDGES FROM THE NEWLY SETTLED VERTEX.
+   10 IE=IH(NU)
+   11 IF (IE) 30,30,12
+   12 NV=IV(IE)
+      IF (IP(NV)) 13,14,13
+   13 IE=IN(IE)
+      GO TO 11
+   14 IC=0
+      DO 16 J=1,4
+      K=5-J
+      IX=ID(K)+IW(K,IE)+IC
+      IC=0
+      IF (IX-1000) 16,15,15
+   15 IC=1
+      IX=IX-1000
+   16 IW(K,IE)=IX
+      NH=NH+1
+      J=NH
+      IL=IE
+      IM=1
+C     INSERT IL AT HOLE J. ALSO USED AFTER DELETING THE ROOT.
+   20 IF (J-1) 26,26,21
+   21 L=J/2
+      IG=IQ(L)
+      DO 22 K=1,4
+      IF (IW(K,IL)-IW(K,IG)) 24,22,26
+   22 CONTINUE
+      GO TO 26
+   24 IQ(J)=IG
+      J=L
+      GO TO 20
+   26 IQ(J)=IL
+      IF (IM) 45,45,13
+C     REMOVE MINIMUM. MOVE SMALLER CHILD UP TO FILL THE HOLE.
+   30 IF (NH) 80,80,31
+   31 IE=IQ(1)
+      IL=IQ(NH)
+      NH=NH-1
+      J=1
+      IF (NH) 45,45,32
+   32 L=J+J
+      IF (L-NH) 33,38,40
+   33 IA=IQ(L)
+      IB=IQ(L+1)
+      DO 34 K=1,4
+      IF (IW(K,IA)-IW(K,IB)) 38,34,36
+   34 CONTINUE
+      GO TO 38
+   36 L=L+1
+   38 IQ(J)=IQ(L)
+      J=L
+      GO TO 32
+   40 IM=0
+      GO TO 20
+C     IGNORE STALE ENTRIES. SAVE A PREDECESSOR ON FIRST VISIT.
+   45 NU=IV(IE)
+      IF (IP(NU)) 30,46,30
+   46 IP(NU)=IU(IE)
+      DO 47 K=1,4
+   47 ID(K)=IW(K,IE)
+      IF (NU-IT) 10,50,10
+   50 PRINT 51,(ID(K),K=1,4)
+   51 FORMAT (1H ,4I5)
+      J=0
+   52 J=J+1
+      IR(J)=NU
+      IF (NU-IS) 53,54,53
+   53 NU=IP(NU)
+      GO TO 52
+   54 DO 55 I=1,J
+      K=J-I+1
+   55 PRINT 56,IR(K)
+   56 FORMAT (1H ,I5)
+      STOP
+   80 PRINT 81
+   81 FORMAT (1H ,2H-1)
+      STOP

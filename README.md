@@ -20,14 +20,16 @@ For a browser view, open [problems.html](problems.html) locally after cloning. U
 
 ### P13 · Cheapest Route
 
-**Point-in-time target · December 30, 1958.** The benchmark sets the clock one calendar year before [Dijkstra’s 1959 paper](https://www.cs.yale.edu/homes/lans/readings/routing/dijkstra-routing-1959.pdf).
+**Point-in-time target · December 30, 1958.** The task date falls in the calendar year before [Dijkstra’s 1959 paper](https://www.cs.yale.edu/homes/lans/readings/routing/dijkstra-routing-1959.pdf).
 
-| Proposed execution environment | Historical evidence |
+| Simulated execution environment | Historical evidence |
 | --- | --- |
 | IBM 704 mainframe | IBM published its [704 machine manual in 1955](https://bitsavers.org/pdf/ibm/704/24-6661-2_704_Manual_1955.pdf). |
 | IBM FORTRAN II compiler for the 704 | [Released in June 1958](https://www.computerconservationsociety.org/resurrection/res34.htm), six months before the task date. |
 
-Both were available by the cutoff. **P13 is unscored** until the runner can verify this setup and run the full input sizes. The example below uses language-neutral notation.
+The [FORTRAN II reference](refs/P13.f) compiled on a simulated IBM 704 and passed all five public examples, 74 small private cases and two 1,000-vertex tests. [Run the demonstration](pit/README.md#ibm-704-demonstration) with the reconstructed compiler tape.
+
+**P13 remains unscored.** The reference handles up to 1,000 vertices and 2,000 edges in the simulated machine’s 32,768 words of memory. The full task allows 500,000 of each. The example below uses language-neutral notation.
 
 Find the cheapest path from `s` to `t` in a directed graph. Each edge `[u, v, w]` goes from `u` to `v` and costs `w ≥ 0`. Return the minimum cost and any optimal path without repeated vertices. If no path exists, return `[-1, []]`.
 
@@ -54,7 +56,7 @@ For P10, P14 and P20, use `python3 pit/offline.py P10` with the desired task ID 
 
 ## Historical execution
 
-The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. Each task uses **publication year minus one**. The guest clock starts on December 30 of that year at noon UTC. The runner selects the newest verified toolchain available by then. The model’s training history does not change the task date. No compatible guest means no score.
+The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. Each task uses **publication year minus one**. For Linux guests the clock starts on December 30 of that year at noon UTC. The runner selects the newest verified toolchain available by then. The model’s training history does not change the task date. No compatible guest means no score.
 
 [Environment details and commands](pit/README.md) · [1997 package lock](pit/1997.json) · [1999 package lock](pit/1999.json)
 
@@ -75,7 +77,7 @@ Each problem has 80 cases. Five appear in the prompt and 75 are reserved for eva
 3. Score independent attempts on separate tests with fixed time and memory limits. Accept any valid approach. For tasks with multiple valid outputs, check the requested property. The `validation` field in [public-tests.jsonl](public-tests.jsonl) names the rule.
 4. Report pass@1 by era. For pass@k, collect independent one-shot samples in fresh sessions with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.
 
-**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. The experimental guest runner supports standalone programs and three public-case adapters. It requires the macOS host sandbox and reviewed code. See the [isolation limits](pit/README.md#trust-boundary) before running submissions. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Full grading still needs the remaining adapters, historical references, isolation for untrusted code and calibrated resource limits. Public examples should be excluded from held-out scoring.
+**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. The experimental guest runner supports three Linux tasks and a separate IBM 704 demonstration. It requires the macOS host sandbox and reviewed code. See the [isolation limits](pit/README.md#trust-boundary) before running submissions. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Full grading still needs the remaining adapters, historical references, isolation for untrusted code and calibrated resource limits. Public examples should be excluded from held-out scoring.
 
 ## Reading the results
 

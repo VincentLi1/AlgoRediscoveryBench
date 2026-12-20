@@ -2,7 +2,7 @@
 
 # AlgoRediscoveryBench
 
-**Can a model solve a programming problem one year before its reference algorithm was published?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with coding tasks. Each solver prompt specifies a language, five public tests, and expected time and auxiliary space complexity.
+**Can a model solve a programming problem one year before its reference algorithm was published?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with coding tasks. Each solver prompt specifies a language and five public tests. Expected time and auxiliary space are [shown by default](#complexity-hints).
 
 [Run 80 cases](#run-80-cases) · [Score a model](#score-a-model) · [All 30 environments](#historical-execution) · [Task data](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
 
@@ -17,6 +17,17 @@ python3 benchmark.py check
 ```
 
 For a browser view, open [problems.html](problems.html) locally after cloning. Use **Copy prompt** to get the same program instructions as the command line. The page itself is an evaluator view. Keep [key.html](key.html) with the evaluator.
+
+## Complexity hints
+
+Leave **Show expected time and auxiliary space** checked in [the problem browser](problems.html) to include the targets. Uncheck it to hide them on the page and in **Copy prompt**. On the command line, use the same flag when exporting and recording an attempt.
+
+```sh
+python3 benchmark.py show P13 --hide-complexity
+python3 pit/offline.py P13 --text --hide-complexity
+```
+
+This removes the target running time and storage requirements, including hints written in prose. The examples, input bounds, historical machine capacity and grading limits stay the same. Input sizes can still suggest which approaches are practical.
 
 ## Run 80 cases
 
@@ -151,6 +162,8 @@ Run `python3 local_cases.py --seed 1` to generate all 30 local packs. The same s
 python3 pit/grade.py P13 --local 1 --submission answer.f --model my-model --sample 1 --results .results/run1
 python3 score.py .results/run1 --k 1 --partial
 ```
+
+If you hid the targets, add `--hide-complexity` to the grading command and use a separate results directory. The grader records the setting you supply. The scorer reports `complexity_shown` and rejects mixed settings. Records from before this option count as shown.
 
 3. Repeat independently for every task with the same number of attempts, numbered from 1. Use a new results directory for each configuration. Run `python3 score.py .results/run1 --k 1` for the full benchmark. For pass@5, collect at least five attempts per task and use `--k 5`.
 

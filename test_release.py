@@ -2,7 +2,7 @@
 
 import contextlib, io, json, sys, tempfile, unittest
 from pathlib import Path
-from benchmark import ROOT
+from benchmark import ROOT, prompt_hashes
 from score import estimate, summarize
 from local_cases import generate
 from heldout import load_pack
@@ -36,6 +36,32 @@ class ReleaseTests(unittest.TestCase):
         report = summarize(rows, 1)
         self.assertEqual(report["by_era"], {"Classic": 1, "Modern": 0})
         self.assertEqual(report["pass@k"], 0.5)
+
+    def test_complexity_modes(self):
+        for pid in prompt_hashes():
+            default = request(pid)["messages"][0]["content"]
+            strict = request(pid, hide_complexity=True)["messages"][0]["content"]
+            prefixes = (
+                "Expected time complexity",
+                "Expected auxiliary space",
+                "Orders of growth",
+                "The work should",
+                "Use storage proportional",
+            )
+            expected = "\n".join(
+                line for line in default.splitlines() if not line.startswith(prefixes)
+            ).replace("\n\n\n", "\n\n")
+            self.assertNotEqual(default, strict)
+            self.assertEqual(expected, strict, pid)
+        hidden = self.sample() | dict(
+            complexity_shown=False, prompt_sha256=prompt_hashes(True)["P13"]
+        )
+        self.assertFalse(summarize([hidden], 1, True)["complexity_shown"])
+        self.assertTrue(summarize([self.sample()], 1, True)["complexity_shown"])
+        with self.assertRaisesRegex(ValueError, "complexity setting"):
+            summarize([hidden, self.sample("P20")], 1, True)
+        with self.assertRaisesRegex(ValueError, "prompt version"):
+            summarize([hidden | dict(complexity_shown=True)], 1, True)
 
     def test_scores(self):
         self.assertAlmostEqual(estimate(5, 2, 2), 0.7)

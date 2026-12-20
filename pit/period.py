@@ -32,7 +32,7 @@ def output(pid, ans):
     return ans
 
 
-def render(task):
+def render(task, *, hide_complexity=False):
     pid = task["id"]
     c = pid in PDP
     language = (
@@ -66,7 +66,7 @@ def render(task):
     sections = [
         language + " Supply only the program.",
         DESCRIPTIONS[pid],
-        bounds,
+        *([] if hide_complexity else [bounds]),
         "Read " + contract + ". Separate printed integers by blanks or new lines.",
     ]
     for i, r in enumerate(

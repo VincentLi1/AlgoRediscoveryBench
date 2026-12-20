@@ -2,6 +2,8 @@
 
 Export a single task with `python3 pit/offline.py P09 --text`. The [message digests](messages.json) cover all five examples, the input and output rules, and the assigned language. Only this text enters the one-shot session. The model receives no shell, files, compiler messages, timings or test feedback. Either disable web search or provide [point-in-time search](#optional-retrieval).
 
+Use `--hide-complexity` with both `pit/offline.py` and `pit/grade.py` for [prompts without complexity hints](../README.md#complexity-hints). These have [separate pinned digests](messages-no-complexity.json). Omitting the flag preserves the original prompts and grading limits.
+
 ## Setup
 
 Prompt export requires Python 3.10 or later. Execution requires macOS with sandbox-exec and Xcode Command Line Tools. Install QEMU with qemu-system-i386, e2fsprogs, Mono with mcs, and Go 1.21 or newer. The following commands run from the repository root. You can prepare just the guest you need.

@@ -6,7 +6,7 @@ import json
 from math import comb
 from pathlib import Path
 from statistics import mean
-from benchmark import ROOT, check
+from benchmark import ROOT, check, prompt_hashes
 
 
 def estimate(n, c, k):
@@ -19,14 +19,16 @@ def estimate(n, c, k):
 def summarize(rows, k, partial=False):
     key = json.loads((ROOT / "key.json").read_text())["problems"]
     eras = {t["id"]: t["era"] for t in key}
-    prompts = json.loads((ROOT / "pit/messages.json").read_text())
+    prompts = {True: prompt_hashes(), False: prompt_hashes(True)}
     attempts = defaultdict(dict)
     packs = {}
     settings = set()
     for row in rows:
         pid = row["problem"]
+        shown = row.get("complexity_shown", True)
+        check(type(shown) is bool, "Invalid complexity setting")
         check(
-            pid in eras and row["prompt_sha256"] == prompts[pid],
+            pid in eras and row["prompt_sha256"] == prompts[shown][pid],
             "Unknown task or prompt version",
         )
         check(
@@ -37,7 +39,7 @@ def summarize(rows, k, partial=False):
             track in ("private", "custom") or track.startswith("local-"),
             "Unknown evaluation track",
         )
-        settings.add((row["model"], track))
+        settings.add((row["model"], track, shown))
         check(
             packs.setdefault(pid, row["pack_sha256"]) == row["pack_sha256"],
             "Mixed test packs",
@@ -49,7 +51,8 @@ def summarize(rows, k, partial=False):
         )
         attempts[pid][index] = row["passed"]
     check(
-        len(settings) == 1, "Expected one model and one track in a nonempty directory"
+        len(settings) == 1,
+        "Expected one model, track and complexity setting in a nonempty directory",
     )
     check(
         partial or attempts.keys() == eras.keys(),
@@ -60,7 +63,7 @@ def summarize(rows, k, partial=False):
         all(set(samples) == set(range(1, n + 1)) for samples in attempts.values()),
         "Use the same consecutive sample numbers starting at 1 for every task",
     )
-    model, track = settings.pop()
+    model, track, shown = settings.pop()
     tasks = {
         pid: estimate(n, sum(samples.values()), k)
         for pid, samples in sorted(attempts.items())
@@ -72,6 +75,7 @@ def summarize(rows, k, partial=False):
             groups[era] = mean(values)
     return dict(
         model=model,
+        complexity_shown=shown,
         track=track,
         coverage=len(tasks),
         attempts_per_task=n,

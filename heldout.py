@@ -96,9 +96,10 @@ def load_pack(folder, pid):
             check(encoded not in seen, f"Duplicate input {label}")
             seen.add(encoded)
             check(accepts(pid, args, answer, answer), f"Invalid witness {label}")
+            check(item["kind"] in ("small", "maximum"), label)
             maximum += item["kind"] == "maximum"
             yield item
-    check(count == 75 and maximum >= 1, f"Incomplete private pack for {pid}")
+    check(count == 75 and maximum == 1, f"Incomplete private pack for {pid}")
 
 
 if __name__ == "__main__":

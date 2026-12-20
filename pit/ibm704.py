@@ -3,6 +3,7 @@
 import argparse
 import re
 from count704 import instrument
+from verdict import Rejected, integers
 import hashlib
 import json
 from pathlib import Path
@@ -89,7 +90,7 @@ def build(files, source):
     if not source.isascii() or any(
         len(row) > 72 or b"\t" in row for row in source.splitlines()
     ):
-        raise ValueError("Use ASCII fixed-form cards in columns 1 through 72")
+        raise Rejected("Use ASCII fixed-form cards in columns 1 through 72")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp).resolve()
         for name, data in files.items():
@@ -98,11 +99,13 @@ def build(files, source):
         invoke(work, "Punch", "main.f", "SourceDeck.cbn")
         log = invoke(work, "Sim704", "F2.xml")
         if b"HTR 77777" not in log or b"HALT at 0035" not in log:
-            raise ValueError("FORTRAN II compilation did not finish normally")
+            raise Rejected("FORTRAN II compilation did not finish normally")
+        if not (work / "Punched.cbn").is_file():
+            raise Rejected("FORTRAN II produced no object deck")
         invoke(work, "CleanDeck", "Punched.cbn", "program.cbn")
         deck = (work / "program.cbn").read_bytes()
         if not deck or len(deck) % 160:
-            raise ValueError("Incomplete object deck")
+            raise Rejected("Incomplete object deck")
         return deck
 
 
@@ -132,12 +135,12 @@ def execute_deck(files, deck, data, metrics=None):
         (work / "PunchedInp.cbn").write_bytes(deck + (work / "input.cbn").read_bytes())
         log = invoke(work, "Sim704", "Run.xml")
         if b"HPR 00000" not in log:
-            raise ValueError("Abnormal halt")
+            raise Rejected("Abnormal halt")
         steps = int(re.findall(rb"ARB_STEPS (\d+)", log)[-1])
         if metrics is not None:
             metrics["steps"] = steps
         printer = work / "LP.txt"
-        return list(map(int, printer.read_bytes().split())) if printer.exists() else []
+        return integers(printer.read_bytes()) if printer.exists() else []
 
 
 def evaluate(files, deck, args, metrics=None):
@@ -145,7 +148,7 @@ def evaluate(files, deck, args, metrics=None):
     if values == [-1]:
         return [-1, []]
     if len(values) < 6 or any(not 0 <= x < 1000 for x in values[:4]):
-        raise ValueError("Invalid line printer output")
+        raise Rejected("Invalid line printer output")
     total = 0
     for digit in values[:4]:
         total = total * 1000 + digit

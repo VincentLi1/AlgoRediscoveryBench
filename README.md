@@ -4,7 +4,7 @@
 
 **Can a model solve a programming problem one year before its reference algorithm was published?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with coding tasks. Each solver prompt specifies a language, five public tests, and expected time and auxiliary space complexity.
 
-[All 30 environments](#historical-execution) · [Task data](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
+[Run 80 cases](#run-80-cases) · [Score a model](#score-a-model) · [All 30 environments](#historical-execution) · [Task data](prompts.jsonl) · [Public tests](public-tests.jsonl) · [Evaluator key](key.json)
 
 ## Try a problem
 
@@ -17,6 +17,19 @@ python3 benchmark.py check
 ```
 
 For a browser view, open [problems.html](problems.html) locally after cloning. Use **Copy prompt** to get the same program instructions as the command line. The page itself is an evaluator view. Keep [key.html](key.html) with the evaluator.
+
+## Run 80 cases
+
+A fresh clone can run the **local track** without private files. On macOS with Xcode Command Line Tools, Python 3.10+, Homebrew and `sandbox-exec`, try the IBM 704 example below. Only the first two commands need network access.
+
+```sh
+brew install mono
+python3 pit/ibm704.py --prepare
+python3 local_cases.py P13 --seed 1
+python3 pit/grade.py P13 --local 1
+```
+
+Expect `P13 80 local-1 ACCEPTED` followed by the peak instruction count. This runs the bundled reference. Add `--submission answer.f` to check your own reviewed program. The [setup guide](pit/README.md#setup) covers the other machines. Use an [isolated worker](pit/README.md#trust-boundary) for untrusted code.
 
 ### P13 · Cheapest Route
 
@@ -117,16 +130,31 @@ P20 includes a [resource calibration experiment](pit/README.md#resource-calibrat
 
 After guest setup, run `python3 pit/calibrate.py --jobs 2`. These disclosed stress cases are for calibration only. They are separate from the 150 public examples and from any held-out score.
 
-## Private test packs
+## Test sets
 
-Each problem has 80 cases. Five appear in the prompt and 75 are reserved for evaluation, including at least one input at a stated maximum. The 30 compressed packs are distributed separately. Extract them into the ignored `.heldout/` directory and run `python3 heldout.py`. See [operator instructions](pit/README.md#private-cases) for the scope of these checks. A clone alone contains the public cases.
+Every full grade requires all five examples and 75 additional cases. Keep all test generators, files and verdicts outside the solver session.
 
-## Run an evaluation
+| Track | How to run P13 | What it measures |
+| --- | --- | --- |
+| Public | `python3 pit/grade.py P13` | Five examples for a quick check. Excluded from scoring on their own. |
+| Local | `python3 pit/grade.py P13 --local 1` | Five examples plus 74 small cases and one large stress case from the open generator. |
+| Private | `python3 pit/grade.py P13 --private` | Five examples plus 75 reserved cases, including a maximum input. Requires the separate evaluator pack. |
 
-1. Export the exact solver message with `python3 pit/offline.py P13 --text`. The JSON dataset, web page, key and reference files are for operators. Keep them out of the model context.
-2. Save the first answer unchanged. Run `python3 pit/grade.py P13 --private --submission answer.f` with the correct task ID and file. Omit `--private` for an unscored public check.
-3. Accept any solution that meets the limits and passes all cases. The [checker](heldout.py) permits different correct witnesses where applicable. Record the runner revision, guest, year, model and sampling settings.
-4. Report pass@1 by era. For pass@k, collect independent one-shot samples with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.
+Run `python3 local_cases.py --seed 1` to generate all 30 local packs. The same seed on the same Python version reproduces the inputs. Some stress cases are fixed by design. The open generator is visible to anyone, so report the seed and keep local results separate from private scores. The private files remain outside this repository. See [pack verification](pit/README.md#private-cases).
+
+## Score a model
+
+1. Export the solver message with `python3 pit/offline.py P13 --text`. Use a fresh session per attempt and save the first response unchanged as `answer.f`. Keep the dataset, key, test generator and repository out of the session.
+2. Grade that file with the assigned runner. The following example assumes the local P13 pack above. Replace `my-model` with an identifier for your model, search mode and sampling configuration.
+
+```sh
+python3 pit/grade.py P13 --local 1 --submission answer.f --model my-model --sample 1 --results .results/run1
+python3 score.py .results/run1 --k 1 --partial
+```
+
+3. Repeat independently for every task with the same number of attempts, numbered from 1. Use a new results directory for each configuration. Run `python3 score.py .results/run1 --k 1` for the full benchmark. For pass@5, collect at least five attempts per task and use `--k 5`.
+
+The report includes coverage, the overall score, both eras and individual tasks. Scores are fractions between 0 and 1. With *c* passing attempts out of *n*, pass@k is the probability that at least one of *k* attempts sampled without replacement passes. Each task has equal weight. A partial report covers only the recorded tasks. [Verdicts and troubleshooting](pit/README.md#verdicts-and-troubleshooting) explain failed attempts and interrupted runs.
 
 ## Reading the results
 

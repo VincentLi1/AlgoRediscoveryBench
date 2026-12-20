@@ -6,3 +6,5 @@ __pycache__/
 
 .pit-cache/
 .heldout/
+.local-cases/
+.results/

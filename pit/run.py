@@ -112,7 +112,13 @@ def prepare(year, temp, cache, *, fetch=False):
     return root
 
 
-class ProgramFailure(ValueError):
+if __package__:
+    from .verdict import Rejected
+else:
+    from verdict import Rejected
+
+
+class ProgramFailure(Rejected):
     def __init__(self, reason, cpu_ms, signal, code):
         super().__init__(f"{reason}: {cpu_ms} ms CPU, signal {signal}, exit {code}")
         self.reason, self.cpu_ms, self.signal, self.code = reason, cpu_ms, signal, code
@@ -251,6 +257,8 @@ while :; do :; done
             raise ValueError(
                 "Guest compilation, execution, or clock check failed or timed out"
             )
+        if b"ARB_COMPILE_ERROR\n" in log:
+            raise Rejected("Compilation failed")
         return parse_results(log, len(inputs), cpu_seconds, metrics, batch)
 
 

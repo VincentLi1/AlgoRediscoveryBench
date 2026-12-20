@@ -28,7 +28,7 @@ python3 pit/grade.py P20
 python3 pit/grade.py P09 --submission refs/P09.py
 ```
 
-Omit the submission option to run the corresponding reference. Each command above checks five examples. For a complete grade, install the [private packs](#private-cases) and add `--private`. The [grader](grade.py) enforces the same limits for both sources.
+Omit the submission option to run the corresponding reference. Each command above checks five examples. For a complete grade, [generate local cases](../README.md#test-sets) and use `--local 1`, or install the [private packs](#private-cases) and add `--private`. The [grader](grade.py) enforces the same limits for both sources.
 
 ## Assignments
 
@@ -89,11 +89,30 @@ The QEMU guests have no network adapter or shared host folders. The RTC starts a
 
 ## Private cases
 
+Extract the 30 reserved gzip files directly into `.heldout/`. The default private grader compares each decompressed pack to the [published SHA-256 digests](private-hashes.json). To use an independently prepared pack, add `--folder DIR` to `--private`. This labels the result as custom.
+
 Keep private files on the evaluator side. Each gzip file named `Pxx.jsonl.gz` holds 75 JSON lines with the public case schema, private visibility, a size category and IDs ending in H01 through H75. Each pack has 74 small tests and one maximum-size test. Small tests use direct solutions or exhaustive search where feasible. Large cases use constructed inputs with independently predictable answers or a separate numerical calculation.
 
 `python3 heldout.py` checks counts, case IDs, validation labels, duplicate inputs, overlap with public examples and the presence of a maximum case label. For problems accepting several answers, it checks witness consistency against the supplied optimum or partition. It trusts oracle values and optimality. These checks alone cannot certify every answer or establish the required asymptotic complexity.
 
 Run `python3 heldout.py` and then `python3 pit/grade.py P13 --private` for a reference check. Replace P13 with any ID. Add `--submission answer.f` for a saved answer. An infrastructure failure requires investigation and should be logged separately from an incorrect answer.
+
+## Verdicts and troubleshooting
+
+| Outcome | Interpretation |
+| --- | --- |
+| Exit 0, examples passed | The five examples passed. No score is recorded. |
+| Exit 0, ACCEPTED | A full set of 80 cases passed. |
+| Exit 1, REJECTED | A confirmed compilation, execution, resource or answer failure counts as a failed attempt. |
+| Exit 2, setup or evaluation error | No result is recorded. Resolve the error and rerun the same saved source. |
+
+Only explicit submissions with `--results DIR --model NAME --sample N` produce score records. Each JSON file contains the task, track, sample, model, verdict, diagnostic summary and hashes of the prompt, source and test pack. Keep the original source files and record the Git commit, host configuration and search mode alongside the run. Never feed these records back to the solver.
+
+- **Missing image or package** — run the matching preparation command from Setup. The offline worker needs the populated cache and the same host tools on its PATH.
+- **Missing local pack** — generate the same task and seed with `python3 local_cases.py P13 --seed 1`. Generating a pack again replaces only the selected local files.
+- **Unreviewed prompt or mismatched private pack** — restore the matching dataset and runner revision. Do not change a digest to force a match.
+- **Incomplete score** — the scorer expects all 30 tasks with the same consecutive sample numbers. Use `--partial` only for a clearly identified subset. It also rejects mixed models, tracks, stale prompts and inconsistent per-task pack hashes.
+- **Unexpected timeout or host error** — check the clock audit and calibration on an idle worker. Investigate an unexpected traceback as an infrastructure problem. A missing result never counts as a pass.
 
 ## Resource calibration for P20
 

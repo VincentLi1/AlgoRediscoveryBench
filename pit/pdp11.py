@@ -6,6 +6,7 @@ import tempfile
 import tarfile
 from pathlib import Path
 from run import HERE, ROOT
+from verdict import Rejected
 
 URL = "https://codeload.github.com/rsc/unix/tar.gz/026f13eb61ea2a668af39dc2a0b9105cb7a48100"
 DIGEST = "a4042a5729115244599fb630b81a385843206518003653b5316cf0eb21a75e6a"
@@ -97,7 +98,9 @@ def invoke(year, mode, data):
         capture_output=True,
     )
     if p.returncode == 90:
-        raise ValueError("PDP-11 step limit")
+        raise Rejected("PDP-11 step limit")
+    if p.returncode == 91 or (mode == "compile" and b"panic: no such file" in p.stderr):
+        raise Rejected("PDP-11 compilation or execution failed")
     if p.returncode or not p.stderr.startswith(b"STEPS "):
         raise ValueError("PDP-11 compilation or execution failed")
     return p.stdout, int(p.stderr.split()[-1])

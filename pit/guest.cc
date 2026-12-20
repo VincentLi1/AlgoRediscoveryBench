@@ -27,8 +27,10 @@ static void require(int ok) {
 }
 static int waited(int pid) {
     int status;
-    return pid > 0 && waitpid(pid, &status, 0) == pid && WIFEXITED(status)
-        && WEXITSTATUS(status) == 0;
+    require(pid > 0 && waitpid(pid, &status, 0) == pid);
+    require(WIFEXITED(status) && WEXITSTATUS(status) != 111
+            && WEXITSTATUS(status) != 112);
+    return WEXITSTATUS(status) == 0;
 }
 static void drop(int id) {
     require(setgroups(0, 0) == 0 && setgid(id) == 0 && setuid(id) == 0);
@@ -63,7 +65,10 @@ int main() {
                "program", (char*)0, env);
         _exit(112);
     }
-    require(waited(pid));
+    if (!waited(pid)) {
+        puts("ARB_COMPILE_ERROR");
+        return 0;
+    }
     struct stat st;
     require(lstat("/build/program", &st) == 0 && S_ISREG(st.st_mode)
             && st.st_nlink == 1);

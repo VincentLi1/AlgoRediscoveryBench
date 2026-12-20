@@ -9,6 +9,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <sys/resource.h>
+#include <signal.h>
+
+static void limit(int resource, unsigned long soft, unsigned long hard) {
+    struct rlimit bounds;
+    bounds.rlim_cur=soft;
+    bounds.rlim_max=hard;
+    if(setrlimit(resource,&bounds)!=0) _exit(114);
+}
 
 static void require(int ok) {
     if (!ok) _exit(111);
@@ -57,11 +66,22 @@ int main() {
         stream(2,"/dev/null",O_WRONLY);
         require(chroot("/jail")==0 && chdir("/")==0);
         drop(101);
+        if(CPU_SECONDS) limit(RLIMIT_CPU,CPU_SECONDS,CPU_SECONDS+1);
+        if(MEMORY_MIB) limit(RLIMIT_AS,MEMORY_MIB*1048576UL,MEMORY_MIB*1048576UL);
         char *minimal[]={(char*)"TZ=GMT0",(char*)"LANG=C",0};
         execle("/program","program",(char*)0,minimal);
         _exit(113);
     }
-    require(waited(pid));
+    int status;
+    struct rusage usage;
+    require(pid>0 && wait4(pid,&status,0,&usage)==pid);
+    long ms=(usage.ru_utime.tv_sec+usage.ru_stime.tv_sec)*1000L+
+        (usage.ru_utime.tv_usec+usage.ru_stime.tv_usec)/1000L;
+    int sig=WIFSIGNALED(status) ? WTERMSIG(status) : 0;
+    int code=WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+    printf("ARB_USAGE_%ld_%d_%d\n",ms,sig,code);
+    fflush(stdout);
+    if(sig || code!=0 || (CPU_SECONDS && ms>CPU_SECONDS*1000L)) return 0;
     require(stat("/output",&st)==0 && st.st_size>=0 && st.st_size<=16000000);
     int f=open("/output",O_RDONLY);
     require(f>=0);

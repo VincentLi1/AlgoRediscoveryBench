@@ -47,6 +47,12 @@ The submission and its reference must compile and run in separate, clean copies 
 
 These IDs replaced two pre-FORTRAN problems. Keep the dataset commit with results to distinguish versions. The earliest remaining reference is 1959.
 
+## Check the resource limits
+
+P20 includes a [resource calibration experiment](pit/README.md#resource-calibration-for-p20). Three programs solve the public examples. Larger inputs test whether a correct quadratic solution exceeds the guest CPU budget and whether a quadratic table exceeds the address-space budget. Both controls must return the right answer on the same inputs when their respective limits are relaxed.
+
+After guest setup, run `python3 pit/calibrate.py --jobs 2`. These disclosed stress cases are for calibration only. They are separate from the 90 public examples and from any held-out score.
+
 ## Run an evaluation
 
 1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture and model cutoff.

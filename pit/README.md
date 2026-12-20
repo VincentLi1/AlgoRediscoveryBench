@@ -26,6 +26,32 @@ Only the explicit `--prepare` step downloads the locked Debian packages into `.p
 
 Write standalone programs with a main function. Separate integer outputs with whitespace. For other tasks the function prompts remain dataset records. No automatic translation from modern programming languages is allowed.
 
+## Resource calibration for P20
+
+Run from the repository root after the package preparation step. Use only trusted standalone programs.
+
+```sh
+python3 pit/calibrate.py --jobs 2
+python3 pit/calibrate.py --submission refs/P20.cc
+python3 pit/calibrate.py --submission controls/P20.cc
+```
+
+The first command checks all 15 expected outcomes. The second grades the reference. The third grades the intentionally slow control and should exit unsuccessfully. Add `--stress-only` to skip the three public inputs. The ordinary public example checker does not apply these stress limits.
+
+| Test | Input length | CPU | Virtual address space | Expected outcome |
+| --- | ---: | ---: | ---: | --- |
+| Three public cases | 3–6 | 3 s | 16 MiB | All three programs pass |
+| Time | 100,000 | 3 s | 64 MiB | Reference passes, rolling row exceeds CPU budget |
+| Time recheck | 100,000 | 180 s | 64 MiB | Rolling row passes |
+| Space | 3,200 | 3 s | 16 MiB | Reference passes, full table allocation fails |
+| Space recheck | 3,200 | 3 s | 64 MiB | Full table passes |
+
+The [reference](../refs/P20.cc) sorts suffixes using rank doubling. The [controls](../controls/P20.cc) compare each suffix with every earlier suffix using a recurrence for common prefix lengths. One reuses a row and the other retains the full table. Both take quadratic time. The full table requests 3,201² four-byte integers, about 39.1 MiB. Only this known control uses exit code 42 to report allocation failure. Other program errors are not automatically classified as memory failures.
+
+Stress strings are prefixes of repeated `abc`. The independent oracle counts up to three distinct starting phases per substring length, giving 3n − 3 for n ≥ 2. An answer must match the oracle and finish within budget. No method name or code pattern affects acceptance.
+
+The historical guest applies RLIMIT_CPU and RLIMIT_AS to the solution before execution. The parent reads user and system CPU time with wait4. Boot and compilation are excluded. The old kernel can deliver a signal after the nominal boundary, so the evaluator also rejects completed programs over budget. Virtual address space includes code, stack and data. These per-process limits are intended for single-process controls. They do not aggregate a process tree. The host watchdog handles infrastructure stalls separately. Recalibrate on each host. Finite stress tests cannot certify asymptotic complexity.
+
 ## Environment selection
 
 The model cutoff and the year before the reference are both ceilings. The latest compatible installed profile wins. If there is no eligible profile, the run stops before compilation. The year tags refer to selected publications, not necessarily the first solutions of these problems. P20 uses a 1999 suffix-sorting reference and also admits older solutions. Do not use that date as evidence that counting distinct substrings was new in 1999.

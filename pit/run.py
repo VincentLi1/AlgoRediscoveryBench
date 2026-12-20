@@ -71,7 +71,16 @@ def prepare(year, temp, cache, *, fetch=False):
     return root
 
 
-def run(year, source, stdin, cache, timeout=60):
+class ProgramFailure(ValueError):
+    def __init__(self, reason, cpu_ms, signal, code):
+        super().__init__(f"{reason}: {cpu_ms} ms CPU, signal {signal}, exit {code}")
+        self.reason, self.cpu_ms, self.signal, self.code = reason, cpu_ms, signal, code
+
+
+def run(year, source, stdin, cache, timeout=60, *, cpu_seconds=0, memory_mib=0, metrics=None):
+    if any(type(v) is not int or not 0 <= v <= maximum
+           for v, maximum in [(cpu_seconds, 3600), (memory_mib, 2048)]):
+        raise ValueError("Invalid guest resource limits")
     kernel, version = GUESTS[year]
     with tempfile.TemporaryDirectory() as work:
         temp = Path(work)
@@ -88,7 +97,7 @@ insmod /lib/modules/{kernel}/misc/serial.o
 exec >/dev/ttyS0 2>&1
 cd /
 g++ -v
-if g++ -DYEAR={year} /guest.cc -o /guard && /guard
+if g++ -DYEAR={year} -DCPU_SECONDS={cpu_seconds} -DMEMORY_MIB={memory_mib} /guest.cc -o /guard && /guard
 then
     echo
     echo ARB_STATUS_0
@@ -131,6 +140,17 @@ while :; do :; done
         log = bytes(log).replace(b'\r\n', b'\n')
         if (b'gcc version '+version.encode()) not in log or not log.endswith(b'ARB_STATUS_0\n'):
             raise ValueError("Guest compilation, execution, or clock check failed or timed out")
+        usage = re.search(rb"^ARB_USAGE_([0-9]+)_([0-9]+)_(-?[0-9]+)\n", log, re.M)
+        if not usage:
+            raise ValueError("Missing guest accounting")
+        ms, sig, code = map(int, usage.groups())
+        if metrics is not None:
+            metrics["cpu_ms"] = ms
+        # i386 Linux SIGXCPU is 24. Do not label an arbitrary kill as a timeout.
+        if cpu_seconds and (ms > cpu_seconds*1000 or (sig == 24 and ms >= cpu_seconds*1000)):
+            raise ProgramFailure("time limit", ms, sig, code)
+        if sig or code:
+            raise ProgramFailure("program error", ms, sig, code)
         header = re.search(rb"^ARB_BYTES_([0-9]+)\n", log, re.M)
         if not header:
             raise ValueError("Missing result length")

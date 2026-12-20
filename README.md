@@ -1,3 +1,5 @@
+![A vintage computer traces an orange path through a network of nodes.](assets/banner.jpg)
+
 # AlgoRediscoveryBench
 
 **Can a model with a 1999 knowledge cutoff solve programming problems associated with later algorithms?** AlgoRediscoveryBench pairs 15 classic and 15 modern reference methods with language-neutral coding tasks. Each prompt includes five public tests and expected time and auxiliary space complexity.

@@ -3,39 +3,62 @@ Output = [5,0,3,0,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [
 Output = [4,3,2,1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;cabca&quot;]
 Output = [5,0,0,2,0]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;z&quot;]
 Output = [1]</pre><h3>Public test case 5</h3><pre>Arguments in order = [&quot;aaba&quot;]
-Output = [4,1,0,1]</pre><h3>Constraints</h3><p>1 ≤ n = s.length ≤ 500000. Lowercase English letters.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Prefix Matches
+Output = [4,1,0,1]</pre><h3>Constraints</h3><p>1 ≤ n = s.length ≤ 8000. Lowercase English letters.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete C program for a PDP-11 with Sixth Edition UNIX cc. Use the original C syntax. Read decimal integers from file 0 and write decimal integers to file 1. Each input field is five columns wide. Supply only the program.
 
-Implement prefixLengths(s).
+Given a word of 1 to 8000 letters, print for each position the number of successive letters, beginning there, which agree with the beginning of the word. Include the whole word at position zero.
 
-For every i, return the length of the longest common prefix of s and the suffix starting at i. Include i = 0.
+Orders of growth for time and storage respectively are O(n) and O(n).
 
-Public test case 1
-Arguments in order = [&quot;ababa&quot;]
-Output = [5,0,3,0,1]
+Read n, then n letter codes (a=1 through z=26), one per line. Separate printed integers by blanks or new lines.
 
-Public test case 2
-Arguments in order = [&quot;aaaa&quot;]
-Output = [4,3,2,1]
+EXAMPLE 1
+INPUT
+    5
+    1
+    2
+    1
+    2
+    1
+OUTPUT
+5 0 3 0 1
 
-Public test case 3
-Arguments in order = [&quot;cabca&quot;]
-Output = [5,0,0,2,0]
+EXAMPLE 2
+INPUT
+    4
+    1
+    1
+    1
+    1
+OUTPUT
+4 3 2 1
 
-Public test case 4
-Arguments in order = [&quot;z&quot;]
-Output = [1]
+EXAMPLE 3
+INPUT
+    5
+    3
+    1
+    2
+    3
+    1
+OUTPUT
+5 0 0 2 0
 
-Public test case 5
-Arguments in order = [&quot;aaba&quot;]
-Output = [4,1,0,1]
+EXAMPLE 4
+INPUT
+    1
+   26
+OUTPUT
+1
 
-Constraints
-1 ≤ n = s.length ≤ 500000. Lowercase English letters.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n)
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P02"><button onclick="copyTask(this)">Copy prompt</button><header>P02</header><h2>Count Every Target</h2><code>targetCounts(a, t)</code><p>For each sum from 1 through t, count the subsets of indices whose selected values add to that sum. Equal values at different indices are separate choices. Return the t counts in order modulo P.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,1,2],4]
+EXAMPLE 5
+INPUT
+    4
+    1
+    1
+    2
+    1
+OUTPUT
+4 1 0 1</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P02"><button onclick="copyTask(this)">Copy prompt</button><header>P02</header><h2>Count Every Target</h2><code>targetCounts(a, t)</code><p>For each sum from 1 through t, count the subsets of indices whose selected values add to that sum. Equal values at different indices are separate choices. Return the t counts in order modulo P.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,1,2],4]
 Output = [2,2,2,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[3,3,3],6]
 Output = [0,0,3,0,0,3]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[1,2,3],3]
 Output = [1,1,2]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[1],1]
@@ -72,7 +95,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n + t log² t)
 Expected auxiliary space — O(n+t), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P03"><button onclick="copyTask(this)">Copy prompt</button><header>P03</header><h2>Moving Branches</h2><code>branchSums(a, edges, ops)</code><p>Start with an undirected tree and vertex values a. [0,u,v,w,x] replaces edge (u,v) with (w,x). For other operations, the branch at v is the component containing v if edge (v,p) were temporarily cut. [1,v,p,x] adds x to every value in that branch. [2,v,p] asks for its sum. Return query answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,2,3,4],[[0,1],[1,2],[1,3]],[[2,1,0],[1,2,1,5],[0,1,3,2,3],[2,2,1]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n t, then n array values. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P03"><button onclick="copyTask(this)">Copy prompt</button><header>P03</header><h2>Moving Branches</h2><code>branchSums(a, edges, ops)</code><p>Start with an undirected tree and vertex values a. [0,u,v,w,x] replaces edge (u,v) with (w,x). For other operations, the branch at v is the component containing v if edge (v,p) were temporarily cut. [1,v,p,x] adds x to every value in that branch. [2,v,p] asks for its sum. Return query answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,2,3,4],[[0,1],[1,2],[1,3]],[[2,1,0],[1,2,1,5],[0,1,3,2,3],[2,2,1]]]
 Output = [9,12]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[7,3],[[0,1]],[[2,0,1],[1,1,0,4],[2,1,0]]]
 Output = [7,7]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[1,2,3],[[0,1],[1,2]],[[2,1,2],[0,0,1,0,2],[2,2,1],[2,1,2]]]
 Output = [3,4,2]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0,0],[[0,1]],[[2,1,0]]]
@@ -109,83 +134,135 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((n+q) log n) amortized total
 Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P04"><button onclick="copyTask(this)">Copy prompt</button><header>P04</header><h2>Deepest Shared Ancestor</h2><code>ancestors(parent, queries)</code><p>Vertex 0 is the root. For i ≥ 1, parent[i−1] gives the parent of i. For each [u,v], return their deepest common ancestor. Each vertex counts as its own ancestor.</p><h3>Public test case 1</h3><pre>Arguments in order = [[0,0,1,1],[[3,4],[2,4],[1,3]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n q, n weights, n-1 edges, then q operations. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P04"><button onclick="copyTask(this)">Copy prompt</button><header>P04</header><h2>Deepest Shared Ancestor</h2><code>ancestors(parent, queries)</code><p>Vertex 0 is the root. For i ≥ 1, parent[i−1] gives the parent of i. For each [u,v], return their deepest common ancestor. Each vertex counts as its own ancestor.</p><h3>Public test case 1</h3><pre>Arguments in order = [[0,0,1,1],[[3,4],[2,4],[1,3]]]
 Output = [1,0,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[0],[[1,1],[1,0]]]
 Output = [1,0]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[0,1,2,3],[[4,2],[3,1],[4,4]]]
 Output = [2,1,4]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0,0],[[0,0],[1,2]]]
 Output = [0,0]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[0,1,1,3],[[4,2],[4,3]]]
-Output = [1,3]</pre><h3>Constraints</h3><p>2 ≤ n = parent.length+1 ≤ 500000, 1 ≤ q = queries.length ≤ 500000. Each parent label is smaller than its child.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+q) log n)</span><span><b>Expected auxiliary space</b><br>O(n log n)</span></footer><textarea hidden>Deepest Shared Ancestor
+Output = [1,3]</pre><h3>Constraints</h3><p>2 ≤ n = parent.length+1 ≤ 1600, 1 ≤ q = queries.length ≤ 1600. Each parent label is smaller than its child.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+q) log n)</span><span><b>Expected auxiliary space</b><br>O(n log n)</span></footer><textarea hidden>Write a complete C program for a PDP-11 with Sixth Edition UNIX cc. Use the original C syntax. Read decimal integers from file 0 and write decimal integers to file 1. Each input field is five columns wide. Supply only the program.
 
-Implement ancestors(parent, queries).
+A tree has 2 to 1600 vertices numbered from zero. Vertex zero is the root. In order for each remaining vertex its father is given and has smaller number. For each of 1 to 1600 pairs print the common ancestor farthest from the root. A vertex is its own ancestor.
 
-Vertex 0 is the root. For i ≥ 1, parent[i−1] gives the parent of i. For each [u,v], return their deepest common ancestor. Each vertex counts as its own ancestor.
+Orders of growth for time and storage respectively are O((n+q) log n) and O(n log n).
 
-Public test case 1
-Arguments in order = [[0,0,1,1],[[3,4],[2,4],[1,3]]]
-Output = [1,0,1]
+Read n q, n-1 parent labels one per line, then q query pairs. Separate printed integers by blanks or new lines.
 
-Public test case 2
-Arguments in order = [[0],[[1,1],[1,0]]]
-Output = [1,0]
+EXAMPLE 1
+INPUT
+    5    3
+    0
+    0
+    1
+    1
+    3    4
+    2    4
+    1    3
+OUTPUT
+1 0 1
 
-Public test case 3
-Arguments in order = [[0,1,2,3],[[4,2],[3,1],[4,4]]]
-Output = [2,1,4]
+EXAMPLE 2
+INPUT
+    2    2
+    0
+    1    1
+    1    0
+OUTPUT
+1 0
 
-Public test case 4
-Arguments in order = [[0,0],[[0,0],[1,2]]]
-Output = [0,0]
+EXAMPLE 3
+INPUT
+    5    3
+    0
+    1
+    2
+    3
+    4    2
+    3    1
+    4    4
+OUTPUT
+2 1 4
 
-Public test case 5
-Arguments in order = [[0,1,1,3],[[4,2],[4,3]]]
-Output = [1,3]
+EXAMPLE 4
+INPUT
+    3    2
+    0
+    0
+    0    0
+    1    2
+OUTPUT
+0 0
 
-Constraints
-2 ≤ n = parent.length+1 ≤ 500000, 1 ≤ q = queries.length ≤ 500000. Each parent label is smaller than its child.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O((n+q) log n)
-Expected auxiliary space — O(n log n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P05"><button onclick="copyTask(this)">Copy prompt</button><header>P05</header><h2>Shortest Recurrence</h2><code>infer(a)</code><p>Return a shortest array c of length d such that for every d ≤ i &lt; n, a[i] equals the sum of c[j−1] × a[i−j] for j from 1 to d, modulo P. The empty sum is zero. Return any shortest solution with coefficients in [0,P).</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[0,1,1,2,3,5,8]]
+EXAMPLE 5
+INPUT
+    5    2
+    0
+    1
+    1
+    3
+    4    2
+    4    3
+OUTPUT
+1 3</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P05"><button onclick="copyTask(this)">Copy prompt</button><header>P05</header><h2>Shortest Recurrence</h2><code>infer(a)</code><p>Return a shortest array c of length d such that for every d ≤ i &lt; n, a[i] equals the sum of c[j−1] × a[i−j] for j from 1 to d, modulo P. The empty sum is zero. Return any shortest solution with coefficients in [0,P).</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[0,1,1,2,3,5,8]]
 Output = [1,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[0,0,0]]
 Output = []</pre><h3>Public test case 3</h3><pre>Arguments in order = [[3,6,12,24]]
 Output = [2]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[]]
 Output = []</pre><h3>Public test case 5</h3><pre>Arguments in order = [[0,0,1]]
-Output = [0,0,0]</pre><h3>Constraints</h3><p>0 ≤ n = a.length ≤ 10000. Entries are in [0,P).</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.</p><footer><span><b>Expected time</b><br>O(n²)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Shortest Recurrence
+Output = [0,0,0]</pre><h3>Constraints</h3><p>0 ≤ n = a.length ≤ 512. Entries are in [0,P).</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 257.</p><footer><span><b>Expected time</b><br>O(n²)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement infer(a).
+For a sequence of n residues modulo 257, find the least d for which each term from position d onward is a fixed linear combination of the preceding d terms, counting positions from zero. Print the d multipliers, most recent term first. An empty sum is zero. Use residues 0 through 256. Any shortest answer will do. n is between 0 and 512.
 
-Return a shortest array c of length d such that for every d ≤ i &lt; n, a[i] equals the sum of c[j−1] × a[i−j] for j from 1 to d, modulo P. The empty sum is zero. Return any shortest solution with coefficients in [0,P).
+Orders of growth for time and storage respectively are O(n^2) and O(n).
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read n, then n residues one per card. Print coefficients only. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [[0,1,1,2,3,5,8]]
-Output = [1,1]
+EXAMPLE 1
+INPUT
+    7
+    0
+    1
+    1
+    2
+    3
+    5
+    8
+OUTPUT
+1 1
 
-Public test case 2
-Arguments in order = [[0,0,0]]
-Output = []
+EXAMPLE 2
+INPUT
+    3
+    0
+    0
+    0
+OUTPUT
+(no figures)
 
-Public test case 3
-Arguments in order = [[3,6,12,24]]
-Output = [2]
+EXAMPLE 3
+INPUT
+    4
+    3
+    6
+   12
+   24
+OUTPUT
+2
 
-Public test case 4
-Arguments in order = [[]]
-Output = []
+EXAMPLE 4
+INPUT
+    0
+OUTPUT
+(no figures)
 
-Public test case 5
-Arguments in order = [[0,0,1]]
-Output = [0,0,0]
-
-Constraints
-0 ≤ n = a.length ≤ 10000. Entries are in [0,P).
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.
-
-Expected time complexity — O(n²)
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P06"><button onclick="copyTask(this)">Copy prompt</button><header>P06</header><h2>Most Frequent in a Window</h2><code>frequencies(a, queries)</code><p>For each [l,r], return [value, count] for a most frequent value in a[l:r]. Any tied value is valid.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,1,2,3,3,3],[[0,3],[1,6]]]
+EXAMPLE 5
+INPUT
+    3
+    0
+    0
+    1
+OUTPUT
+0 0 0</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P06"><button onclick="copyTask(this)">Copy prompt</button><header>P06</header><h2>Most Frequent in a Window</h2><code>frequencies(a, queries)</code><p>For each [l,r], return [value, count] for a most frequent value in a[l:r]. Any tied value is valid.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,1,2,3,3,3],[[0,3],[1,6]]]
 Output = [[2,2],[3,3]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[4,4,4],[[1,2],[0,3]]]
 Output = [[4,1],[4,3]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[8,7,8,7],[[0,4],[1,4]]]
 Output = [[8,2],[7,2]]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[]]
@@ -224,46 +301,62 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((n+q) √n)
 Expected auxiliary space — O(n+q), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P07"><button onclick="copyTask(this)">Copy prompt</button><header>P07</header><h2>Two Choices per Clause</h2><code>satisfy(n, clauses)</code><p>Each pair [a,b] requires at least one of its two literals to hold. Literal j means variable j is true and −j means it is false. Variable labels run from 1 to n. Return any satisfying bit array in label order, or [] if impossible.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [2,[[1,2],[-1,2],[-2,1]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n q, n array values, then q queries. Print a value and count per query. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P07"><button onclick="copyTask(this)">Copy prompt</button><header>P07</header><h2>Two Choices per Clause</h2><code>satisfy(n, clauses)</code><p>Each pair [a,b] requires at least one of its two literals to hold. Literal j means variable j is true and −j means it is false. Variable labels run from 1 to n. Return any satisfying bit array in label order, or [] if impossible.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [2,[[1,2],[-1,2],[-2,1]]]
 Output = [1,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [1,[[1,1],[-1,-1]]]
 Output = []</pre><h3>Public test case 3</h3><pre>Arguments in order = [3,[[-1,-1],[2,2],[-3,-3]]]
 Output = [0,1,0]</pre><h3>Public test case 4</h3><pre>Arguments in order = [1,[[1,-1]]]
 Output = [0]</pre><h3>Public test case 5</h3><pre>Arguments in order = [2,[[1,1],[-1,2],[-2,-2]]]
-Output = []</pre><h3>Constraints</h3><p>1 ≤ n, m = clauses.length ≤ 500000. Each literal has absolute value from 1 to n.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n+m)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Two Choices per Clause
+Output = []</pre><h3>Constraints</h3><p>1 ≤ n, m = clauses.length ≤ 500. Each literal has absolute value from 1 to n.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n+m)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Write a complete C program for a PDP-11 with Sixth Edition UNIX cc. Use the original C syntax. Read decimal integers from file 0 and write decimal integers to file 1. Each input field is five columns wide. Supply only the program.
 
-Implement satisfy(n, clauses).
+There are n variables numbered from 1 to n, and m pairs. Both n and m lie between 1 and 500. A positive number denotes the corresponding variable and a negative number its negation. At least one member of each pair must be true. Give any assignment in order, using 1 for true and 0 for false.
 
-Each pair [a,b] requires at least one of its two literals to hold. Literal j means variable j is true and −j means it is false. Variable labels run from 1 to n. Return any satisfying bit array in label order, or [] if impossible.
+Orders of growth for time and storage respectively are O(n+m) and O(n+m).
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read n m, then m signed literal pairs. Print the bits or no integers if impossible. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [2,[[1,2],[-1,2],[-2,1]]]
-Output = [1,1]
+EXAMPLE 1
+INPUT
+    2    3
+    1    2
+   -1    2
+   -2    1
+OUTPUT
+1 1
 
-Public test case 2
-Arguments in order = [1,[[1,1],[-1,-1]]]
-Output = []
+EXAMPLE 2
+INPUT
+    1    2
+    1    1
+   -1   -1
+OUTPUT
+(no figures)
 
-Public test case 3
-Arguments in order = [3,[[-1,-1],[2,2],[-3,-3]]]
-Output = [0,1,0]
+EXAMPLE 3
+INPUT
+    3    3
+   -1   -1
+    2    2
+   -3   -3
+OUTPUT
+0 1 0
 
-Public test case 4
-Arguments in order = [1,[[1,-1]]]
-Output = [0]
+EXAMPLE 4
+INPUT
+    1    1
+    1   -1
+OUTPUT
+0
 
-Public test case 5
-Arguments in order = [2,[[1,1],[-1,2],[-2,-2]]]
-Output = []
-
-Constraints
-1 ≤ n, m = clauses.length ≤ 500000. Each literal has absolute value from 1 to n.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n+m)
-Expected auxiliary space — O(n+m), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P08"><button onclick="copyTask(this)">Copy prompt</button><header>P08</header><h2>No Square Divisors</h2><code>countFree(n)</code><p>Count positive integers at most n that are not divisible by the square of any integer greater than one. Include 1.</p><h3>Public test case 1</h3><pre>Arguments in order = [10]
+EXAMPLE 5
+INPUT
+    2    3
+    1    1
+   -1    2
+   -2   -2
+OUTPUT
+(no figures)</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P08"><button onclick="copyTask(this)">Copy prompt</button><header>P08</header><h2>No Square Divisors</h2><code>countFree(n)</code><p>Count positive integers at most n that are not divisible by the square of any integer greater than one. Include 1.</p><h3>Public test case 1</h3><pre>Arguments in order = [10]
 Output = 7</pre><h3>Public test case 2</h3><pre>Arguments in order = [1]
 Output = 1</pre><h3>Public test case 3</h3><pre>Arguments in order = [36]
 Output = 23</pre><h3>Public test case 4</h3><pre>Arguments in order = [4]
@@ -300,7 +393,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — Õ(n^(2/5)), ignoring logarithmic factors
 Expected auxiliary space — Õ(n^(1/5)), ignoring logarithmic factors, excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P09"><button onclick="copyTask(this)">Copy prompt</button><header>P09</header><h2>Mirrors at Both Ends</h2><code>editMirrors(ops)</code><p>Start with an empty string. [0,c] prepends c, [1,c] appends c, [2] removes the first character and [3] removes the last. After each operation return [number of distinct nonempty palindromic substrings, longest palindromic prefix length, longest palindromic suffix length]. Use [0,0,0] when empty.</p><h3>Public test case 1</h3><pre>Arguments in order = [[[1,&quot;a&quot;],[1,&quot;b&quot;],[0,&quot;b&quot;],[3],[2],[2]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read one integer n. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P09"><button onclick="copyTask(this)">Copy prompt</button><header>P09</header><h2>Mirrors at Both Ends</h2><code>editMirrors(ops)</code><p>Start with an empty string. [0,c] prepends c, [1,c] appends c, [2] removes the first character and [3] removes the last. After each operation return [number of distinct nonempty palindromic substrings, longest palindromic prefix length, longest palindromic suffix length]. Use [0,0,0] when empty.</p><h3>Public test case 1</h3><pre>Arguments in order = [[[1,&quot;a&quot;],[1,&quot;b&quot;],[0,&quot;b&quot;],[3],[2],[2]]]
 Output = [[1,1,1],[2,1,1],[3,3,3],[2,1,1],[1,1,1],[0,0,0]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[[0,&quot;a&quot;],[0,&quot;a&quot;],[1,&quot;b&quot;],[2]]]
 Output = [[1,1,1],[2,2,2],[3,2,1],[2,1,1]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[[1,&quot;x&quot;],[3],[0,&quot;y&quot;],[1,&quot;x&quot;],[1,&quot;y&quot;]]]
 Output = [[1,1,1],[0,0,0],[1,1,1],[2,1,1],[3,3,3]]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[[0,&quot;z&quot;],[2]]]
@@ -337,7 +432,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(q log q) total
 Expected auxiliary space — O(q), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P10"><button onclick="copyTask(this)">Copy prompt</button><header>P10</header><h2>New Palindromes</h2><code>distinctCounts(s)</code><p>Read s from left to right. After each character, report the number of different nonempty palindromic strings occurring as contiguous substrings of the prefix read so far. Multiple occurrences count once. Return the n counts.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abcaa&quot;]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Use Python 3.4.2 on 32-bit Linux, invoked with python3.4 -S -B program.py. Use built-in facilities and the standard library only. No additional packages are installed. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read q, then q operations. Print three counts per operation. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P10"><button onclick="copyTask(this)">Copy prompt</button><header>P10</header><h2>New Palindromes</h2><code>distinctCounts(s)</code><p>Read s from left to right. After each character, report the number of different nonempty palindromic strings occurring as contiguous substrings of the prefix read so far. Multiple occurrences count once. Return the n counts.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abcaa&quot;]
 Output = [1,2,3,3,4]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;aaaa&quot;]
 Output = [1,2,3,4]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;abcaabc&quot;]
 Output = [1,2,3,3,4,4,4]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;z&quot;]
@@ -374,12 +471,14 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n) total for this fixed alphabet
 Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P11"><button onclick="copyTask(this)">Copy prompt</button><header>P11</header><h2>Distant Term</h2><code>term(a, c, k)</code><p>Array a supplies the first d terms starting at index 0. For i ≥ d, the term at i is the sum of c[j−1] times the term at i−j for j from 1 through d, modulo P. Return term k reduced modulo P.</p><h3>Public test case 1</h3><pre>Arguments in order = [[0,1],[1,1],10]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read one lowercase string. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P11"><button onclick="copyTask(this)">Copy prompt</button><header>P11</header><h2>Distant Term</h2><code>term(a, c, k)</code><p>Array a supplies the first d terms starting at index 0. For i ≥ d, the term at i is the sum of c[j−1] times the term at i−j for j from 1 through d, modulo P. Return term k reduced modulo P.</p><h3>Public test case 1</h3><pre>Arguments in order = [[0,1],[1,1],10]
 Output = 55</pre><h3>Public test case 2</h3><pre>Arguments in order = [[7,9],[4,3],0]
 Output = 7</pre><h3>Public test case 3</h3><pre>Arguments in order = [[998244352],[2],3]
 Output = 998244345</pre><h3>Public test case 4</h3><pre>Arguments in order = [[3],[0],20]
 Output = 0</pre><h3>Public test case 5</h3><pre>Arguments in order = [[2,5,7],[0,0,1],8]
-Output = 7</pre><h3>Constraints</h3><p>1 ≤ d = a.length = c.length ≤ 100000. Entries are in [0,P). 0 ≤ k ≤ 10^18.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.</p><footer><span><b>Expected time</b><br>O(d log(d+1) log(k+2))</span><span><b>Expected auxiliary space</b><br>O(d)</span></footer><textarea hidden>Distant Term
+Output = 7</pre><h3>Constraints</h3><p>1 ≤ d = a.length = c.length ≤ 8192. Entries are in [0,P). 0 ≤ k ≤ 10^18.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.</p><footer><span><b>Expected time</b><br>O(d log(d+1) log(k+2))</span><span><b>Expected auxiliary space</b><br>O(d)</span></footer><textarea hidden>Distant Term
 
 Implement term(a, c, k).
 
@@ -406,90 +505,120 @@ Arguments in order = [[2,5,7],[0,0,1],8]
 Output = 7
 
 Constraints
-1 ≤ d = a.length = c.length ≤ 100000. Entries are in [0,P). 0 ≤ k ≤ 10^18.
+1 ≤ d = a.length = c.length ≤ 8192. Entries are in [0,P). 0 ≤ k ≤ 10^18.
 Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.
 
 Expected time complexity — O(d log(d+1) log(k+2))
 Expected auxiliary space — O(d), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P12"><button onclick="copyTask(this)">Copy prompt</button><header>P12</header><h2>Pair the Teams</h2><code>pairTeams(L, R, edges)</code><p>Each [u,v] permits pairing left member u with right member v. Return any maximum-size list of permitted pairs with no member used twice. Each side has its own numbering.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [3,2,[[0,0],[0,1],[1,0],[2,0]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read d k, then d initial terms followed by d coefficients. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P12"><button onclick="copyTask(this)">Copy prompt</button><header>P12</header><h2>Pair the Teams</h2><code>pairTeams(L, R, edges)</code><p>Each [u,v] permits pairing left member u with right member v. Return any maximum-size list of permitted pairs with no member used twice. Each side has its own numbering.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [3,2,[[0,0],[0,1],[1,0],[2,0]]]
 Output = [[0,1],[1,0]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [2,3,[[0,1],[1,1]]]
 Output = [[0,1]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [2,2,[[0,0],[0,1],[1,1]]]
 Output = [[0,0],[1,1]]</pre><h3>Public test case 4</h3><pre>Arguments in order = [1,1,[]]
 Output = []</pre><h3>Public test case 5</h3><pre>Arguments in order = [2,2,[[0,0],[0,1],[1,0]]]
-Output = [[0,1],[1,0]]</pre><h3>Constraints</h3><p>1 ≤ L,R ≤ 100000, 0 ≤ m = edges.length ≤ 200000. Let n = L+R.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+m) √n)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Pair the Teams
+Output = [[0,1],[1,0]]</pre><h3>Constraints</h3><p>1 ≤ L,R ≤ 1000, 0 ≤ m = edges.length ≤ 2000. Let n = L+R.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+m) √n)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement pairTeams(L, R, edges).
+Two teams have L and R members respectively, each numbered from zero. Each team has 1 to 1000 members. Each of m pairs names a member of the first team and one of the second who may work together. Select as many such pairs as possible without using any person twice. There may be 0 to 2000 pairs.
 
-Each [u,v] permits pairing left member u with right member v. Return any maximum-size list of permitted pairs with no member used twice. Each side has its own numbering.
+Orders of growth for time and storage respectively are O((n+m) sqrt(n)) and O(n+m).
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read L R m, then m edge pairs. Print the chosen pairs without a header. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [3,2,[[0,0],[0,1],[1,0],[2,0]]]
-Output = [[0,1],[1,0]]
+EXAMPLE 1
+INPUT
+    3    2    4
+    0    0
+    0    1
+    1    0
+    2    0
+OUTPUT
+0 1 1 0
 
-Public test case 2
-Arguments in order = [2,3,[[0,1],[1,1]]]
-Output = [[0,1]]
+EXAMPLE 2
+INPUT
+    2    3    2
+    0    1
+    1    1
+OUTPUT
+0 1
 
-Public test case 3
-Arguments in order = [2,2,[[0,0],[0,1],[1,1]]]
-Output = [[0,0],[1,1]]
+EXAMPLE 3
+INPUT
+    2    2    3
+    0    0
+    0    1
+    1    1
+OUTPUT
+0 0 1 1
 
-Public test case 4
-Arguments in order = [1,1,[]]
-Output = []
+EXAMPLE 4
+INPUT
+    1    1    0
+OUTPUT
+(no figures)
 
-Public test case 5
-Arguments in order = [2,2,[[0,0],[0,1],[1,0]]]
-Output = [[0,1],[1,0]]
-
-Constraints
-1 ≤ L,R ≤ 100000, 0 ≤ m = edges.length ≤ 200000. Let n = L+R.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O((n+m) √n)
-Expected auxiliary space — O(n+m), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P13"><button onclick="copyTask(this)">Copy prompt</button><header>P13</header><h2>Cheapest Route</h2><code>cheapestRoute(n, edges, s, t)</code><p>Each [u,v,w] is a directed edge of cost w. Return [minimum cost, vertex path] from s to t, or [-1,[]] if unreachable. Return any simple optimal path.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,1,7],[0,2,2],[2,1,1],[1,3,3]],0,3]
+EXAMPLE 5
+INPUT
+    2    2    3
+    0    0
+    0    1
+    1    0
+OUTPUT
+0 1 1 0</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P13"><button onclick="copyTask(this)">Copy prompt</button><header>P13</header><h2>Cheapest Route</h2><code>cheapestRoute(n, edges, s, t)</code><p>Each [u,v,w] is a directed edge of cost w. Return [minimum cost, vertex path] from s to t, or [-1,[]] if unreachable. Return any simple optimal path.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,1,7],[0,2,2],[2,1,1],[1,3,3]],0,3]
 Output = [6,[0,2,1,3]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [3,[[0,1,4]],0,2]
 Output = [-1,[]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [3,[[0,1,0],[1,2,0],[0,2,1]],0,2]
 Output = [0,[0,1,2]]</pre><h3>Public test case 4</h3><pre>Arguments in order = [2,[[1,0,0]],0,1]
 Output = [-1,[]]</pre><h3>Public test case 5</h3><pre>Arguments in order = [4,[[0,1,1000000000],[1,2,1000000000],[2,3,1000000000]],0,3]
-Output = [3000000000,[0,1,2,3]]</pre><h3>Constraints</h3><p>2 ≤ n ≤ 500000, 1 ≤ m = edges.length ≤ 500000, 0 ≤ w ≤ 10^9. The graph is simple and s ≠ t.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+m) log n)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Cheapest Route
+Output = [3000000000,[0,1,2,3]]</pre><h3>Constraints</h3><p>2 ≤ n ≤ 1000, 1 ≤ m = edges.length ≤ 2000, 0 ≤ w ≤ 10^9. The graph is simple and s ≠ t.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+m) log n)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement cheapestRoute(n, edges, s, t).
+There are n stations numbered from 1 through n and m one-way routes. A route from u to v costs w. Find a least cost journey from s to t. Give any such journey without repeated stations, including both ends. There are 2 to 1000 stations and 1 to 2000 routes. No route joins a station to itself. No ordered pair occurs twice. The two terminals differ. Costs are whole numbers from 0 to 1000000000.
 
-Each [u,v,w] is a directed edge of cost w. Return [minimum cost, vertex path] from s to t, or [-1,[]] if unreachable. Return any simple optimal path.
+The work should grow at most in proportion to (n+m) times the logarithm of n, and storage in proportion to n+m.
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read n m s t, then m cards each holding u v and the four digits of w. Print four cost digits followed by the path, or just -1 if unreachable. For numbers given in several digits use base 1000, most significant digit first. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [4,[[0,1,7],[0,2,2],[2,1,1],[1,3,3]],0,3]
-Output = [6,[0,2,1,3]]
+EXAMPLE 1
+INPUT
+    4    4    1    4
+    1    2    0    0    0    7
+    1    3    0    0    0    2
+    3    2    0    0    0    1
+    2    4    0    0    0    3
+OUTPUT
+0 0 0 6 1 3 2 4
 
-Public test case 2
-Arguments in order = [3,[[0,1,4]],0,2]
-Output = [-1,[]]
+EXAMPLE 2
+INPUT
+    3    1    1    3
+    1    2    0    0    0    4
+OUTPUT
+-1
 
-Public test case 3
-Arguments in order = [3,[[0,1,0],[1,2,0],[0,2,1]],0,2]
-Output = [0,[0,1,2]]
+EXAMPLE 3
+INPUT
+    3    3    1    3
+    1    2    0    0    0    0
+    2    3    0    0    0    0
+    1    3    0    0    0    1
+OUTPUT
+0 0 0 0 1 2 3
 
-Public test case 4
-Arguments in order = [2,[[1,0,0]],0,1]
-Output = [-1,[]]
+EXAMPLE 4
+INPUT
+    2    1    1    2
+    2    1    0    0    0    0
+OUTPUT
+-1
 
-Public test case 5
-Arguments in order = [4,[[0,1,1000000000],[1,2,1000000000],[2,3,1000000000]],0,3]
-Output = [3000000000,[0,1,2,3]]
-
-Constraints
-2 ≤ n ≤ 500000, 1 ≤ m = edges.length ≤ 500000, 0 ≤ w ≤ 10^9. The graph is simple and s ≠ t.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O((n+m) log n)
-Expected auxiliary space — O(n+m), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P14"><button onclick="copyTask(this)">Copy prompt</button><header>P14</header><h2>Changing Components</h2><code>componentSums(a, ops)</code><p>Start with isolated vertices weighted by a. [0,u,v] adds an undirected edge, [1,u,v] removes one, and [2,v,x] adds x to vertex v. For each [3,v], return the sum of weights in the connected component containing v, including v itself. Return answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,3,5],[[0,0,1],[3,0],[2,1,4],[0,1,2],[3,2],[1,0,1],[3,0]]]
+EXAMPLE 5
+INPUT
+    4    3    1    4
+    1    2    1    0    0    0
+    2    3    1    0    0    0
+    3    4    1    0    0    0
+OUTPUT
+3 0 0 0 1 2 3 4</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P14"><button onclick="copyTask(this)">Copy prompt</button><header>P14</header><h2>Changing Components</h2><code>componentSums(a, ops)</code><p>Start with isolated vertices weighted by a. [0,u,v] adds an undirected edge, [1,u,v] removes one, and [2,v,x] adds x to vertex v. For each [3,v], return the sum of weights in the connected component containing v, including v itself. Return answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,3,5],[[0,0,1],[3,0],[2,1,4],[0,1,2],[3,2],[1,0,1],[3,0]]]
 Output = [5,14,2]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[7],[[3,0],[2,0,6],[3,0]]]
 Output = [7,13]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[1,2,4],[[0,0,1],[0,1,2],[0,2,0],[1,0,1],[3,1],[1,2,0],[3,1]]]
 Output = [7,6]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[[3,0]]]
@@ -526,7 +655,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((n+q) log²(n+q)) total
 Expected auxiliary space — O(n+q log(q+1)), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P15"><button onclick="copyTask(this)">Copy prompt</button><header>P15</header><h2>Shared Letters in Order</h2><code>shared(s, t, queries)</code><p>For each [a,b,c] return the length of the longest common subsequence of s[0:a] and t[b:c]. A subsequence preserves order but may skip characters.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abc&quot;,&quot;bacb&quot;,[[3,0,4],[2,1,4],[3,1,3]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ 2.7.2.1 on 32-bit Linux. The fixed installation provides libc 5.4.33, libg++ 2.7.2.1 and binutils 2.7.0.9. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n q, then n initial weights, then q operations. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P15"><button onclick="copyTask(this)">Copy prompt</button><header>P15</header><h2>Shared Letters in Order</h2><code>shared(s, t, queries)</code><p>For each [a,b,c] return the length of the longest common subsequence of s[0:a] and t[b:c]. A subsequence preserves order but may skip characters.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abc&quot;,&quot;bacb&quot;,[[3,0,4],[2,1,4],[3,1,3]]]
 Output = [2,2,2]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;abc&quot;,&quot;abc&quot;,[[0,0,3],[3,1,1],[3,0,3]]]
 Output = [0,0,3]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;aaaa&quot;,&quot;baa&quot;,[[2,0,3],[4,0,1],[1,1,3]]]
 Output = [2,0,1]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;a&quot;,&quot;b&quot;,[[1,0,1]]]
@@ -563,7 +694,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((mn+q) log(m+n))
 Expected auxiliary space — O(mn + (m+n) log(m+n)), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P16"><button onclick="copyTask(this)">Copy prompt</button><header>P16</header><h2>Flexible Matches</h2><code>matches(text, pattern)</code><p>In either string, * matches exactly one character, including another *. Return a bit array of length n−m+1 indicating whether the pattern matches at each start in the text.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;a*ba&quot;,&quot;ab&quot;]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read s t q, then q queries. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P16"><button onclick="copyTask(this)">Copy prompt</button><header>P16</header><h2>Flexible Matches</h2><code>matches(text, pattern)</code><p>In either string, * matches exactly one character, including another *. Return a bit array of length n−m+1 indicating whether the pattern matches at each start in the text.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;a*ba&quot;,&quot;ab&quot;]
 Output = [1,1,0]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;abcd&quot;,&quot;**&quot;]
 Output = [1,1,1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;a*cde&quot;,&quot;*cd&quot;]
 Output = [0,1,0]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;*&quot;,&quot;*&quot;]
@@ -600,85 +733,119 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n log n)
 Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P17"><button onclick="copyTask(this)">Copy prompt</button><header>P17</header><h2>Closest Locations</h2><code>closest(points)</code><p>Return two distinct indices whose points have minimum Euclidean distance. Any minimizing pair works. Coincident points are allowed.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[[0,0],[4,4],[1,0],[8,3]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read text and pattern. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P17"><button onclick="copyTask(this)">Copy prompt</button><header>P17</header><h2>Closest Locations</h2><code>closest(points)</code><p>Return two distinct indices whose points have minimum Euclidean distance. Any minimizing pair works. Coincident points are allowed.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[[0,0],[4,4],[1,0],[8,3]]]
 Output = [0,2]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[[2,3],[0,0],[2,3]]]
 Output = [0,2]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[[-5,0],[8,1]]]
 Output = [0,1]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[[0,0],[0,2],[0,3]]]
-Output = [1,2]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[[-1000000000,-1000000000],[1000000000,1000000000]]]
-Output = [0,1]</pre><h3>Constraints</h3><p>2 ≤ n = points.length ≤ 500000. Each point is [x,y] with integer coordinates of absolute value at most 10^9.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n log n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Closest Locations
+Output = [1,2]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[[-1000,-1000],[1000,1000]]]
+Output = [0,1]</pre><h3>Constraints</h3><p>2 ≤ n = points.length ≤ 2500. Each point is [x,y] with integer coordinates of absolute value at most 1000.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n log n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement closest(points).
+Among n points in the plane print the numbers of two distinct points at the least distance apart. Number them from zero in the order given. Coincident points are allowed. There are 2 to 2500 points. Each coordinate is an integer between -1000 and 1000.
 
-Return two distinct indices whose points have minimum Euclidean distance. Any minimizing pair works. Coincident points are allowed.
+Orders of growth for time and storage respectively are O(n log n) and O(n).
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read n, then n cards with x and y, as signed integers. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [[[0,0],[4,4],[1,0],[8,3]]]
-Output = [0,2]
+EXAMPLE 1
+INPUT
+    4
+    0    0
+    4    4
+    1    0
+    8    3
+OUTPUT
+0 2
 
-Public test case 2
-Arguments in order = [[[2,3],[0,0],[2,3]]]
-Output = [0,2]
+EXAMPLE 2
+INPUT
+    3
+    2    3
+    0    0
+    2    3
+OUTPUT
+0 2
 
-Public test case 3
-Arguments in order = [[[-5,0],[8,1]]]
-Output = [0,1]
+EXAMPLE 3
+INPUT
+    2
+   -5    0
+    8    1
+OUTPUT
+0 1
 
-Public test case 4
-Arguments in order = [[[0,0],[0,2],[0,3]]]
-Output = [1,2]
+EXAMPLE 4
+INPUT
+    3
+    0    0
+    0    2
+    0    3
+OUTPUT
+1 2
 
-Public test case 5
-Arguments in order = [[[-1000000000,-1000000000],[1000000000,1000000000]]]
-Output = [0,1]
-
-Constraints
-2 ≤ n = points.length ≤ 500000. Each point is [x,y] with integer coordinates of absolute value at most 10^9.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n log n)
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P18"><button onclick="copyTask(this)">Copy prompt</button><header>P18</header><h2>Mutual Reachability</h2><code>groups(n, edges)</code><p>Given directed edges [u,v], partition all vertices into maximal groups in which every pair can reach each other. Return lists of vertices. Every cross-group edge must point to a later group. Any valid order works.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,1],[1,0],[1,2],[2,3],[3,2]]]
+EXAMPLE 5
+INPUT
+    2
+-1000-1000
+ 1000 1000
+OUTPUT
+0 1</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P18"><button onclick="copyTask(this)">Copy prompt</button><header>P18</header><h2>Mutual Reachability</h2><code>groups(n, edges)</code><p>Given directed edges [u,v], partition all vertices into maximal groups in which every pair can reach each other. Return lists of vertices. Every cross-group edge must point to a later group. Any valid order works.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,1],[1,0],[1,2],[2,3],[3,2]]]
 Output = [[0,1],[2,3]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [3,[[0,1],[1,2]]]
 Output = [[0],[1],[2]]</pre><h3>Public test case 3</h3><pre>Arguments in order = [3,[[0,1],[1,2],[2,0]]]
 Output = [[0,1,2]]</pre><h3>Public test case 4</h3><pre>Arguments in order = [1,[[0,0]]]
 Output = [[0]]</pre><h3>Public test case 5</h3><pre>Arguments in order = [4,[[2,1],[1,2],[0,2]]]
-Output = [[0],[1,2],[3]]</pre><h3>Constraints</h3><p>1 ≤ n, m = edges.length ≤ 500000.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n+m)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Mutual Reachability
+Output = [[0],[1,2],[3]]</pre><h3>Constraints</h3><p>1 ≤ n, m = edges.length ≤ 1500.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n+m)</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement groups(n, edges).
+There are n points numbered from zero and m directed connections, each given in the direction of travel. Both n and m lie between 1 and 1500. Divide the points into maximal groups within which each point can reach every other. List groups so that connections between groups go from earlier to later groups.
 
-Given directed edges [u,v], partition all vertices into maximal groups in which every pair can reach each other. Return lists of vertices. Every cross-group edge must point to a later group. Any valid order works.
+Orders of growth for time and storage respectively are O(n+m) and O(n+m).
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read n m, then m directed edge pairs. Print each group as its size followed by its vertices. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [4,[[0,1],[1,0],[1,2],[2,3],[3,2]]]
-Output = [[0,1],[2,3]]
+EXAMPLE 1
+INPUT
+    4    5
+    0    1
+    1    0
+    1    2
+    2    3
+    3    2
+OUTPUT
+2 0 1 2 2 3
 
-Public test case 2
-Arguments in order = [3,[[0,1],[1,2]]]
-Output = [[0],[1],[2]]
+EXAMPLE 2
+INPUT
+    3    2
+    0    1
+    1    2
+OUTPUT
+1 0 1 1 1 2
 
-Public test case 3
-Arguments in order = [3,[[0,1],[1,2],[2,0]]]
-Output = [[0,1,2]]
+EXAMPLE 3
+INPUT
+    3    3
+    0    1
+    1    2
+    2    0
+OUTPUT
+3 0 1 2
 
-Public test case 4
-Arguments in order = [1,[[0,0]]]
-Output = [[0]]
+EXAMPLE 4
+INPUT
+    1    1
+    0    0
+OUTPUT
+1 0
 
-Public test case 5
-Arguments in order = [4,[[2,1],[1,2],[0,2]]]
-Output = [[0],[1,2],[3]]
-
-Constraints
-1 ≤ n, m = edges.length ≤ 500000.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n+m)
-Expected auxiliary space — O(n+m), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P19"><button onclick="copyTask(this)">Copy prompt</button><header>P19</header><h2>Longest Climb in a Window</h2><code>windowClimbs(a, queries)</code><p>For each [l,r], return the length of a longest strictly increasing subsequence of a[l:r]. Elements may be skipped but must stay in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[3,0,2,1,4],[[0,5],[0,3],[2,4]]]
+EXAMPLE 5
+INPUT
+    4    3
+    2    1
+    1    2
+    0    2
+OUTPUT
+1 0 2 1 2 1 3</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P19"><button onclick="copyTask(this)">Copy prompt</button><header>P19</header><h2>Longest Climb in a Window</h2><code>windowClimbs(a, queries)</code><p>For each [l,r], return the length of a longest strictly increasing subsequence of a[l:r]. Elements may be skipped but must stay in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[3,0,2,1,4],[[0,5],[0,3],[2,4]]]
 Output = [3,2,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[3,2,1,0],[[0,4],[1,3]]]
 Output = [1,1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[0,1,2,3],[[1,4],[2,3]]]
 Output = [3,1]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[[0,1]]]
@@ -715,7 +882,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n log² n + q log n)
 Expected auxiliary space — O(n log n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P20"><button onclick="copyTask(this)">Copy prompt</button><header>P20</header><h2>Count Distinct Substrings</h2><code>countDistinct(s)</code><p>Return the number of different nonempty contiguous substrings of s. Equal strings at different positions count once.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;banana&quot;]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n q, n array values, then q queries. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P20"><button onclick="copyTask(this)">Copy prompt</button><header>P20</header><h2>Count Distinct Substrings</h2><code>countDistinct(s)</code><p>Return the number of different nonempty contiguous substrings of s. Equal strings at different positions count once.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;banana&quot;]
 Output = 15</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;aaaa&quot;]
 Output = 4</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;abc&quot;]
 Output = 6</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;z&quot;]
@@ -752,44 +921,66 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n log n)
 Expected auxiliary space — O(n log n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P21"><button onclick="copyTask(this)">Copy prompt</button><header>P21</header><h2>Growing Network</h2><code>connected(n, ops)</code><p>Start with n isolated vertices. [0,u,v] adds an undirected link. [1,u,v] asks whether u and v are connected, possibly indirectly. Return 1 for yes and 0 for no, in query order.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,0,1],[1,0,2],[0,1,2],[1,0,2]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ 2.7.2.1 on 32-bit Linux. The fixed installation provides libc 5.4.33, libg++ 2.7.2.1 and binutils 2.7.0.9. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read one lowercase string. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P21"><button onclick="copyTask(this)">Copy prompt</button><header>P21</header><h2>Growing Network</h2><code>connected(n, ops)</code><p>Start with n isolated vertices. [0,u,v] adds an undirected link. [1,u,v] asks whether u and v are connected, possibly indirectly. Return 1 for yes and 0 for no, in query order.</p><h3>Public test case 1</h3><pre>Arguments in order = [4,[[0,0,1],[1,0,2],[0,1,2],[1,0,2]]]
 Output = [0,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [1,[[1,0,0]]]
 Output = [1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [3,[[0,0,1],[0,1,0],[1,0,2],[0,2,1],[1,2,0]]]
 Output = [0,1]</pre><h3>Public test case 4</h3><pre>Arguments in order = [2,[[1,0,1],[1,1,1]]]
 Output = [0,1]</pre><h3>Public test case 5</h3><pre>Arguments in order = [3,[[0,0,1],[0,1,2],[0,2,0],[1,2,0]]]
-Output = [1]</pre><h3>Constraints</h3><p>1 ≤ n, q = ops.length ≤ 200000.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n + q α(n)) amortized, where α is the inverse Ackermann function</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Growing Network
+Output = [1]</pre><h3>Constraints</h3><p>1 ≤ n, q = ops.length ≤ 8000.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n + q α(n)) amortized, where α is the inverse Ackermann function</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement connected(n, ops).
+Begin with n separate points numbered from zero. The instruction 0 u v joins u and v in both directions. For 1 u v print 1 if the two points are connected, directly or indirectly, and 0 otherwise. Process instructions in order. Both n and the number q of instructions are between 1 and 8000.
 
-Start with n isolated vertices. [0,u,v] adds an undirected link. [1,u,v] asks whether u and v are connected, possibly indirectly. Return 1 for yes and 0 for no, in query order.
+Use storage proportional to n. The total work should grow very nearly in proportion to n+q.
 
-Public test case 1
-Arguments in order = [4,[[0,0,1],[1,0,2],[0,1,2],[1,0,2]]]
-Output = [0,1]
+Read n q, then q operation triples. Separate printed integers by blanks or new lines.
 
-Public test case 2
-Arguments in order = [1,[[1,0,0]]]
-Output = [1]
+EXAMPLE 1
+INPUT
+    4    4
+    0    0    1
+    1    0    2
+    0    1    2
+    1    0    2
+OUTPUT
+0 1
 
-Public test case 3
-Arguments in order = [3,[[0,0,1],[0,1,0],[1,0,2],[0,2,1],[1,2,0]]]
-Output = [0,1]
+EXAMPLE 2
+INPUT
+    1    1
+    1    0    0
+OUTPUT
+1
 
-Public test case 4
-Arguments in order = [2,[[1,0,1],[1,1,1]]]
-Output = [0,1]
+EXAMPLE 3
+INPUT
+    3    5
+    0    0    1
+    0    1    0
+    1    0    2
+    0    2    1
+    1    2    0
+OUTPUT
+0 1
 
-Public test case 5
-Arguments in order = [3,[[0,0,1],[0,1,2],[0,2,0],[1,2,0]]]
-Output = [1]
+EXAMPLE 4
+INPUT
+    2    2
+    1    0    1
+    1    1    1
+OUTPUT
+0 1
 
-Constraints
-1 ≤ n, q = ops.length ≤ 200000.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n + q α(n)) amortized, where α is the inverse Ackermann function
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P22"><button onclick="copyTask(this)">Copy prompt</button><header>P22</header><h2>Clamps and Totals</h2><code>clampTotals(a, ops)</code><p>For [0,l,r,x] replace each value v in [l,r) by min(v,x). For [1,l,r,x] use max(v,x). For [2,l,r,x] add x. For [3,l,r] append the current interval sum. Return sums in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[5,1,7],[[0,0,3,4],[1,1,3,3],[2,0,2,2],[3,0,3],[3,1,3]]]
+EXAMPLE 5
+INPUT
+    3    4
+    0    0    1
+    0    1    2
+    0    2    0
+    1    2    0
+OUTPUT
+1</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P22"><button onclick="copyTask(this)">Copy prompt</button><header>P22</header><h2>Clamps and Totals</h2><code>clampTotals(a, ops)</code><p>For [0,l,r,x] replace each value v in [l,r) by min(v,x). For [1,l,r,x] use max(v,x). For [2,l,r,x] add x. For [3,l,r] append the current interval sum. Return sums in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[5,1,7],[[0,0,3,4],[1,1,3,3],[2,0,2,2],[3,0,3],[3,1,3]]]
 Output = [15,9]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[-3,0,4],[[2,0,3,-2],[1,0,2,-3],[3,0,3]]]
 Output = [-3]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[8],[[0,0,1,5],[3,0,1],[1,0,1,9],[3,0,1]]]
 Output = [5,9]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[[2,0,1,-5],[3,0,1]]]
@@ -826,7 +1017,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((n+q) log² n) amortized total
 Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P23"><button onclick="copyTask(this)">Copy prompt</button><header>P23</header><h2>Order the Endings</h2><code>orderSuffixes(s)</code><p>Return a permutation of the starting indices of all nonempty suffixes of s, sorted by the lexicographic order of those suffixes. A proper prefix comes first.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;banana&quot;]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n q, n array values, then q operations. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P23"><button onclick="copyTask(this)">Copy prompt</button><header>P23</header><h2>Order the Endings</h2><code>orderSuffixes(s)</code><p>Return a permutation of the starting indices of all nonempty suffixes of s, sorted by the lexicographic order of those suffixes. A proper prefix comes first.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;banana&quot;]
 Output = [5,3,1,0,4,2]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;aaaa&quot;]
 Output = [3,2,1,0]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;zab&quot;]
 Output = [1,2,0]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;a&quot;]
@@ -863,46 +1056,68 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n)
 Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P24"><button onclick="copyTask(this)">Copy prompt</button><header>P24</header><h2>Longest Climb</h2><code>climb(a)</code><p>Return indices of any longest strictly increasing subsequence of a. Both the indices and the corresponding values must increase strictly.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[3,1,2,2,5]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read one lowercase string. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P24"><button onclick="copyTask(this)">Copy prompt</button><header>P24</header><h2>Longest Climb</h2><code>climb(a)</code><p>Return indices of any longest strictly increasing subsequence of a. Both the indices and the corresponding values must increase strictly.</p><p>Each output shows one valid answer. Other valid answers are accepted.</p><h3>Public test case 1</h3><pre>Arguments in order = [[3,1,2,2,5]]
 Output = [1,2,4]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[5,5,5]]
 Output = [0]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[0,3,1,2,4]]
 Output = [0,2,3,4]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0]]
 Output = [0]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[9,8,7,6]]
-Output = [2]</pre><h3>Constraints</h3><p>1 ≤ n = a.length ≤ 500000. Values are in [0,10^9].</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n log n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Longest Climb
+Output = [2]</pre><h3>Constraints</h3><p>1 ≤ n = a.length ≤ 4000. Values are in [0,10^9].</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n log n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement climb(a).
+From n integers choose a strictly increasing subsequence of greatest possible length without changing the order. Give the original positions in increasing order, counting from zero. There are 1 to 4000 integers, each between 0 and 1000000000.
 
-Return indices of any longest strictly increasing subsequence of a. Both the indices and the corresponding values must increase strictly.
+Orders of growth for time and storage respectively are O(n log n) and O(n).
 
-Each output shows one valid answer. Other valid answers are accepted.
+Read n, then n values, each as four digits. Print indices only. For numbers given in several digits use base 1000, most significant digit first. Separate printed integers by blanks or new lines.
 
-Public test case 1
-Arguments in order = [[3,1,2,2,5]]
-Output = [1,2,4]
+EXAMPLE 1
+INPUT
+    5
+    0    0    0    3
+    0    0    0    1
+    0    0    0    2
+    0    0    0    2
+    0    0    0    5
+OUTPUT
+1 2 4
 
-Public test case 2
-Arguments in order = [[5,5,5]]
-Output = [0]
+EXAMPLE 2
+INPUT
+    3
+    0    0    0    5
+    0    0    0    5
+    0    0    0    5
+OUTPUT
+0
 
-Public test case 3
-Arguments in order = [[0,3,1,2,4]]
-Output = [0,2,3,4]
+EXAMPLE 3
+INPUT
+    5
+    0    0    0    0
+    0    0    0    3
+    0    0    0    1
+    0    0    0    2
+    0    0    0    4
+OUTPUT
+0 2 3 4
 
-Public test case 4
-Arguments in order = [[0]]
-Output = [0]
+EXAMPLE 4
+INPUT
+    1
+    0    0    0    0
+OUTPUT
+0
 
-Public test case 5
-Arguments in order = [[9,8,7,6]]
-Output = [2]
-
-Constraints
-1 ≤ n = a.length ≤ 500000. Values are in [0,10^9].
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n log n)
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P25"><button onclick="copyTask(this)">Copy prompt</button><header>P25</header><h2>Split Every Set</h2><code>splitScores(a, b)</code><p>Each index is an n-bit set mask. For every mask S return the sum of a[T] × b[S minus T] over all subsets T of S, including the empty set and S itself. Reduce each result modulo P and return in mask order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,2,3,4],[5,6,7,8]]
+EXAMPLE 5
+INPUT
+    4
+    0    0    0    9
+    0    0    0    8
+    0    0    0    7
+    0    0    0    6
+OUTPUT
+2</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P25"><button onclick="copyTask(this)">Copy prompt</button><header>P25</header><h2>Split Every Set</h2><code>splitScores(a, b)</code><p>Each index is an n-bit set mask. For every mask S return the sum of a[T] × b[S minus T] over all subsets T of S, including the empty set and S itself. Reduce each result modulo P and return in mask order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,2,3,4],[5,6,7,8]]
 Output = [5,16,22,60]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[2,3],[4,5]]
 Output = [8,22]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[998244352,1],[1,1]]
 Output = [998244352,0]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[3],[7]]
@@ -939,7 +1154,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n² 2^n)
 Expected auxiliary space — O(n 2^n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P26"><button onclick="copyTask(this)">Copy prompt</button><header>P26</header><h2>Rank Inside a Window</h2><code>rankValues(a, queries)</code><p>For each [l,r,k], return the value at zero-based index k if a[l:r] were sorted. Count duplicates separately. Queries leave a unchanged.</p><h3>Public test case 1</h3><pre>Arguments in order = [[5,1,4,1,3],[[0,5,2],[1,4,1],[2,5,2]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read the length of each array, then a followed by b. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P26"><button onclick="copyTask(this)">Copy prompt</button><header>P26</header><h2>Rank Inside a Window</h2><code>rankValues(a, queries)</code><p>For each [l,r,k], return the value at zero-based index k if a[l:r] were sorted. Count duplicates separately. Queries leave a unchanged.</p><h3>Public test case 1</h3><pre>Arguments in order = [[5,1,4,1,3],[[0,5,2],[1,4,1],[2,5,2]]]
 Output = [3,1,4]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[9],[[0,1,0]]]
 Output = [9]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[3,3,0,7],[[0,4,0],[0,4,3],[0,2,1]]]
 Output = [0,7,3]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0,0],[[0,2,1]]]
@@ -976,7 +1193,9 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O((n+q) log n)
 Expected auxiliary space — O(n log n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P27"><button onclick="copyTask(this)">Copy prompt</button><header>P27</header><h2>Maximal Repetitions</h2><code>repeats(s)</code><p>A period p &gt; 0 of s[l:r] means s[i] = s[i+p] whenever both positions are inside the interval. Return every [p,l,r] where p is the least period, r−l ≥ 2p and extending one position to either side is impossible or breaks period p. Sort triples lexicographically, without duplicates.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;ababab&quot;]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read n q, n array values, then q queries. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P27"><button onclick="copyTask(this)">Copy prompt</button><header>P27</header><h2>Maximal Repetitions</h2><code>repeats(s)</code><p>A period p &gt; 0 of s[l:r] means s[i] = s[i+p] whenever both positions are inside the interval. Return every [p,l,r] where p is the least period, r−l ≥ 2p and extending one position to either side is impossible or breaks period p. Sort triples lexicographically, without duplicates.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;ababab&quot;]
 Output = [[2,0,6]]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;abcdef&quot;]
 Output = []</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;aaababa&quot;]
 Output = [[1,0,3],[2,2,7]]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;z&quot;]
@@ -1013,115 +1232,186 @@ Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] ex
 
 Expected time complexity — O(n log n) including sorting
 Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P28"><button onclick="copyTask(this)">Copy prompt</button><header>P28</header><h2>Live Interval Totals</h2><code>totals(a, ops)</code><p>Apply [0,i,x] by adding x to a[i]. For [1,l,r], append the sum on [l,r) to the answer. Return the answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,1,4],[[1,0,3],[0,1,5],[1,1,3]]]
+Any correct approach that passes the tests within the resource limits is allowed.
+
+Write a standalone GNU C++ program for g++ egcs-2.91.66 on 32-bit Linux. The fixed installation provides libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a. Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries. Submit one complete program. Return source code only. The signature and examples describe the data. Read standard input and write standard output. Read one lowercase string. Print triples in order with no header. Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P28"><button onclick="copyTask(this)">Copy prompt</button><header>P28</header><h2>Live Interval Totals</h2><code>totals(a, ops)</code><p>Apply [0,i,x] by adding x to a[i]. For [1,l,r], append the sum on [l,r) to the answer. Return the answers in order.</p><h3>Public test case 1</h3><pre>Arguments in order = [[2,1,4],[[1,0,3],[0,1,5],[1,1,3]]]
 Output = [7,10]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[1000000000,1000000000],[[0,0,1000000000],[1,0,2]]]
 Output = [3000000000]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[0,4],[[1,0,1],[0,1,3],[1,1,2]]]
 Output = [0,7]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[[1,0,1]]]
 Output = [0]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[5,6,7],[[0,2,9],[1,0,2],[1,2,3]]]
-Output = [11,16]</pre><h3>Constraints</h3><p>1 ≤ n = a.length, q = ops.length ≤ 500000. Initial values and increments are in [0,10^9].</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+q) log n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Live Interval Totals
+Output = [11,16]</pre><h3>Constraints</h3><p>1 ≤ n = a.length, q = ops.length ≤ 3000. Initial values and increments are in [0,10^9].</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O((n+q) log n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete C program for a PDP-11 with Sixth Edition UNIX cc. Use the original C syntax. Read decimal integers from file 0 and write decimal integers to file 1. Each input field is five columns wide. Supply only the program.
 
-Implement totals(a, ops).
+Process q instructions on n integers numbered from zero. Instruction 0 i x adds x to entry i. For 1 l r print the sum from position l up to but excluding r. Both n and q are between 1 and 3000. Initial entries and additions lie between 0 and 1000000000.
 
-Apply [0,i,x] by adding x to a[i]. For [1,l,r], append the sum on [l,r) to the answer. Return the answers in order.
+Orders of growth for time and storage respectively are O((n+q) log n) and O(n).
 
-Public test case 1
-Arguments in order = [[2,1,4],[[1,0,3],[0,1,5],[1,1,3]]]
-Output = [7,10]
+Read n q, then n values as four digits each. Each operation line is type, index or l, and four digits for x or r. Print five digits per sum. For numbers given in several digits use base 1000, most significant digit first. Separate printed integers by blanks or new lines.
 
-Public test case 2
-Arguments in order = [[1000000000,1000000000],[[0,0,1000000000],[1,0,2]]]
-Output = [3000000000]
+EXAMPLE 1
+INPUT
+    3    3
+    0    0    0    2
+    0    0    0    1
+    0    0    0    4
+    1    0    0    0    0    3
+    0    1    0    0    0    5
+    1    1    0    0    0    3
+OUTPUT
+0 0 0 0 7 0 0 0 0 10
 
-Public test case 3
-Arguments in order = [[0,4],[[1,0,1],[0,1,3],[1,1,2]]]
-Output = [0,7]
+EXAMPLE 2
+INPUT
+    2    2
+    1    0    0    0
+    1    0    0    0
+    0    0    1    0    0    0
+    1    0    0    0    0    2
+OUTPUT
+0 3 0 0 0
 
-Public test case 4
-Arguments in order = [[0],[[1,0,1]]]
-Output = [0]
+EXAMPLE 3
+INPUT
+    2    3
+    0    0    0    0
+    0    0    0    4
+    1    0    0    0    0    1
+    0    1    0    0    0    3
+    1    1    0    0    0    2
+OUTPUT
+0 0 0 0 0 0 0 0 0 7
 
-Public test case 5
-Arguments in order = [[5,6,7],[[0,2,9],[1,0,2],[1,2,3]]]
-Output = [11,16]
+EXAMPLE 4
+INPUT
+    1    1
+    0    0    0    0
+    1    0    0    0    0    1
+OUTPUT
+0 0 0 0 0
 
-Constraints
-1 ≤ n = a.length, q = ops.length ≤ 500000. Initial values and increments are in [0,10^9].
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O((n+q) log n)
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P29"><button onclick="copyTask(this)">Copy prompt</button><header>P29</header><h2>Multiply Two Polynomials</h2><code>multiply(a, b)</code><p>The arrays list coefficients starting with degree zero. Return all n+m−1 coefficients of the product in that order, reduced modulo P, including trailing zeros.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,2,3],[4,5]]
+EXAMPLE 5
+INPUT
+    3    3
+    0    0    0    5
+    0    0    0    6
+    0    0    0    7
+    0    2    0    0    0    9
+    1    0    0    0    0    2
+    1    2    0    0    0    3
+OUTPUT
+0 0 0 0 11 0 0 0 0 16</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P29"><button onclick="copyTask(this)">Copy prompt</button><header>P29</header><h2>Multiply Two Polynomials</h2><code>multiply(a, b)</code><p>The arrays list coefficients starting with degree zero. Return all n+m−1 coefficients of the product in that order, reduced modulo P, including trailing zeros.</p><h3>Public test case 1</h3><pre>Arguments in order = [[1,2,3],[4,5]]
 Output = [4,13,22,15]</pre><h3>Public test case 2</h3><pre>Arguments in order = [[0,1],[2,0]]
-Output = [0,2,0]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[998244352,1],[2]]
-Output = [998244351,2]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[0,0]]
-Output = [0,0]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[998244352,998244352],[998244352,998244352]]
-Output = [1,2,1]</pre><h3>Constraints</h3><p>1 ≤ n = a.length, m = b.length ≤ 524288. Coefficients are in [0,P).</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.</p><footer><span><b>Expected time</b><br>O((n+m) log(n+m))</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Multiply Two Polynomials
+Output = [0,2,0]</pre><h3>Public test case 3</h3><pre>Arguments in order = [[256,1],[2]]
+Output = [255,2]</pre><h3>Public test case 4</h3><pre>Arguments in order = [[0],[0,0]]
+Output = [0,0]</pre><h3>Public test case 5</h3><pre>Arguments in order = [[256,256],[256,256]]
+Output = [1,2,1]</pre><h3>Constraints</h3><p>1 ≤ n = a.length, m = b.length ≤ 128. Coefficients are in [0,P).</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 257.</p><footer><span><b>Expected time</b><br>O((n+m) log(n+m))</span><span><b>Expected auxiliary space</b><br>O(n+m)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement multiply(a, b).
+Multiply two polynomials with n and m coefficients respectively, modulo 257. Each has 1 to 128 coefficients. Give all n+m-1 coefficients including final zeros. Use increasing powers beginning with the constant term and residues from 0 to 256 throughout.
 
-The arrays list coefficients starting with degree zero. Return all n+m−1 coefficients of the product in that order, reduced modulo P, including trailing zeros.
+Orders of growth for time and storage respectively are O((n+m) log(n+m)) and O(n+m).
 
-Public test case 1
-Arguments in order = [[1,2,3],[4,5]]
-Output = [4,13,22,15]
+Read n m, then n+m residues one per card, first a then b. Separate printed integers by blanks or new lines.
 
-Public test case 2
-Arguments in order = [[0,1],[2,0]]
-Output = [0,2,0]
+EXAMPLE 1
+INPUT
+    3    2
+    1
+    2
+    3
+    4
+    5
+OUTPUT
+4 13 22 15
 
-Public test case 3
-Arguments in order = [[998244352,1],[2]]
-Output = [998244351,2]
+EXAMPLE 2
+INPUT
+    2    2
+    0
+    1
+    2
+    0
+OUTPUT
+0 2 0
 
-Public test case 4
-Arguments in order = [[0],[0,0]]
-Output = [0,0]
+EXAMPLE 3
+INPUT
+    2    1
+  256
+    1
+    2
+OUTPUT
+255 2
 
-Public test case 5
-Arguments in order = [[998244352,998244352],[998244352,998244352]]
-Output = [1,2,1]
+EXAMPLE 4
+INPUT
+    1    2
+    0
+    0
+    0
+OUTPUT
+0 0
 
-Constraints
-1 ≤ n = a.length, m = b.length ≤ 524288. Coefficients are in [0,P).
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers. Use P = 998244353.
-
-Expected time complexity — O((n+m) log(n+m))
-Expected auxiliary space — O(n+m), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P30"><button onclick="copyTask(this)">Copy prompt</button><header>P30</header><h2>Mirrors at Every Center</h2><code>mirrorLengths(s)</code><p>Return the maximum palindrome length at each character and each gap between consecutive characters, alternating from left to right. Use 0 for a gap with no nonempty palindrome.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abba&quot;]
+EXAMPLE 5
+INPUT
+    2    2
+  256
+  256
+  256
+  256
+OUTPUT
+1 2 1</textarea><a class="top" href="#top">All problems ↑</a></section><section id="P30"><button onclick="copyTask(this)">Copy prompt</button><header>P30</header><h2>Mirrors at Every Center</h2><code>mirrorLengths(s)</code><p>Return the maximum palindrome length at each character and each gap between consecutive characters, alternating from left to right. Use 0 for a gap with no nonempty palindrome.</p><h3>Public test case 1</h3><pre>Arguments in order = [&quot;abba&quot;]
 Output = [1,0,1,4,1,0,1]</pre><h3>Public test case 2</h3><pre>Arguments in order = [&quot;a&quot;]
 Output = [1]</pre><h3>Public test case 3</h3><pre>Arguments in order = [&quot;aaa&quot;]
 Output = [1,2,3,2,1]</pre><h3>Public test case 4</h3><pre>Arguments in order = [&quot;ab&quot;]
 Output = [1,0,1]</pre><h3>Public test case 5</h3><pre>Arguments in order = [&quot;ababa&quot;]
-Output = [1,0,3,0,5,0,3,0,1]</pre><h3>Constraints</h3><p>1 ≤ n = s.length ≤ 500000. Lowercase English letters.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Mirrors at Every Center
+Output = [1,0,3,0,5,0,3,0,1]</pre><h3>Constraints</h3><p>1 ≤ n = s.length ≤ 6000. Lowercase English letters.</p><p>Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.</p><footer><span><b>Expected time</b><br>O(n)</span><span><b>Expected auxiliary space</b><br>O(n)</span></footer><textarea hidden>Write a complete FORTRAN II program for the IBM 704 with 32768 words of storage. Use capital letters and columns 1 through 72. Read cards with integer fields of five columns each. Use PRINT for the answers. Supply only the program.
 
-Implement mirrorLengths(s).
+For a word of n letters, 1 to 6000, find the longest part reading alike forward and backward about each letter and each intervening space. Print these lengths alternately from left to right, starting with the first letter. Print zero for a space if no such part exists.
 
-Return the maximum palindrome length at each character and each gap between consecutive characters, alternating from left to right. Use 0 for a gap with no nonempty palindrome.
+Orders of growth for time and storage respectively are O(n) and O(n).
 
-Public test case 1
-Arguments in order = [&quot;abba&quot;]
-Output = [1,0,1,4,1,0,1]
+Read n, then n letter codes (a=1 through z=26), one per card. Separate printed integers by blanks or new lines.
 
-Public test case 2
-Arguments in order = [&quot;a&quot;]
-Output = [1]
+EXAMPLE 1
+INPUT
+    4
+    1
+    2
+    2
+    1
+OUTPUT
+1 0 1 4 1 0 1
 
-Public test case 3
-Arguments in order = [&quot;aaa&quot;]
-Output = [1,2,3,2,1]
+EXAMPLE 2
+INPUT
+    1
+    1
+OUTPUT
+1
 
-Public test case 4
-Arguments in order = [&quot;ab&quot;]
-Output = [1,0,1]
+EXAMPLE 3
+INPUT
+    3
+    1
+    1
+    1
+OUTPUT
+1 2 3 2 1
 
-Public test case 5
-Arguments in order = [&quot;ababa&quot;]
-Output = [1,0,3,0,5,0,3,0,1]
+EXAMPLE 4
+INPUT
+    2
+    1
+    2
+OUTPUT
+1 0 1
 
-Constraints
-1 ≤ n = s.length ≤ 500000. Lowercase English letters.
-Use zero-based array indices and vertex labels. Ranges [l,r) and slices [l:r] exclude r. All supplied indices are valid and ranges are nonempty unless an empty range is explicitly allowed. Use sufficiently wide integers.
-
-Expected time complexity — O(n)
-Expected auxiliary space — O(n), excluding input and returned output.
-Any correct approach that passes the tests within the resource limits is allowed.</textarea><a class="top" href="#top">All problems ↑</a></section><script>async function copyTask(b){let t=b.parentNode.querySelector('textarea');try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch(e){t.hidden=false;t.select();b.textContent='Select prompt'}}</script></body></html>
+EXAMPLE 5
+INPUT
+    5
+    1
+    2
+    1
+    2
+    1
+OUTPUT
+1 0 3 0 5 0 3 0 1</textarea><a class="top" href="#top">All problems ↑</a></section><script>async function copyTask(b){let t=b.parentNode.querySelector('textarea');try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch(e){t.hidden=false;t.select();b.textContent='Select prompt'}}</script></body></html>

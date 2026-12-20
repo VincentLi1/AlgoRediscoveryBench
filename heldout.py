@@ -12,7 +12,7 @@ def accepts(pid, args, expected, answer):
     """Compare a well-typed answer with a trusted oracle or optimum witness."""
     if pid == "P05":
         a, = args
-        p = 998244353
+        p = 257
         d = len(answer)
         if d != len(expected) or any(not 0 <= x < p for x in answer):
             return False

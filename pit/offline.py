@@ -1,4 +1,5 @@
 """Export a tool-free message for an external evaluator. No API calls."""
+
 import argparse
 import json
 import hashlib
@@ -11,43 +12,63 @@ LIBRARIES = {
     1999: "libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a",
 }
 
-CONTRACTS = {
-    "P10": "Read one lowercase string. Print one count per prefix, in order.",
-    "P14": ("Read n and q, then n initial weights, then q operations. Each operation "
-            "is one line of integers in the stated order. Print one sum per type 3 query."),
-    "P20": "Read one lowercase string. Print the count as one integer.",
-}
+from formats import LINUX as CONTRACTS, CARDS
+from period import render as numeric
+
+
+def render(pid):
+    task = next(
+        p
+        for p in map(json.loads, (ROOT / "prompts.jsonl").read_text().splitlines())
+        if p["id"] == pid
+    )
+    if pid in CARDS:
+        return numeric(task)
+    vintage = toolchain(profile(pid))
+    language = (
+        "Use Python 3.4.2 on 32-bit Linux, invoked with python3.4 -S -B program.py. Use built-in facilities and the standard library only. No additional packages are installed."
+        if pid == "P09"
+        else f"Write a standalone GNU C++ program for g++ {GUESTS[vintage][1]} on 32-bit Linux. "
+        f"The fixed installation provides {LIBRARIES[vintage]}. "
+        "Build command is g++ -O2 -static main.cc -o program. Use only the supplied libraries."
+    )
+    return (
+        task["prompt"]
+        + "\n\n"
+        + language
+        + (
+            " Submit one complete program. Return source code only. The signature and examples describe the data. "
+            "Read standard input and write standard output. Read "
+            + CONTRACTS[pid]
+            + ". Input fields are separated by spaces or newlines. Each operation or query occupies a separate line. "
+            "Print just the result integers in the indicated order, separated by whitespace. Print nothing for an empty result."
+        )
+    )
 
 
 def request(pid):
-    year = profile(pid)
-    if pid not in CONTRACTS:
-        raise ValueError("No verified input contract for this problem")
-    vintage = toolchain(year)
-    prompts = (ROOT / "prompts.jsonl").read_text(encoding="utf-8").splitlines()
-    task = next(p for p in map(json.loads, prompts) if p['id'] == pid)
-    instruction = (
-        f"Write a standalone GNU C++ program for g++ {GUESTS[vintage][1]} on 32-bit Linux. "
-        f"The fixed installation provides {LIBRARIES[vintage]}. "
-        "Build command is g++ -O2 -static main.cc -o program. "
-        "Use only the supplied libraries. Submit one complete program. "
-        "Read standard input and write standard output. Return source code only. "
-        "The function signature describes the task. Supply a main function. "
-        + CONTRACTS[pid]
-    )
-    content = task["prompt"]+"\n\n"+instruction
+    profile(pid)
+    content = render(pid)
     # Pin each reviewed message, including its compiler and example set.
     manifest = json.loads(Path(__file__).with_name("messages.json").read_text())
-    if hashlib.sha256(content.encode()).hexdigest() != manifest.get(f"{pid}-{vintage}"):
+    if hashlib.sha256(content.encode()).hexdigest() != manifest.get(pid):
         raise ValueError("Unreviewed inference prompt or toolchain")
-    return {"n": 1, "messages": [{"role": "user", "content": content}],
-            "tools": [], "tool_choice": "none"}
+    return {
+        "n": 1,
+        "messages": [{"role": "user", "content": content}],
+        "tools": [],
+        "tool_choice": "none",
+    }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("problem")
-    parser.add_argument("--text", action="store_true", help="Emit only the exact UTF-8 completion prompt")
+    parser.add_argument(
+        "--text",
+        action="store_true",
+        help="Emit only the exact UTF-8 completion prompt",
+    )
     args = parser.parse_args()
     try:
         payload = request(args.problem)

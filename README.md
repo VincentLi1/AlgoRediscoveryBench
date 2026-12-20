@@ -8,7 +8,7 @@
 
 ## Try a problem
 
-With Python 3.9 or later, run these commands in the repository root. No dependencies or API keys are needed.
+With Python 3.10 or later, run these commands in the repository root. No dependencies or API keys are needed.
 
 ```sh
 python3 benchmark.py show P13
@@ -16,7 +16,7 @@ python3 benchmark.py list
 python3 benchmark.py check
 ```
 
-For a browser view, open [problems.html](problems.html) locally after cloning. Use **Copy prompt** to send one task to a model. Keep [key.html](key.html) with the evaluator.
+For a browser view, open [problems.html](problems.html) locally after cloning. Use **Copy prompt** to get the same program instructions as the command line. The page itself is an evaluator view. Keep [key.html](key.html) with the evaluator.
 
 ### P13 · Cheapest Route
 
@@ -27,9 +27,7 @@ For a browser view, open [problems.html](problems.html) locally after cloning. U
 | IBM 704 mainframe | IBM published its [704 machine manual in 1955](https://bitsavers.org/pdf/ibm/704/24-6661-2_704_Manual_1955.pdf). |
 | IBM FORTRAN II compiler for the 704 | [Released in June 1958](https://www.computerconservationsociety.org/resurrection/res34.htm), six months before the task date. |
 
-The [FORTRAN II reference](refs/P13.f) compiled on a simulated IBM 704 and passed all five public examples, 74 small private cases and two 1,000-vertex tests. [Run the demonstration](pit/README.md#ibm-704-demonstration) with the reconstructed compiler tape.
-
-**P13 remains unscored.** The reference handles up to 1,000 vertices and 2,000 edges in the simulated machine’s 32,768 words of memory. The full task allows 500,000 of each. The example below uses language-neutral notation.
+The [FORTRAN II reference](refs/P13.f) passed all 80 cases on a simulated 32,768-word IBM 704. The [scored task](pit/README.md#ibm-704) allows 1,000 vertices and 2,000 edges. This illustration uses zero-based labels. The actual card deck numbers stations from one and represents large costs with four base-1,000 digits.
 
 Find the cheapest path from `s` to `t` in a directed graph. Each edge `[u, v, w]` goes from `u` to `v` and costs `w ≥ 0`. Return the minimum cost and any optimal path without repeated vertices. If no path exists, return `[-1, []]`.
 
@@ -42,7 +40,7 @@ cheapestRoute(4, [[0,1,7], [0,2,2], [2,1,1], [1,3,3]], 0, 3)
 
 The extra stop at vertex 2 cuts the cost of reaching vertex 1 from 7 to 3. Both routes then pay 3 to reach vertex 3.
 
-For up to 500,000 vertices and 500,000 edges, aim for **O((n + m) log n)** time and **O(n + m)** auxiliary space.
+For up to 1,000 vertices and 2,000 edges, aim for **O((n + m) log n)** time and **O(n + m)** auxiliary space.
 
 ## One-shot evaluation
 
@@ -52,13 +50,23 @@ Start each attempt in a fresh session. **Either disable web search or provide [p
 
 **The benchmark** supplies the task, five examples, compiler, libraries and I/O contract. It checks the exported message against a pinned digest. The submitted program runs in a historical guest after the model gives its final answer. The model receives no compiler diagnostics, test results or timing information.
 
-For P10, P14 and P20, use `python3 pit/offline.py P10` with the desired task ID to export a request without tools. For PIT search, add `--text` and supply the message to your own historical search setup. Save the first submitted program unchanged. Compilation errors and incorrect answers count as failed attempts. Report infrastructure failures separately.
+For any task, use `python3 pit/offline.py P10` with the desired task ID to export a request without tools. For PIT search, add `--text` and supply the message to your own historical search setup. Save the first submitted program unchanged. Compilation errors and incorrect answers count as failed attempts. Report infrastructure failures separately.
 
 ## Historical execution
 
-The submission and its reference must compile and run in separate, clean copies of the **same historical environment**. The Python CLI is an operator tool. It never interprets a submission. Each task uses **publication year minus one**. For Linux guests the clock starts on December 30 of that year at noon UTC. The runner selects the newest verified toolchain available by then. The model’s training history does not change the task date. No compatible guest means no score.
+All 30 tasks have executable references. Each task uses **publication year minus one** and assigns the same language, machine and limits to both the reference and the submission. Each Linux and UNIX clock starts on December 30 at noon UTC. The IBM card interface has no calendar.
 
-[Environment details and commands](pit/README.md) · [1997 package lock](pit/1997.json) · [1999 package lock](pit/1999.json)
+| Task years | Language and software | Machine | Problems |
+| --- | --- | --- | --- |
+| 1958–1974 | IBM FORTRAN II | IBM 704 | 9 |
+| 1978–1996 | C, Sixth Edition UNIX | PDP-11 | 4 |
+| 1997–1998 | GNU C++ 2.7.2.1, Debian bo | Pentium | 2 |
+| 2002–2019 | GNU C++ egcs 2.91.66, Debian slink | Pentium III through Haswell, by year | 14 |
+| 2021 | Python 3.4.2, Debian Jessie | Haswell | 1 |
+
+[Set up the runners](pit/README.md) · [Find a problem’s hardware and limits](pit/README.md#assignments) · [Review isolation limits](pit/README.md#trust-boundary)
+
+These are conservative compatibility targets. Some machines and compilers are considerably older than the task date. Virtual CPU models approximate instruction sets. Timings depend on the host. The runners require macOS and reviewed code or an isolated external worker.
 
 ## Check the resource limits
 
@@ -72,12 +80,10 @@ Each problem has 80 cases. Five appear in the prompt and 75 are reserved for eva
 
 ## Run an evaluation
 
-1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture, task year and model identifier.
-2. Include the five public examples in the initial prompt. The `arguments` array holds positional arguments in order. Read `public_tests` for all five cases. Top-level `arguments` and `output` mirror the first example.
-3. Score independent attempts on separate tests with fixed time and memory limits. Accept any valid approach. For tasks with multiple valid outputs, check the requested property. The `validation` field in [public-tests.jsonl](public-tests.jsonl) names the rule.
-4. Report pass@1 by era. For pass@k, collect independent one-shot samples in fresh sessions with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.
-
-**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. The experimental guest runner supports three Linux tasks and a separate IBM 704 demonstration. It requires the macOS host sandbox and reviewed code. See the [isolation limits](pit/README.md#trust-boundary) before running submissions. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Full grading still needs the remaining adapters, historical references, isolation for untrusted code and calibrated resource limits. Public examples should be excluded from held-out scoring.
+1. Export the exact solver message with `python3 pit/offline.py P13 --text`. The JSON dataset, web page, key and reference files are for operators. Keep them out of the model context.
+2. Save the first answer unchanged. Run `python3 pit/grade.py P13 --private --submission answer.f` with the correct task ID and file. Omit `--private` for an unscored public check.
+3. Accept any solution that meets the limits and passes all cases. The [checker](heldout.py) permits different correct witnesses where applicable. Record the runner revision, guest, year, model and sampling settings.
+4. Report pass@1 by era. For pass@k, collect independent one-shot samples with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.
 
 ## Reading the results
 

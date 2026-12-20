@@ -1,0 +1,37 @@
+#!/usr/bin/python3.4 -S
+import os,sys,resource,time,struct
+assert sys.version_info[:3]==(3,4,2) and time.gmtime()[:3]==(YEAR,12,30)
+stream=open('/cases','rb')
+os.unlink('/cases')
+os.unlink('/init')
+log=sys.stdout.buffer
+while True:
+    header=stream.read(4)
+    if not header:break
+    with open('/input','wb') as f:f.write(stream.read(struct.unpack('<I',header)[0]))
+    with open('/input','rb') as inp,open('/out','wb') as out:
+        os.unlink('/input')
+        os.chmod('/out',0o600)
+        pid=os.fork()
+        if not pid:
+            os.dup2(inp.fileno(),0)
+            os.dup2(out.fileno(),1)
+            os.dup2(os.open('/dev/null',os.O_WRONLY),2)
+            os.closerange(3,1024)
+            os.setgroups([])
+            os.setgid(100)
+            os.setuid(100)
+            for kind,n in [(resource.RLIMIT_CPU,SECONDS),(resource.RLIMIT_AS,MEMORY*1048576),(resource.RLIMIT_FSIZE,20000000),(resource.RLIMIT_NPROC,1),(resource.RLIMIT_CORE,0)]:
+                resource.setrlimit(kind,(n,n))
+            os.execve('/usr/bin/python3.4',['python3.4','-S','-B','/program.py'],{'LANG':'C','TZ':'GMT0'})
+    _,s,u=os.wait4(pid,0)
+    data=open('/out','rb').read()
+    os.unlink('/out')
+    log.write(('ARB_USAGE_%d_%d_%d\nARB_BYTES_%d\n'%(int(1000*(u.ru_utime+u.ru_stime)),s&127,s>>8,len(data))).encode()+data)
+    log.flush()
+    if s:break
+log.write(b'\nARB_STATUS_0\n')
+log.flush()
+# Power off via the Linux reboot system call.
+import ctypes
+ctypes.CDLL(None).reboot(0x4321fedc)

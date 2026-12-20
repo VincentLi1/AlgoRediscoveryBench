@@ -18,12 +18,19 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def solver_message(pid):
+    import sys
+    sys.path.insert(0, str(ROOT / "pit"))
+    from offline import request
+    return request(pid)["messages"][0]["content"]
+
+
 def validate(prompts):
     cases = records("public-tests.jsonl")
     key = json.loads((ROOT / "key.json").read_text(encoding="utf-8"))["problems"]
     pages = (ROOT / "problems.html").read_text(encoding="utf-8")
     copied = re.findall(r"<textarea hidden>(.*?)</textarea>", pages, re.S)
-    check([unescape(x) for x in copied] == [p["prompt"] for p in prompts], "HTML mismatch")
+    check([unescape(x) for x in copied] == [solver_message(p["id"]) for p in prompts], "HTML mismatch")
     ids = {p["id"] for p in prompts}
     check(len(ids) == len(prompts) == len(key) == 30, "Expected 30 unique problems")
     check(ids == {k["id"] for k in key}, "Key mismatch")
@@ -53,7 +60,7 @@ def main():
     if args.action == "show":
         for problem in prompts:
             if problem["id"] == args.id:
-                print(problem["prompt"])
+                print(solver_message(problem["id"]))
                 return
         parser.error("Choose an ID from P01 through P30.")
     if args.id:

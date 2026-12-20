@@ -1,0 +1,38 @@
+{
+  "libexpat1": [
+    "pool/main/e/expat/libexpat1_2.1.0-6+deb8u4_i386.deb",
+    "b2105093f29863c1c7dd08b27e47c28b24434d3ed4d165cf1fb49be004f5fd76"
+  ],
+  "libgcc1": [
+    "pool/main/g/gcc-4.9/libgcc1_4.9.2-10+deb8u1_i386.deb",
+    "8d6f382ac18f77f2be38ab210428d6fba598fc3d5c197572f665330d79b4f27f"
+  ],
+  "libc6": [
+    "pool/main/g/glibc/libc6_2.19-18+deb8u10_i386.deb",
+    "1d1f82f905386ff6a1dab08ec69b3b1d8bddbfd7c41b68e295e0a204232ad1ae"
+  ],
+  "libffi6": [
+    "pool/main/libf/libffi/libffi6_3.1-2+deb8u1_i386.deb",
+    "3433ee6c4b80db7fab90803c474121d42ddbacc7d2386536d8a8ca67d96f4ee5"
+  ],
+  "linux-image-3.16.0-6-686-pae": [
+    "pool/main/l/linux/linux-image-3.16.0-6-686-pae_3.16.56-1+deb8u1_i386.deb",
+    "e171c88241b97fd4af72faa509b4706d82f39d4f1fefd6c31328b701854a054d"
+  ],
+  "libpython3.4-minimal": [
+    "pool/main/p/python3.4/libpython3.4-minimal_3.4.2-1_i386.deb",
+    "a3dc321a453c24e28696fa665700c734600a4a8418a4609425e8776220acee6d"
+  ],
+  "libpython3.4-stdlib": [
+    "pool/main/p/python3.4/libpython3.4-stdlib_3.4.2-1_i386.deb",
+    "b0f2e54af987109aafd2f59991550ab908141925ab57c7973bc3d84d8f6ca418"
+  ],
+  "python3.4-minimal": [
+    "pool/main/p/python3.4/python3.4-minimal_3.4.2-1_i386.deb",
+    "c9354395b5393dd49666722df66cada5ea8750b8b127601b77e0376940f1f355"
+  ],
+  "zlib1g": [
+    "pool/main/z/zlib/zlib1g_1.2.8.dfsg-2+b1_i386.deb",
+    "6846d4f9142d764bf371bf25da06b7e2b34fe22bf7fa0762024afb398928e2c9"
+  ]
+}

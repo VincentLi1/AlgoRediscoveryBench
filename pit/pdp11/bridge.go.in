@@ -1,0 +1,19 @@
+package v6unix
+
+func (p *Proc) Connect() {
+	for index, name := range []string{"/input", "/output", "/error"} {
+		ip, _, _ := p.namei(name, nameFind)
+		if ip == nil {
+			panic("missing device")
+		}
+		mode := _FWRITE
+		if index == 0 {
+			mode = _FREAD
+		}
+		p.open1(ip, mode, 0)
+		if p.Error != 0 || int(p.CPU.R[0]) != index {
+			panic("cannot set descriptor")
+		}
+	}
+	p.CPU.R[0] = 0
+}

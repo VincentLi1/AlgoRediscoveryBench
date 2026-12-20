@@ -82,7 +82,7 @@
 {"problem_id": "P17", "case_id": "P17-2", "visibility": "public", "validation": "any_closest_pair", "arguments": [[[2, 3], [0, 0], [2, 3]]], "output": [0, 2]}
 {"problem_id": "P17", "case_id": "P17-3", "visibility": "public", "validation": "any_closest_pair", "arguments": [[[-5, 0], [8, 1]]], "output": [0, 1]}
 {"problem_id": "P17", "case_id": "P17-4", "visibility": "public", "validation": "any_closest_pair", "arguments": [[[0, 0], [0, 2], [0, 3]]], "output": [1, 2]}
-{"problem_id": "P17", "case_id": "P17-5", "visibility": "public", "validation": "any_closest_pair", "arguments": [[[-1000000000, -1000000000], [1000000000, 1000000000]]], "output": [0, 1]}
+{"problem_id": "P17", "case_id": "P17-5", "visibility": "public", "validation": "any_closest_pair", "arguments": [[[-1000, -1000], [1000, 1000]]], "output": [0, 1]}
 {"problem_id": "P18", "case_id": "P18-1", "visibility": "public", "validation": "topologically_ordered_components", "arguments": [4, [[0, 1], [1, 0], [1, 2], [2, 3], [3, 2]]], "output": [[0, 1], [2, 3]]}
 {"problem_id": "P18", "case_id": "P18-2", "visibility": "public", "validation": "topologically_ordered_components", "arguments": [3, [[0, 1], [1, 2]]], "output": [[0], [1], [2]]}
 {"problem_id": "P18", "case_id": "P18-3", "visibility": "public", "validation": "topologically_ordered_components", "arguments": [3, [[0, 1], [1, 2], [2, 0]]], "output": [[0, 1, 2]]}
@@ -140,9 +140,9 @@
 {"problem_id": "P28", "case_id": "P28-5", "visibility": "public", "validation": "exact", "arguments": [[5, 6, 7], [[0, 2, 9], [1, 0, 2], [1, 2, 3]]], "output": [11, 16]}
 {"problem_id": "P29", "case_id": "P29-1", "visibility": "public", "validation": "exact", "arguments": [[1, 2, 3], [4, 5]], "output": [4, 13, 22, 15]}
 {"problem_id": "P29", "case_id": "P29-2", "visibility": "public", "validation": "exact", "arguments": [[0, 1], [2, 0]], "output": [0, 2, 0]}
-{"problem_id": "P29", "case_id": "P29-3", "visibility": "public", "validation": "exact", "arguments": [[998244352, 1], [2]], "output": [998244351, 2]}
+{"problem_id": "P29", "case_id": "P29-3", "visibility": "public", "validation": "exact", "arguments": [[256, 1], [2]], "output": [255, 2]}
 {"problem_id": "P29", "case_id": "P29-4", "visibility": "public", "validation": "exact", "arguments": [[0], [0, 0]], "output": [0, 0]}
-{"problem_id": "P29", "case_id": "P29-5", "visibility": "public", "validation": "exact", "arguments": [[998244352, 998244352], [998244352, 998244352]], "output": [1, 2, 1]}
+{"problem_id": "P29", "case_id": "P29-5", "visibility": "public", "validation": "exact", "arguments": [[256, 256], [256, 256]], "output": [1, 2, 1]}
 {"problem_id": "P30", "case_id": "P30-1", "visibility": "public", "validation": "exact", "arguments": ["abba"], "output": [1, 0, 1, 4, 1, 0, 1]}
 {"problem_id": "P30", "case_id": "P30-2", "visibility": "public", "validation": "exact", "arguments": ["a"], "output": [1]}
 {"problem_id": "P30", "case_id": "P30-3", "visibility": "public", "validation": "exact", "arguments": ["aaa"], "output": [1, 2, 3, 2, 1]}

@@ -15,10 +15,6 @@
     "https://raw.githubusercontent.com/rhobbie/Mkf2/aeda058a63e24feef7b726b58cca226481c29d8c/F2_4K/Run.xml",
     "83dc4f9893b6bede06a0c9f158b89b9125ce683ac904905d367fc286f42dbd8a"
   ],
-  "Sim704.exe": [
-    "https://raw.githubusercontent.com/rhobbie/Mkf2/aeda058a63e24feef7b726b58cca226481c29d8c/Tools704/Sim704.exe",
-    "a64aefe21dadffaceda41e58e423f1de8177931232048addea91ea1d55acdccf"
-  ],
   "Tools704.dll": [
     "https://raw.githubusercontent.com/rhobbie/Mkf2/aeda058a63e24feef7b726b58cca226481c29d8c/Tools704/Tools704.dll",
     "27c3f1f203765e0027fad13862b2aae743fd330e498dcd8db29a27f83092d09a"
@@ -26,5 +22,9 @@
   "F2_4k.tap": [
     "https://emulators.org/software/fortran-ii-704/F2_4k.tap",
     "3ebd08a77a5883e31df0f3dd329bd2f5e77a8d34ff406e0c313d396a6b95f2fd"
+  ],
+  "Sim704.tar.gz": [
+    "https://codeload.github.com/rhobbie/Sim704/tar.gz/2bf53a143debda9322852449e1c972a629f5e8f7",
+    "15cd52c1f987d864b906a0c6f5d89433bb07165d58461795d66af3897623794d"
   ]
 }

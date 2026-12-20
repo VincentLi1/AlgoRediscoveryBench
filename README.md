@@ -26,11 +26,11 @@ After each character arrives, count the distinct nonempty palindromic substrings
 | `aaaa` | `[1,2,3,4]` |
 | `abcaabc` | `[1,2,3,3,4,4,4]` |
 
-## No-search protocol
+## One-shot evaluation
 
 Use a fresh, tool-free inference session for each attempt. Disable live web search, date injection, browsing, memory, connectors and provider-side retrieval. Keep the model separate from the operator's host. Submit the answer once, with no access to guest logs, outputs or timing. The benchmark runs the submitted code in a historical guest. It does not run the model itself.
 
-For the three tasks with working public adapters, export a request template with `python3 pit/offline.py P10`. It includes an empty tool list and disables tool selection. The evaluator must verify that the inference provider honors those restrictions. A provider that injects current information is ineligible for this protocol.
+For the three tasks with working public adapters, export a request template with `python3 pit/offline.py P10`. It requests one completion with the assigned compiler, flags, libraries and I/O format. Tool selection is disabled. Save the first response unchanged before running any tests. Compilation errors and incorrect answers count as failed attempts. Exclude infrastructure failures and report them separately. The evaluator must verify that the inference provider honors those restrictions. A provider that injects current information is ineligible for this protocol.
 
 Report any evaluator-supplied historical search separately under the [optional retrieval protocol](pit/README.md#optional-retrieval). The default benchmark provides no search service.
 
@@ -58,9 +58,9 @@ After guest setup, run `python3 pit/calibrate.py --jobs 2`. These disclosed stre
 1. Send the `prompt` field from [prompts.jsonl](prompts.jsonl) and the assigned language and input contract. Keep sampling settings and generation budget fixed. Record the compiler, library versions, architecture and model cutoff.
 2. Include the three public examples in the initial prompt. The `arguments` array holds positional arguments in order. Read `public_tests` for all three cases. Top-level `arguments` and `output` mirror the first example.
 3. Score independent attempts on separate tests with fixed time and memory limits. Accept any valid approach. For tasks with multiple valid outputs, check the requested property. The `validation` field in [public-tests.jsonl](public-tests.jsonl) names the rule.
-4. Report pass@k by era, with the same sample count and k for each group. Keep runs with execution feedback or retrieval separate from one-shot runs.
+4. Report pass@1 by era. For pass@k, collect independent one-shot samples in fresh sessions with the same sample count and k for each group. Never feed earlier answers or verdicts into later attempts.
 
-**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. The experimental guest runner supports standalone programs and three public-case adapters. It is for trusted code only. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Full grading still needs the remaining adapters, historical references, isolation for untrusted code and calibrated resource limits. Public examples should be excluded from held-out scoring.
+**Current scope.** This repository contains the problems, public examples, reference metadata and a dataset consistency check. The experimental guest runner supports standalone programs and three public-case adapters. It requires the macOS host sandbox and reviewed code. See the [isolation limits](pit/README.md#trust-boundary) before running submissions. The evaluator key links to pinned [Library Checker](https://github.com/yosupo06/library-checker-problems) files. Full grading still needs the remaining adapters, historical references, isolation for untrusted code and calibrated resource limits. Public examples should be excluded from held-out scoring.
 
 ## Reading the results
 

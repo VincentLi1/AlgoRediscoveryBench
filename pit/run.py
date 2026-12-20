@@ -14,8 +14,10 @@ import time
 
 if __package__:
     from .image import normalize
+    from .isolate import isolate
 else:
     from image import normalize
+    from isolate import isolate
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -118,7 +120,8 @@ while :; do :; done
                "file=boot.img,format=raw,if=floppy,readonly=on", "-drive",
                "file=root.img,format=raw,if=ide", "-display", "none", "-serial", "stdio",
                "-monitor", "none", "-rtc", f"base={year}-12-30T12:00:00,clock=vm", "-no-reboot"]
-        with subprocess.Popen(cmd, cwd=temp, stdin=subprocess.DEVNULL,
+        cmd, env = isolate(cmd, temp)
+        with subprocess.Popen(cmd, cwd=temp, env=env, stdin=subprocess.DEVNULL,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as vm:
             try:
                 deadline = time.monotonic() + timeout

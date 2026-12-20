@@ -3,6 +3,11 @@ import argparse
 import json
 from run import ROOT, GUESTS, profile
 
+LIBRARIES = {
+    1997: "libc 5.4.33, libg++ 2.7.2.1 and binutils 2.7.0.9",
+    1999: "libc 2.0.7, libstdc++ 2.9 and binutils 2.9.1.0.19a",
+}
+
 CONTRACTS = {
     "P10": "Read one lowercase string. Print one count per prefix, in order.",
     "P14": ("Read n and q, then n initial weights, then q operations. Each operation "
@@ -19,11 +24,15 @@ def request(pid, cutoff=1999):
     task = next(p for p in map(json.loads, prompts) if p['id'] == pid)
     instruction = (
         f"Write a standalone GNU C++ program for g++ {GUESTS[year][1]} on 32-bit Linux. "
+        f"The fixed installation provides {LIBRARIES[year]}. "
+        "Build command is g++ -O2 -static main.cc -o program. "
+        "No package downloads or external tools are available. "
+        "Submit once. You will receive no feedback or opportunity to revise. "
         "Read standard input and write standard output. Return source code only. "
         "The function signature describes the task. Supply a main function. "
         + CONTRACTS[pid]
     )
-    return {"messages": [{"role": "user", "content": task["prompt"]+"\n\n"+instruction}],
+    return {"n": 1, "messages": [{"role": "user", "content": task["prompt"]+"\n\n"+instruction}],
             "tools": [], "tool_choice": "none"}
 
 

@@ -4,10 +4,11 @@ This is a **public-case prototype for trusted source code**. It runs C++ inside 
 
 ## Try the reference programs
 
-The host needs Python 3.9+, curl, ar, tar, QEMU with the i386 system emulator and e2fsprogs with mke2fs and debugfs on PATH. On macOS with Homebrew, the e2fsprogs commands are in `$(brew --prefix e2fsprogs)/sbin`. Use a case-sensitive filesystem when available. Run from the repository root.
+The current VM launcher requires macOS with sandbox-exec and Xcode Command Line Tools. Dataset checks and prompt export remain portable. The host needs Python 3.9+, curl, ar, tar, QEMU with the i386 system emulator and e2fsprogs with mke2fs and debugfs on PATH. On macOS with Homebrew, the e2fsprogs commands are in `$(brew --prefix e2fsprogs)/sbin`. Use a case-sensitive filesystem when available. Run from the repository root.
 
 ```sh
 python3 pit/run.py --prepare
+python3 pit/test_isolation.py
 python3 pit/test_profiles.py
 python3 pit/audit.py
 python3 pit/public.py P10
@@ -65,7 +66,7 @@ The lock files contain archived package URLs and SHA-256 digests. The historical
 
 ## What the solver can observe
 
-1. **Inference.** `python3 pit/offline.py P14` emits one task, its examples, the period compiler version and a standard I/O contract. It does not call a provider. The host must disable all implicit search, calendar, clock, shell, files, conversation history, memory, model routing helpers and retrieval. A text instruction asking the model to ignore its tools is insufficient. Use a separate fresh process or session with no such capabilities. Reject requests for tools. The effective environment date is the date of the selected guest, which can precede the model cutoff.
+1. **Inference.** `python3 pit/offline.py P14` emits one task, its examples, the assigned compiler, flags, library versions and a standard I/O contract. Request one completion and save it verbatim. Each attempt ends with that response. No retries or repairs are allowed. It does not call a provider. The host must disable all implicit search, calendar, clock, shell, files, conversation history, memory, model routing helpers and retrieval. A text instruction asking the model to ignore its tools is insufficient. Use a separate fresh process or session with no such capabilities. Reject requests for tools. The effective environment date is the date of the selected guest, which can precede the model cutoff.
 2. **Compilation.** The supervisor builds inside the guest. It drops supplementary groups and switches to UID 100 before compiling the submitted file. Compiler output is discarded. The submission is statically linked against the archived libraries. There is no host compiler fallback.
 3. **Execution.** The supervisor puts the binary in a fresh, root-owned directory, changes the filesystem root to that directory and runs as UID 101. Only the executable, standard streams and two environment variables (`LANG=C`, `TZ=GMT0`) are available through the ordinary file and environment interfaces. Standard input contains one test. The parent reads the output file after exit and frames it with a byte count. No network adapter or shared host folder is configured.
 4. **Scoring.** Compare answers outside the VM. Never send guest output, compiler diagnostics, host exceptions, timestamps, timings, filenames or test-by-test verdicts to a model in the default one-shot protocol. Public-case output is for the operator only.
@@ -81,6 +82,10 @@ Run `python3 pit/audit.py` before a batch and after changing host tools. In each
 There is no built-in search tool. If an evaluator offers a separate historical-search track, it must use a locally frozen collection with independently verified capture times no later than the selected guest cutoff. Filter before retrieval. Apply the same bound to every document version, snippet, redirect, linked resource and metadata field. Do not use live fallback, contemporary summaries, future citation counts or rankings informed by later events. Exclude uncertain captures. Pin the collection and index versions, log queries and returned capture IDs, and report the track separately. Never connect a guest directly to the internet.
 
 ## Trust boundary
+
+Every VM launch goes through [a default-deny macOS policy](qemu.sb). The launcher clears inherited environment variables and permits reads of the emulator, its resolved libraries, system runtime files, firmware, selected devices and boot image. Writes are confined to the disposable root image, private scratch directory and null device. The policy blocks network connections and process creation. It allows file metadata queries and system information needed by the emulator. Missing sandbox support stops execution. There is no automatic unrestricted mode.
+
+Run `python3 pit/test_isolation.py` to check the policy with temporary fixtures. The probe verifies that it can open the two images as intended while reading or writing a separate file, modifying the boot image, connecting to loopback and forking all fail. This test covers the emulator process. Host preparation, disk creation and result parsing remain outside the policy. Use a trusted local tool installation.
 
 Modern emulation, firmware, host tools and model weights can still leave detectable clues. The guest is a historical execution target for trusted tests. [QEMU's security documentation](https://www.qemu.org/docs/master/system/security.html) explains limitations of software emulation. Neither a filesystem jail nor a vintage kernel is a sufficient boundary for hostile code. Before processing unreviewed submissions, isolate the entire worker in a disposable external sandbox with no network, credentials, host mounts or sensitive data. The 60-second host watchdog includes boot and compilation. It is not a scoring threshold.
 

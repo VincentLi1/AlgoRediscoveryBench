@@ -52,10 +52,15 @@ class ProfileTests(unittest.TestCase):
     def test_no_tools(self):
         for pid in ("P10", "P14", "P20"):
             payload = request(pid)
+            self.assertEqual(payload["n"], 1)
             self.assertEqual(payload["tools"], [])
             self.assertEqual(payload["tool_choice"], "none")
             self.assertEqual(len(payload["messages"]), 1)
             text = payload["messages"][0]["content"]
+            self.assertIn("Submit once.", text)
+            self.assertIn("g++ -O2 -static main.cc -o program", text)
+            self.assertIn(GUESTS[profile(pid)][1], text)
+            self.assertIn("libstdc++ 2.9" if pid == "P10" else "libg++ 2.7.2.1", text)
             self.assertEqual(text.count("Public test case"), 3)
             for private in ("http", "key.json", "Classic", "Modern", "QEMU", "ARB_"):
                 self.assertNotIn(private, text)

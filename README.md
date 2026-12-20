@@ -20,6 +20,8 @@ For a browser view, open [problems.html](problems.html) locally after cloning. U
 
 ### P13 · Cheapest Route
 
+Edsger Dijkstra published his [shortest-path algorithm in 1959](https://www.cs.yale.edu/homes/lans/readings/routing/dijkstra-routing-1959.pdf). Can you solve this version?
+
 Find the cheapest path from `s` to `t` in a directed graph. Each edge `[u, v, w]` goes from `u` to `v` and costs `w ≥ 0`. Return the minimum cost and any optimal path without repeated vertices. If no path exists, return `[-1, []]`.
 
 ![The path from 0 through 2 and 1 to 3 costs 6. Going directly from 0 to 1 and then to 3 costs 10.](assets/cheapest-route.png)
